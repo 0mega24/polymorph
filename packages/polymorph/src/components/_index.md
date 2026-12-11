@@ -29,7 +29,7 @@ starts with `"use client"`.
 | dropdown-menu | DropdownMenu | client | 34755 | [story](../../../../apps/docs/stories/dropdown-menu.stories.tsx) |
 | empty | none | server-safe | 1378 | [story](../../../../apps/docs/stories/empty.stories.tsx) |
 | eyebrow | none | server-safe | 1381 | [story](../../../../apps/docs/stories/eyebrow.stories.tsx) |
-| field | none | server-safe | 2029 | [story](../../../../apps/docs/stories/field.stories.tsx) |
+| field | none | server-safe | 2040 | [story](../../../../apps/docs/stories/field.stories.tsx) |
 | frame | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/frame.stories.tsx) |
 | grid | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/grid.stories.tsx) |
 | heading | none | server-safe | 1849 | [story](../../../../apps/docs/stories/heading.stories.tsx) |
