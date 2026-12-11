@@ -91,8 +91,8 @@ const RULES: Readonly<Record<string, Rule>> = {
   alert: { budget: 1330, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   empty: { budget: 1420, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   progress: { budget: 900, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
-  // Sticky header (P34).
-  table: { budget: 1250, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  // Sticky header (P34); named scroll region (P30).
+  table: { budget: 1260, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   // Destructive variant from P31 (buttonVariants).
   "table-sort": {
     budget: 1960,
