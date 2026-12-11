@@ -1,0 +1,1 @@
+export const plusGlyph = <path d="M5 12h14M12 5v14" />;

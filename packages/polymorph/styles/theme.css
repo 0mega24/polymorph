@@ -1,0 +1,311 @@
+/* Polymorph theme. Import after `@import "tailwindcss";`. */
+
+/* Default preset; your own `polymorph.css` (from `polymorph apply <code>`) imported afterwards overrides it. */
+@import "./default-preset.css";
+
+/* Lets the consumer's Tailwind build see the classes used inside the package. */
+@source "../dist";
+
+/* `dark:` matches the preset colours: forced with `.dark`, otherwise the system setting unless `.light` is set. */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:not(:where(.light, .light *)) {
+      @slot;
+    }
+  }
+}
+
+/* `current:` styles the link that marks the current page (aria-current), e.g. `current:text-foreground`. */
+@custom-variant current (&[aria-current]);
+
+/* `short:` for viewports under 480px tall, i.e. phones in landscape. */
+@custom-variant short (@media (max-height: 30rem));
+
+/* Size classes (Material 3 window classes + `wide` for 1440p/4K). New names, so Tailwind's sm–2xl keep their defaults. */
+@theme {
+  --breakpoint-medium: 37.5rem;
+  --breakpoint-expanded: 52.5rem;
+  --breakpoint-large: 75rem;
+  --breakpoint-xlarge: 100rem;
+  --breakpoint-wide: 150rem;
+  --container-medium: 37.5rem;
+  --container-expanded: 52.5rem;
+  --container-large: 75rem;
+  --container-xlarge: 100rem;
+  --container-wide: 150rem;
+}
+
+/* Preset variables → Tailwind utilities (bg-primary, rounded-lg, font-heading, …). */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* Look variables (preset version b). Without them: the page's own colours, so existing looks don't change. */
+  --color-band: var(--band, var(--foreground));
+  --color-band-foreground: var(--band-foreground, var(--background));
+  --color-band-muted-foreground: var(--band-muted-foreground, var(--muted-foreground));
+  --color-signal: var(--signal, var(--destructive));
+  --color-signal-foreground: var(--signal-foreground, var(--destructive-foreground));
+  /* Bright fill colour, fitted only against its own foreground (primary stays fitted for text). */
+  --color-brand: var(--brand, var(--primary));
+  --color-brand-foreground: var(--brand-foreground, var(--primary-foreground));
+  /* Default-button fill: sections and tiles re-point --pm-button* to invert it. */
+  --color-button: var(--pm-button, var(--brand, var(--primary)));
+  --color-button-foreground: var(--pm-button-foreground, var(--brand-foreground, var(--primary-foreground)));
+  --color-alt: var(--pm-alt-surface, var(--muted));
+  --color-alt-foreground: var(--pm-alt-foreground, var(--foreground));
+  --color-alt-muted-foreground: var(--pm-alt-muted-foreground, var(--muted-foreground));
+  --color-card-surface: var(--pm-card-surface, var(--card));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-control: var(--pm-control-radius, var(--radius-md));
+  --radius-marker: var(--pm-marker-radius, 9999px);
+  --radius-chip: var(--pm-chip-radius, var(--pm-control-radius, var(--radius-md)));
+  --spacing-gutter: var(--pm-gutter, 1.5rem);
+  --spacing-card: var(--pm-card-padding, 1.5rem);
+  --spacing-section: var(--pm-section-space, clamp(3rem, 7cqi, 6.5rem));
+  --spacing-rail: var(--pm-rail-width, 0px);
+  --font-sans: var(--pm-font-sans);
+  --font-heading: var(--pm-font-heading);
+  --font-mono: var(--pm-font-mono);
+  --font-numeral: var(--pm-numeral-family, inherit);
+  /* Card shadow: none in the look shapes (they set --pm-card-shadow to `0 0 #0000`). */
+  --shadow-card: var(
+    --pm-card-shadow,
+    0 1px 3px 0 rgb(0 0 0 / calc(0.1 * var(--pm-shadow-strength))),
+    0 1px 2px -1px rgb(0 0 0 / calc(0.1 * var(--pm-shadow-strength)))
+  );
+}
+
+/* Shadows scale with the preset's shadow strength (0 = flat). Same geometry as Tailwind's defaults. */
+@theme inline {
+  --shadow-2xs: 0 1px rgb(0 0 0 / calc(0.05 * var(--pm-shadow-strength)));
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / calc(0.05 * var(--pm-shadow-strength)));
+  --shadow-sm:
+    0 1px 3px 0 rgb(0 0 0 / calc(0.1 * var(--pm-shadow-strength))),
+    0 1px 2px -1px rgb(0 0 0 / calc(0.1 * var(--pm-shadow-strength)));
+  --shadow-md:
+    0 4px 6px -1px rgb(0 0 0 / calc(0.1 * var(--pm-shadow-strength))),
+    0 2px 4px -2px rgb(0 0 0 / calc(0.1 * var(--pm-shadow-strength)));
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / calc(0.1 * var(--pm-shadow-strength))),
+    0 4px 6px -4px rgb(0 0 0 / calc(0.1 * var(--pm-shadow-strength)));
+  --shadow-xl:
+    0 20px 25px -5px rgb(0 0 0 / calc(0.1 * var(--pm-shadow-strength))),
+    0 8px 10px -6px rgb(0 0 0 / calc(0.1 * var(--pm-shadow-strength)));
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / calc(0.25 * var(--pm-shadow-strength)));
+}
+
+/* Small label above a heading. Without a type paradigm: `text-xs font-medium uppercase tracking-wide text-muted-foreground`. */
+@utility eyebrow {
+  font-family: var(--pm-eyebrow-family, inherit);
+  font-size: var(--pm-eyebrow-size, 0.75rem);
+  line-height: 1.3;
+  font-weight: var(--pm-eyebrow-weight, 500);
+  text-transform: var(--pm-eyebrow-case, uppercase);
+  letter-spacing: var(--pm-eyebrow-tracking, 0.025em);
+  font-style: var(--pm-eyebrow-style, normal);
+  color: var(--muted-foreground);
+}
+
+/* Heading type: family, weight, tracking, case and style of the preset's type paradigm. Heading sizes build on it. */
+@utility heading-type {
+  font-family: var(--pm-font-heading);
+  font-weight: var(--pm-heading-weight);
+  letter-spacing: var(--pm-heading-tracking);
+  text-transform: var(--pm-heading-case, none);
+  font-style: var(--pm-heading-style, normal);
+}
+/* `Heading` sizes. `cqi` follows the nearest container (a Section or the preset's scope). */
+@utility heading-display {
+  font-size: calc(var(--pm-heading-scale, 1) * clamp(2.5rem, 7cqi, 6.25rem));
+  line-height: var(--pm-heading-leading, 1.05);
+  text-wrap: balance;
+}
+@utility heading-title {
+  font-size: calc(var(--pm-heading-scale, 1) * clamp(2.125rem, 4.6cqi, 4rem));
+  line-height: var(--pm-heading-leading, 1.05);
+  text-wrap: balance;
+}
+@utility heading-section {
+  font-size: calc(var(--pm-h2-scale, 1) * clamp(1.75rem, 4cqi, 3.375rem));
+  line-height: calc(var(--pm-heading-leading, 1.05) + 0.06);
+  text-wrap: balance;
+}
+@utility heading-item {
+  font-size: calc(var(--pm-h3-scale, 1) * clamp(1.125rem, 1.6cqi, 1.3125rem));
+  font-weight: var(--pm-h3-weight, var(--pm-heading-weight));
+  line-height: 1.25;
+  font-style: normal;
+  text-wrap: balance;
+}
+
+/* Safe areas (notch, home indicator). `pb-safe` = the inset; `pb-safe-4` = at least spacing 4 or the inset. */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility px-safe {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+@utility p-safe {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+@utility pt-safe-* {
+  padding-top: max(calc(var(--spacing) * --value(integer)), env(safe-area-inset-top));
+}
+@utility pb-safe-* {
+  padding-bottom: max(calc(var(--spacing) * --value(integer)), env(safe-area-inset-bottom));
+}
+@utility px-safe-* {
+  padding-left: max(calc(var(--spacing) * --value(integer)), env(safe-area-inset-left));
+  padding-right: max(calc(var(--spacing) * --value(integer)), env(safe-area-inset-right));
+}
+
+/* Invisible tap area around small controls: 44px on touch screens, 24px (WCAG 2.5.8) with a mouse. Uses ::after. */
+@utility hit-area {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 24px);
+    height: max(100%, 24px);
+    transform: translate(-50%, -50%);
+  }
+  @media (pointer: coarse) {
+    &::after {
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+    }
+  }
+}
+
+/* Thin themed scrollbars with a mouse; touch keeps the native overlay scrollbars. */
+@utility scrollbar-thin {
+  @media (pointer: fine) {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--muted-foreground) 50%, transparent) transparent;
+  }
+}
+@utility scrollbar-none {
+  scrollbar-width: none;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    /* 16px up to 1920px wide, growing to 20px at 3840px (4K at 100% scaling), times the preset's font scale. */
+    font-size: calc(clamp(100%, 75% + 0.2083vw, 125%) * var(--pm-font-scale, 1));
+  }
+  .light {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  /* The type paradigm's body size (Tufte: 19px). Without it the text keeps the inherited size. */
+  body,
+  [data-pm-preset] {
+    font-size: var(--pm-body-size, inherit);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    /* Read at the element, not at :root, so a ThemeScope can change the heading font. */
+    font-family: var(--pm-font-heading, var(--font-heading));
+    font-weight: var(--pm-heading-weight);
+    letter-spacing: var(--pm-heading-tracking);
+    text-transform: var(--pm-heading-case, none);
+    font-style: var(--pm-heading-style, normal);
+    line-height: var(--pm-heading-leading, inherit);
+  }
+  /* 1em is what `font-size: inherit` (Tailwind's reset) gives, so the fallbacks keep today's sizes. */
+  h1 {
+    font-size: calc(1em * var(--pm-heading-scale, 1));
+  }
+  h2 {
+    font-size: calc(1em * var(--pm-h2-scale, 1));
+  }
+  h3 {
+    font-weight: var(--pm-h3-weight, var(--pm-heading-weight));
+    font-size: calc(1em * var(--pm-h3-scale, 1));
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background-color: color-mix(in oklch, var(--primary) 25%, transparent);
+  }
+}
+
+/* Unlayered and doubled selector so it beats the preset's own --pm-motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:root {
+    --pm-motion: 0;
+  }
+  /* biome-ignore-start lint/complexity/noImportantStyles: reduced motion must override component animations */
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* biome-ignore-end lint/complexity/noImportantStyles: reduced motion must override component animations */
+}

@@ -1,0 +1,5 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`same markup as Radix: child props win; className joins; style merges; aria-describedby joins 1`] = `"<a href="/" title="child" class="a b c" style="color:blue;margin:0" aria-describedby="y z x" id="slot" data-x="1">hi</a>"`;
+
+exports[`same markup as Radix: slottable: the wrapped element gets the props, the siblings become its children 1`] = `"<a href="/x" class="nav link"><span>icon</span>label</a>"`;

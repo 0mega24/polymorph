@@ -1,0 +1,56 @@
+"use client";
+
+import {
+  ArrowLeftIcon,
+  ArrowPathIcon,
+  ArrowRightIcon,
+  ArrowTopRightOnSquareIcon,
+  Bars3Icon,
+  CalendarIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+  DocumentDuplicateIcon,
+  EllipsisHorizontalIcon,
+  EllipsisVerticalIcon,
+  ExclamationTriangleIcon,
+  InformationCircleIcon,
+  MagnifyingGlassIcon,
+  MinusIcon,
+  PlusIcon,
+  ViewColumnsIcon,
+  XCircleIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
+
+import { createIconSet } from "../names.ts";
+
+// No close match in this library for: circle, grip-vertical. Those fall back to the built-in glyphs.
+export const heroicons = createIconSet({
+  check: CheckIcon,
+  "chevron-down": ChevronDownIcon,
+  "chevron-up": ChevronUpIcon,
+  "chevron-left": ChevronLeftIcon,
+  "chevron-right": ChevronRightIcon,
+  close: XMarkIcon,
+  minus: MinusIcon,
+  plus: PlusIcon,
+  search: MagnifyingGlassIcon,
+  "more-horizontal": EllipsisHorizontalIcon,
+  "more-vertical": EllipsisVerticalIcon,
+  loader: ArrowPathIcon,
+  "panel-left": ViewColumnsIcon,
+  "arrow-left": ArrowLeftIcon,
+  "arrow-right": ArrowRightIcon,
+  copy: DocumentDuplicateIcon,
+  "external-link": ArrowTopRightOnSquareIcon,
+  calendar: CalendarIcon,
+  info: InformationCircleIcon,
+  warning: ExclamationTriangleIcon,
+  error: XCircleIcon,
+  success: CheckCircleIcon,
+  menu: Bars3Icon,
+});
