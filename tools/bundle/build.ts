@@ -1,0 +1,54 @@
+// One bundle of one entry, the way an app bundler would build it. check.ts runs it for each rule.
+import path from "node:path";
+import zlib from "node:zlib";
+
+import { visualizer } from "rollup-plugin-visualizer";
+import { build } from "vite";
+
+export type Result = {
+  readonly name: string;
+  /** Everything this import pulls in, including shared tailwind-merge. */
+  readonly total: number;
+  /** What Polymorph adds to an app that already bundles tailwind-merge (most Tailwind apps do). */
+  readonly own: number;
+  readonly modules: readonly string[];
+};
+
+const SHARED = /^tailwind-merge(?:$|\/)/u;
+const REACT = [/^react(?:$|\/)/u, /^react-dom(?:$|\/)/u];
+
+const here = import.meta.dirname;
+
+type Built = { readonly gzip: number; readonly modules: readonly string[] };
+
+async function bundleOnce(name: string, external: readonly RegExp[], reportDir?: string): Promise<Built> {
+  const output = await build({
+    configFile: false,
+    logLevel: "silent",
+    root: here,
+    plugins:
+      reportDir === undefined
+        ? []
+        : [visualizer({ filename: path.join(reportDir, `${name}.html`), template: "treemap", gzipSize: true })],
+    build: {
+      write: false,
+      minify: true,
+      lib: { entry: path.join(here, "entries", `${name}.ts`), formats: ["es"], fileName: name },
+      rolldownOptions: { external: [...external] },
+    },
+  });
+  const chunks = (Array.isArray(output) ? output : [output]).flatMap((result) =>
+    "output" in result ? result.output.filter((item) => item.type === "chunk") : [],
+  );
+  return {
+    gzip: zlib.gzipSync(chunks.map((chunk) => chunk.code).join("\n")).length,
+    modules: chunks.flatMap((chunk) => Object.keys(chunk.modules)),
+  };
+}
+
+/** Bundles `entries/<name>.ts` twice: with tailwind-merge (writes the treemap) and without it. */
+export async function bundle(name: string, reportDir: string): Promise<Result> {
+  const full = await bundleOnce(name, REACT, reportDir);
+  const own = await bundleOnce(name, [...REACT, SHARED]);
+  return { name, total: full.gzip, own: own.gzip, modules: full.modules };
+}

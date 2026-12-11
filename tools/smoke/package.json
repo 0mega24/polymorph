@@ -1,0 +1,13 @@
+{
+  "name": "smoke",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "check": "node check.ts && node git-dep.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}

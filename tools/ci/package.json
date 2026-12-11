@@ -1,0 +1,13 @@
+{
+  "name": "ci",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "times": "node times.ts",
+    "readme": "node readme.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "smoke-next",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "next build"
+  }
+}
