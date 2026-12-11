@@ -14,6 +14,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 const meta = {
   title: "Components/Table",
   component: Table,
+  args: { scrollLabel: "Invoices" },
 } satisfies Meta<typeof Table>;
 
 export default meta;
@@ -60,7 +61,7 @@ function Invoices() {
 
 export const Default: Story = {
   render: () => (
-    <Table>
+    <Table scrollLabel="Invoices">
       <Invoices />
     </Table>
   ),
@@ -87,7 +88,7 @@ const regions = ["North America", "South America", "Europe", "Middle East", "Afr
 
 function RevenueTable({ sticky }: { sticky: boolean }) {
   return (
-    <Table stickyFirstColumn={sticky}>
+    <Table scrollLabel="Revenue by region" stickyFirstColumn={sticky}>
       <TableCaption>Monthly revenue by region, in thousands.</TableCaption>
       <TableHeader>
         <TableRow>
@@ -121,7 +122,7 @@ export const StickyFirstColumn: Story = { render: () => <RevenueTable sticky /> 
 
 export const LongContent: Story = {
   render: () => (
-    <Table>
+    <Table scrollLabel="People">
       <TableHeader>
         <TableRow>
           <TableHead>Name</TableHead>
@@ -149,7 +150,7 @@ export const RightToLeft: Story = {
   render: () => (
     <PolymorphProvider dir="rtl">
       <div dir="rtl">
-        <Table stickyFirstColumn>
+        <Table scrollLabel="الفواتير" stickyFirstColumn>
           <TableHeader>
             <TableRow>
               <TableHead>الفاتورة</TableHead>

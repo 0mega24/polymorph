@@ -8,7 +8,7 @@ afterEach(cleanup);
 
 function Example({ sticky = false }: { sticky?: boolean }) {
   return (
-    <Table stickyFirstColumn={sticky} className="min-w-max">
+    <Table scrollLabel="Invoices, scrolls sideways" stickyFirstColumn={sticky} className="min-w-max">
       <TableCaption>Invoices</TableCaption>
       <TableHeader>
         <TableRow>
@@ -64,4 +64,11 @@ test("stickyFirstColumn pins the first cell of every row", () => {
 
   expect(scroller?.dataset["stickyFirstColumn"]).toBe("");
   expect(scroller?.className).toContain("[&_:is(th,td):first-child]:sticky");
+});
+
+test("the scroll container is a region named by scrollLabel", () => {
+  render(<Example />);
+  const region = screen.getByRole("region", { name: "Invoices, scrolls sideways" });
+
+  expect(region.dataset["slot"]).toBe("table-container");
 });
