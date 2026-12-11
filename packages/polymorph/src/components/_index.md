@@ -53,7 +53,7 @@ starts with `"use client"`.
 | sheet | Dialog | client | 17379 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
 | sidebar-layout | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/sidebar-layout.stories.tsx) |
 | site-footer | none | server-safe | 589 | [story](../../../../apps/docs/stories/site-footer.stories.tsx) |
-| site-header | none | client | 18922 | [story](../../../../apps/docs/stories/site-header.stories.tsx) |
+| site-header | none | client | 3024 | [story](../../../../apps/docs/stories/site-header.stories.tsx) |
 | skeleton | none | server-safe | 517 | [story](../../../../apps/docs/stories/skeleton.stories.tsx) |
 | slider | Slider | client | 12178 | [story](../../../../apps/docs/stories/slider.stories.tsx) |
 | sonner | Direction | client | 11573 (toaster entry) | [story](../../../../apps/docs/stories/sonner.stories.tsx) |
