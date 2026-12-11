@@ -1,5 +1,6 @@
 // A server component rendering the client Checkbox, server-safe components (Card, Badge, Button, Breadcrumb,
-// Spinner, NativeSelect, SiteHeader, Separator, AspectRatio, Label, Progress: no client JS) and using the server-safe preset module.
+// Spinner, NativeSelect, SiteHeader, Separator, AspectRatio, Label, Progress,
+// Field: no client JS) and using the server-safe preset module.
 import {
   AspectRatio,
   Badge,
@@ -10,6 +11,9 @@ import {
   Button,
   Card,
   Checkbox,
+  Field,
+  FieldDescription,
+  FieldLabel,
   Label,
   NativeSelect,
   Progress,
@@ -44,6 +48,11 @@ export default function Page() {
         <Label htmlFor="name">Name</Label>
         <input id="name" />
         <Progress aria-label="Upload" value={30} />
+        <Field>
+          <FieldLabel htmlFor="email">Email</FieldLabel>
+          <input id="email" />
+          <FieldDescription>Work address</FieldDescription>
+        </Field>
       </Card>
     </ThemeScope>
   );

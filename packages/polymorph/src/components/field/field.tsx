@@ -1,10 +1,8 @@
-"use client";
-
 import type { ComponentProps, ReactElement } from "react";
 
 import { cn } from "../../lib/cn.ts";
 import type { VariantProps } from "../../lib/variants.ts";
-import { useDefaults } from "../../provider/defaults.ts";
+import { getDefaults } from "../../provider/component-defaults.ts";
 import { Label } from "../label/label.tsx";
 import { fieldVariants } from "./field.styles.ts";
 
@@ -12,7 +10,7 @@ export type FieldProps = ComponentProps<"fieldset"> & VariantProps<typeof fieldV
 
 /** One form field: label, control, description and error. `orientation="responsive"` reflows with its FieldGroup. */
 export function Field(ownProps: FieldProps): ReactElement {
-  const { className, orientation = "vertical", ...props } = useDefaults("Field", ownProps);
+  const { className, orientation = "vertical", ...props } = getDefaults("Field", ownProps);
   return (
     <fieldset
       data-slot="field"
@@ -27,7 +25,7 @@ export type FieldContentProps = ComponentProps<"div">;
 
 /** Stacks a label and description beside a checkbox, radio or switch. */
 export function FieldContent(ownProps: FieldContentProps): ReactElement {
-  const { className, ...props } = useDefaults("FieldContent", ownProps);
+  const { className, ...props } = getDefaults("FieldContent", ownProps);
   return (
     <div
       data-slot="field-content"
@@ -40,7 +38,7 @@ export function FieldContent(ownProps: FieldContentProps): ReactElement {
 export type FieldLabelProps = ComponentProps<typeof Label>;
 
 export function FieldLabel(ownProps: FieldLabelProps): ReactElement {
-  const { className, ...props } = useDefaults("FieldLabel", ownProps);
+  const { className, ...props } = getDefaults("FieldLabel", ownProps);
   return (
     <Label
       data-slot="field-label"
@@ -59,7 +57,7 @@ export function FieldLabel(ownProps: FieldLabelProps): ReactElement {
 export type FieldDescriptionProps = ComponentProps<"p">;
 
 export function FieldDescription(ownProps: FieldDescriptionProps): ReactElement {
-  const { className, ...props } = useDefaults("FieldDescription", ownProps);
+  const { className, ...props } = getDefaults("FieldDescription", ownProps);
   return (
     <p
       data-slot="field-description"
