@@ -13,7 +13,7 @@ starts with `"use client"`.
 | aspect-ratio | AspectRatio | client | 2569 | [story](../../../../apps/docs/stories/aspect-ratio.stories.tsx) |
 | avatar | Avatar | client | 4169 | [story](../../../../apps/docs/stories/avatar.stories.tsx) |
 | badge | none | server-safe | 2150 | [story](../../../../apps/docs/stories/badge.stories.tsx) |
-| breadcrumb | none | client | 2191 | [story](../../../../apps/docs/stories/breadcrumb.stories.tsx) |
+| breadcrumb | none | server-safe | 2158 | [story](../../../../apps/docs/stories/breadcrumb.stories.tsx) |
 | button | none | server-safe | 2160 | [story](../../../../apps/docs/stories/button.stories.tsx) |
 | button-group | Separator | client | 4102 | [story](../../../../apps/docs/stories/button-group.stories.tsx) |
 | card | none | server-safe | 1095 | [story](../../../../apps/docs/stories/card.stories.tsx) |
@@ -38,9 +38,9 @@ starts with `"use client"`.
 | item | none | server-safe | 2651 | [story](../../../../apps/docs/stories/item.stories.tsx) |
 | kbd | none | server-safe | 710 | [story](../../../../apps/docs/stories/kbd.stories.tsx) |
 | label | Label | client | 2633 | [story](../../../../apps/docs/stories/label.stories.tsx) |
-| native-select | none | client | 1725 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
-| ordered-list | none | client | 3391 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
-| pagination | none | client | 3393 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
+| native-select | none | server-safe | 1717 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
+| ordered-list | none | client | 3437 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
+| pagination | none | client | 3388 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
 | popover | Popover | client | 27473 | [story](../../../../apps/docs/stories/popover.stories.tsx) |
 | price | none | server-safe | 637 | [story](../../../../apps/docs/stories/price.stories.tsx) |
 | progress | Progress | client | 3989 | [story](../../../../apps/docs/stories/progress.stories.tsx) |
@@ -53,7 +53,7 @@ starts with `"use client"`.
 | sheet | Dialog | client | 17379 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
 | sidebar-layout | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/sidebar-layout.stories.tsx) |
 | site-footer | none | server-safe | 589 | [story](../../../../apps/docs/stories/site-footer.stories.tsx) |
-| site-header | none | client | 18883 | [story](../../../../apps/docs/stories/site-header.stories.tsx) |
+| site-header | none | client | 18922 | [story](../../../../apps/docs/stories/site-header.stories.tsx) |
 | skeleton | none | server-safe | 517 | [story](../../../../apps/docs/stories/skeleton.stories.tsx) |
 | slider | Slider | client | 12178 | [story](../../../../apps/docs/stories/slider.stories.tsx) |
 | sonner | Direction | client | 11573 (toaster entry) | [story](../../../../apps/docs/stories/sonner.stories.tsx) |
