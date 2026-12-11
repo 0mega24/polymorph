@@ -1,6 +1,7 @@
 // A server component rendering the client Checkbox, server-safe components (Card, Badge, Button, Breadcrumb,
-// Spinner, NativeSelect, SiteHeader: no client JS) and using the server-safe preset module.
+// Spinner, NativeSelect, SiteHeader, Separator, AspectRatio, Label, Progress: no client JS) and using the server-safe preset module.
 import {
+  AspectRatio,
   Badge,
   Breadcrumb,
   BreadcrumbItem,
@@ -9,7 +10,10 @@ import {
   Button,
   Card,
   Checkbox,
+  Label,
   NativeSelect,
+  Progress,
+  Separator,
   SiteHeader,
   Spinner,
   ThemeScope,
@@ -35,6 +39,11 @@ export default function Page() {
         <NativeSelect aria-label="Size">
           <option>S</option>
         </NativeSelect>
+        <Separator />
+        <AspectRatio ratio={16 / 9}>Media</AspectRatio>
+        <Label htmlFor="name">Name</Label>
+        <input id="name" />
+        <Progress aria-label="Upload" value={30} />
       </Card>
     </ThemeScope>
   );

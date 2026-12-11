@@ -26,9 +26,6 @@ const ICON_LIBRARIES = /node_modules\/(?:lucide-react|@tabler|@phosphor-icons|@h
 // Radix is one umbrella package; only these small utilities may come along with Button/Provider.
 const RADIX_EXCEPT_SLOT = /@radix-ui\/react-(?!slot|compose-refs|direction|primitive)/u;
 const RADIX = /@radix-ui\//u;
-// Thin Radix wrappers may bring their own primitive and nothing else.
-const RADIX_EXCEPT_ASPECT_RATIO = /@radix-ui\/react-(?!aspect-ratio|primitive|slot|compose-refs)/u;
-const RADIX_EXCEPT_SEPARATOR = /@radix-ui\/react-(?!separator|primitive|slot|compose-refs)/u;
 const TAILWIND_VARIANTS = /tailwind-variants/u;
 const PROVIDER = /polymorph\/dist\/provider\//u;
 // The defaults and icon contexts: server-safe parts read app-wide defaults and icons without them.
@@ -47,11 +44,11 @@ const RULES: Readonly<Record<string, Rule>> = {
   "static-theme-scope": { budget: 380, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS] },
   "preset-decode": { budget: 2000, forbid: [PRESET_ENGINE, ADAPTERS, CLI, RADIX, TAILWIND_VARIANTS, /react/u] },
   "lucide-adapter": { budget: 4000, forbid: [ANY_PRESET, CLI, RADIX, TAILWIND_VARIANTS] },
-  label: { budget: 2950, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
+  label: { budget: 620, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   input: { budget: 840, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   textarea: { budget: 810, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   "native-select": { budget: 1760, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, CONTEXTS] },
-  field: { budget: 4110, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
+  field: { budget: 2150, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   "input-group": { budget: 3470, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   checkbox: { budget: 7730, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   "radio-group": { budget: 14_100, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
@@ -66,12 +63,12 @@ const RULES: Readonly<Record<string, Rule>> = {
     forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, PROVIDER, TAILWIND_VARIANTS],
   },
   "aspect-ratio": {
-    budget: 2850,
-    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX_EXCEPT_ASPECT_RATIO, TAILWIND_VARIANTS],
+    budget: 640,
+    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS],
   },
   separator: {
-    budget: 3000,
-    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX_EXCEPT_SEPARATOR, TAILWIND_VARIANTS],
+    budget: 650,
+    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS],
   },
   skeleton: { budget: 540, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS] },
   kbd: { budget: 740, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS] },
@@ -93,7 +90,7 @@ const RULES: Readonly<Record<string, Rule>> = {
   avatar: { budget: 4700, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   alert: { budget: 1330, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   empty: { budget: 1420, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
-  progress: { budget: 4500, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
+  progress: { budget: 900, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   // Sticky header (P34).
   table: { budget: 1250, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   // Destructive variant from P31 (buttonVariants).
@@ -129,7 +126,7 @@ const RULES: Readonly<Record<string, Rule>> = {
   // cn, variants and Slot: the public helpers to write your own part.
   helpers: { budget: 1640, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, PROVIDER] },
   // The full barrel grows with every component, so it has its own total cap instead of TOTAL_CAP.
-  everything: { budget: 99_480, cap: 118_000, forbid: [CLI, ICON_LIBRARIES] },
+  everything: { budget: 98_500, cap: 118_000, forbid: [CLI, ICON_LIBRARIES] },
 };
 
 /** Upper bound on any single import's total size, shared merger included. */
