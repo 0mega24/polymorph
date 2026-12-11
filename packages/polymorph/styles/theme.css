@@ -92,9 +92,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --radius-control: var(--pm-control-radius, var(--radius-md));
+  --radius-control: var(--pm-control-radius, calc(var(--radius) - 2px));
   --radius-marker: var(--pm-marker-radius, 9999px);
-  --radius-chip: var(--pm-chip-radius, var(--pm-control-radius, var(--radius-md)));
+  --radius-chip: var(--pm-chip-radius, var(--pm-control-radius, calc(var(--radius) - 2px)));
   --spacing-gutter: var(--pm-gutter, 1.5rem);
   --spacing-card: var(--pm-card-padding, 1.5rem);
   --spacing-section: var(--pm-section-space, clamp(3rem, 7cqi, 6.5rem));
@@ -258,6 +258,11 @@
   body,
   [data-pm-preset] {
     font-size: var(--pm-body-size, inherit);
+  }
+  /* Tailwind resolves --default-*-font-family once on :root, so a ThemeScope sets its own fonts here. */
+  [data-pm-preset] {
+    --default-mono-font-family: var(--pm-font-mono);
+    font-family: var(--pm-font-sans);
   }
   h1,
   h2,
