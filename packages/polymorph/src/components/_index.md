@@ -10,7 +10,7 @@ starts with `"use client"`.
 | alert | none | server-safe | 1288 | [story](../../../../apps/docs/stories/alert.stories.tsx) |
 | alert-dialog | AlertDialog | client | 17902 | [story](../../../../apps/docs/stories/alert-dialog.stories.tsx) |
 | app-shell | none | server-safe | 2525 | [story](../../../../apps/docs/stories/app-shell.stories.tsx) |
-| aspect-ratio | AspectRatio | client | 2569 | [story](../../../../apps/docs/stories/aspect-ratio.stories.tsx) |
+| aspect-ratio | none | server-safe | 613 | [story](../../../../apps/docs/stories/aspect-ratio.stories.tsx) |
 | avatar | Avatar | client | 4169 | [story](../../../../apps/docs/stories/avatar.stories.tsx) |
 | badge | none | server-safe | 2150 | [story](../../../../apps/docs/stories/badge.stories.tsx) |
 | breadcrumb | none | server-safe | 2158 | [story](../../../../apps/docs/stories/breadcrumb.stories.tsx) |
@@ -29,7 +29,7 @@ starts with `"use client"`.
 | dropdown-menu | DropdownMenu | client | 34755 | [story](../../../../apps/docs/stories/dropdown-menu.stories.tsx) |
 | empty | none | server-safe | 1378 | [story](../../../../apps/docs/stories/empty.stories.tsx) |
 | eyebrow | none | server-safe | 1381 | [story](../../../../apps/docs/stories/eyebrow.stories.tsx) |
-| field | none | client | 4009 | [story](../../../../apps/docs/stories/field.stories.tsx) |
+| field | none | client | 2087 | [story](../../../../apps/docs/stories/field.stories.tsx) |
 | frame | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/frame.stories.tsx) |
 | grid | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/grid.stories.tsx) |
 | heading | none | server-safe | 1849 | [story](../../../../apps/docs/stories/heading.stories.tsx) |
@@ -41,9 +41,11 @@ starts with `"use client"`.
 | native-select | none | server-safe | 1717 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
 | ordered-list | none | client | 3437 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
 | pagination | none | client | 3388 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
+| label | none | server-safe | 595 | [story](../../../../apps/docs/stories/label.stories.tsx) |
+| native-select | none | client | 1725 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
 | popover | Popover | client | 27473 | [story](../../../../apps/docs/stories/popover.stories.tsx) |
 | price | none | server-safe | 637 | [story](../../../../apps/docs/stories/price.stories.tsx) |
-| progress | Progress | client | 3989 | [story](../../../../apps/docs/stories/progress.stories.tsx) |
+| progress | none | server-safe | 870 | [story](../../../../apps/docs/stories/progress.stories.tsx) |
 | prose | none | server-safe | 890 | [story](../../../../apps/docs/stories/prose.stories.tsx) |
 | radio-group | RadioGroup | client | 12411 | [story](../../../../apps/docs/stories/radio-group.stories.tsx) |
 | rating | none | server-safe | 987 | [story](../../../../apps/docs/stories/rating.stories.tsx) |
@@ -51,6 +53,8 @@ starts with `"use client"`.
 | section | none | server-safe | 1356 | [story](../../../../apps/docs/stories/section.stories.tsx) |
 | separator | Separator | client | 2702 | [story](../../../../apps/docs/stories/separator.stories.tsx) |
 | sheet | Dialog | client | 17379 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
+| separator | none | server-safe | 626 | [story](../../../../apps/docs/stories/separator.stories.tsx) |
+| sheet | Dialog | client | 17338 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
 | sidebar-layout | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/sidebar-layout.stories.tsx) |
 | site-footer | none | server-safe | 589 | [story](../../../../apps/docs/stories/site-footer.stories.tsx) |
 | site-header | none | client | 3061 | [story](../../../../apps/docs/stories/site-header.stories.tsx) |
