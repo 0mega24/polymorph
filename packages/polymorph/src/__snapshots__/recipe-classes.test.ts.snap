@@ -640,12 +640,12 @@ exports[`emptyMediaVariants gives the same classes for every variant combination
 
 exports[`fieldVariants gives the same classes for every variant combination 1`] = `
 {
-  "{"class":"extra","className":"p-0"}": "group/field flex w-full min-w-0 gap-3 data-[invalid=true]:text-destructive flex-col [&>*]:w-full [&>.sr-only]:w-auto extra p-0",
-  "{"className":"extra p-0"}": "group/field flex w-full min-w-0 gap-3 data-[invalid=true]:text-destructive flex-col [&>*]:w-full [&>.sr-only]:w-auto extra p-0",
-  "{"orientation":"horizontal"}": "group/field flex w-full min-w-0 gap-3 data-[invalid=true]:text-destructive flex-row items-center [&>[data-slot=field-label]]:flex-auto has-[>[data-slot=field-content]]:items-start has-[>[data-slot=field-content]]:[&>[role=checkbox]]:mt-px has-[>[data-slot=field-content]]:[&>[role=radio]]:mt-px",
-  "{"orientation":"responsive"}": "group/field flex w-full min-w-0 gap-3 data-[invalid=true]:text-destructive flex-col [&>*]:w-full [&>.sr-only]:w-auto @md/field-group:flex-row @md/field-group:items-center @md/field-group:[&>*]:w-auto @md/field-group:[&>[data-slot=field-label]]:flex-auto @md/field-group:has-[>[data-slot=field-content]]:items-start",
-  "{"orientation":"vertical"}": "group/field flex w-full min-w-0 gap-3 data-[invalid=true]:text-destructive flex-col [&>*]:w-full [&>.sr-only]:w-auto",
-  "{}": "group/field flex w-full min-w-0 gap-3 data-[invalid=true]:text-destructive flex-col [&>*]:w-full [&>.sr-only]:w-auto",
+  "{"class":"extra","className":"p-0"}": "group/field flex w-full min-w-0 gap-3 has-[[aria-invalid=true]]:text-destructive data-[invalid=true]:text-destructive flex-col [&>*]:w-full [&>.sr-only]:w-auto extra p-0",
+  "{"className":"extra p-0"}": "group/field flex w-full min-w-0 gap-3 has-[[aria-invalid=true]]:text-destructive data-[invalid=true]:text-destructive flex-col [&>*]:w-full [&>.sr-only]:w-auto extra p-0",
+  "{"orientation":"horizontal"}": "group/field flex w-full min-w-0 gap-3 has-[[aria-invalid=true]]:text-destructive data-[invalid=true]:text-destructive flex-row items-center [&>[data-slot=field-label]]:flex-auto has-[>[data-slot=field-content]]:items-start has-[>[data-slot=field-content]]:[&>[role=checkbox]]:mt-px has-[>[data-slot=field-content]]:[&>[role=radio]]:mt-px",
+  "{"orientation":"responsive"}": "group/field flex w-full min-w-0 gap-3 has-[[aria-invalid=true]]:text-destructive data-[invalid=true]:text-destructive flex-col [&>*]:w-full [&>.sr-only]:w-auto @md/field-group:flex-row @md/field-group:items-center @md/field-group:[&>*]:w-auto @md/field-group:[&>[data-slot=field-label]]:flex-auto @md/field-group:has-[>[data-slot=field-content]]:items-start",
+  "{"orientation":"vertical"}": "group/field flex w-full min-w-0 gap-3 has-[[aria-invalid=true]]:text-destructive data-[invalid=true]:text-destructive flex-col [&>*]:w-full [&>.sr-only]:w-auto",
+  "{}": "group/field flex w-full min-w-0 gap-3 has-[[aria-invalid=true]]:text-destructive data-[invalid=true]:text-destructive flex-col [&>*]:w-full [&>.sr-only]:w-auto",
 }
 `;
 

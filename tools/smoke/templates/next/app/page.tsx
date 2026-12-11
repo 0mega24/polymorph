@@ -14,6 +14,7 @@ import {
   Field,
   FieldDescription,
   FieldLabel,
+  fieldProps,
   Label,
   NativeSelect,
   Progress,
@@ -23,6 +24,8 @@ import {
   ThemeScope,
 } from "@omega24/polymorph";
 import { decode } from "@omega24/polymorph/preset";
+
+const email = fieldProps("email", { description: true });
 
 export default function Page() {
   return (
@@ -49,9 +52,9 @@ export default function Page() {
         <input id="name" />
         <Progress aria-label="Upload" value={30} />
         <Field>
-          <FieldLabel htmlFor="email">Email</FieldLabel>
-          <input id="email" />
-          <FieldDescription>Work address</FieldDescription>
+          <FieldLabel {...email.label}>Email</FieldLabel>
+          <input {...email.control} />
+          <FieldDescription {...email.description}>Work address</FieldDescription>
         </Field>
       </Card>
     </ThemeScope>

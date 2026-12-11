@@ -4,6 +4,7 @@ import { afterEach, expect, test } from "vitest";
 
 import { Input } from "../input/input.tsx";
 import { FieldError } from "./field-error.tsx";
+import { fieldProps } from "./field-props.ts";
 import { FieldGroup, FieldLegend, FieldSet } from "./field-set.tsx";
 import { Field, FieldContent, FieldDescription, FieldLabel } from "./field.tsx";
 
@@ -76,4 +77,28 @@ test("field error renders nothing without messages", () => {
   rerender(<FieldError />);
 
   expect(screen.queryByRole("alert")).toBeNull();
+});
+
+test("fieldProps wires the label, the description and the error to the control", () => {
+  const props = fieldProps("email", { description: true, error: true });
+  render(
+    <Field data-testid="field">
+      <FieldLabel {...props.label}>Email</FieldLabel>
+      <Input {...props.control} />
+      <FieldDescription {...props.description}>Work address.</FieldDescription>
+      <FieldError {...props.error}>Not an email.</FieldError>
+    </Field>,
+  );
+
+  const input = screen.getByRole("textbox", { name: "Email" });
+
+  expect(input.getAttribute("aria-invalid")).toBe("true");
+  expect(input.getAttribute("aria-describedby")).toBe("email-description email-error");
+  expect(screen.getByRole("textbox", { description: "Work address. Not an email." })).toBe(input);
+});
+
+test("a field turns destructive when a descendant is aria-invalid", () => {
+  render(<Field data-testid="field" />);
+
+  expect(screen.getByTestId("field").className).toContain("has-[[aria-invalid=true]]:text-destructive");
 });

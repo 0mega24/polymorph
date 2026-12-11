@@ -49,6 +49,10 @@ const RULES: Readonly<Record<string, Rule>> = {
   textarea: { budget: 810, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   "native-select": { budget: 1760, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, CONTEXTS] },
   field: { budget: 2090, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
+  "field-props": {
+    budget: 320,
+    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS, TAILWIND_VARIANTS],
+  },
   "input-group": { budget: 3470, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   checkbox: { budget: 7730, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   "radio-group": { budget: 14_100, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
