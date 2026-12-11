@@ -182,6 +182,8 @@ export { headingVariants } from "./components/heading/heading.styles.ts";
 export { Container } from "./components/container/container.tsx";
 export { DatedList, DatedRow } from "./components/dated-list/dated-list.tsx";
 export type { DatedRowProps } from "./components/dated-list/dated-list.tsx";
+export { Pane } from "./components/pane/pane.tsx";
+export type { PaneProps } from "./components/pane/pane.tsx";
 export { Eyebrow } from "./components/eyebrow/eyebrow.tsx";
 export type { EyebrowProps } from "./components/eyebrow/eyebrow.tsx";
 export { Section, SectionRail } from "./components/section/section.tsx";
