@@ -104,7 +104,8 @@ const RULES: Readonly<Record<string, Rule>> = {
     budget: 1960,
     forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX, CONTEXTS],
   },
-  "table-select": { budget: 7820, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
+  // Checkbox renders ContextGlyph since P25 (+38 B).
+  "table-select": { budget: 7830, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   tabs: { budget: 12_900, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   // Heading uses a variant recipe, like Button.
   heading: { budget: 1910, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
