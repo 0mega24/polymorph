@@ -1,0 +1,197 @@
+# Recipes
+
+Four screens built from Polymorph parts. Each one comes from code in this repo. Imports come from
+`@omega24/polymorph`. The sources use small helpers of the demo app, so the code here is trimmed.
+
+## Settings form
+
+Use it for a page of labelled fields that work on a phone and on a wide screen.
+
+```tsx
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@omega24/polymorph";
+import { Field, FieldDescription, FieldGroup, FieldLabel, Input, Textarea } from "@omega24/polymorph";
+import { NativeSelect, NativeSelectOption } from "@omega24/polymorph";
+
+export function ProfileCard() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Profile</CardTitle>
+        <CardDescription>Labels sit above fields on phones and beside them on wider cards.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <FieldGroup>
+          <Field orientation="responsive">
+            <FieldLabel htmlFor="name">Name</FieldLabel>
+            <Input id="name" defaultValue="Ana Okafor" autoComplete="name" />
+          </Field>
+          <Field orientation="responsive">
+            <FieldLabel htmlFor="timezone">Time zone</FieldLabel>
+            <NativeSelect id="timezone" defaultValue="Europe/Berlin">
+              <NativeSelectOption value="Europe/Berlin">Berlin (UTC+1)</NativeSelectOption>
+              <NativeSelectOption value="Asia/Tokyo">Tokyo (UTC+9)</NativeSelectOption>
+            </NativeSelect>
+          </Field>
+          <Field orientation="responsive">
+            <FieldLabel htmlFor="bio">Bio</FieldLabel>
+            <Textarea id="bio" defaultValue="Product lead." />
+            <FieldDescription>Shown on your profile and in mentions.</FieldDescription>
+          </Field>
+        </FieldGroup>
+      </CardContent>
+    </Card>
+  );
+}
+```
+
+- `Field orientation="responsive"` puts the label above the control in a narrow `FieldGroup` and beside it from 28rem.
+  Use `orientation="horizontal"` for switches and checkboxes.
+- `FieldLabel htmlFor` must match the control `id`.
+- `FieldGroup` spaces the fields. `FieldError` shows an error under a field; set `data-invalid` on the `Field` and
+  `aria-invalid` on the control.
+
+Source: [profile-card.tsx](../apps/sandbox/src/screens/settings/profile-card.tsx) and the rest of
+[the settings screen](../apps/sandbox/src/screens/settings). Story: Atlas settings in
+[demo-app.stories.tsx](../apps/docs/stories/demo-app.stories.tsx).
+
+## Dashboard stat tiles
+
+Use it for a row of numbers with a trend and a progress bar. The tiles wrap by width, not by breakpoint.
+
+```tsx
+import { Badge, Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@omega24/polymorph";
+import { Grid, Progress } from "@omega24/polymorph";
+
+const STATS = [
+  { title: "Release 2.4", value: "72%", note: "18 of 25 tasks done", progress: 72, trend: "On track" },
+  { title: "In review", value: "4", note: "Waiting on a reviewer", progress: 40, trend: "Steady" },
+  { title: "Blocked", value: "2", note: "Needs a decision today", progress: 10, trend: "Action" },
+] as const;
+
+export function StatCards() {
+  return (
+    <Grid min="xs" gap="md">
+      {STATS.map((stat) => (
+        <Card key={stat.title}>
+          <CardHeader>
+            <CardDescription>{stat.title}</CardDescription>
+            <CardTitle className="text-3xl tabular-nums">{stat.value}</CardTitle>
+            <CardAction>
+              <Badge variant={stat.trend === "Action" ? "destructive" : "secondary"}>{stat.trend}</Badge>
+            </CardAction>
+          </CardHeader>
+          <CardContent className="grid gap-2">
+            <Progress value={stat.progress} aria-label={`${stat.title} progress`} />
+            <p className="text-sm text-muted-foreground">{stat.note}</p>
+          </CardContent>
+        </Card>
+      ))}
+    </Grid>
+  );
+}
+```
+
+- `Grid min="xs"` fits as many columns as the minimum tile width allows.
+- `CardAction` puts the badge in the corner of the header.
+- `Progress` needs an `aria-label`.
+
+Source: [stats.tsx](../apps/sandbox/src/screens/dashboard/stats.tsx). The source computes the numbers from the
+demo task list. Story: Atlas dashboard in [demo-app.stories.tsx](../apps/docs/stories/demo-app.stories.tsx).
+
+## Confirm a destructive action
+
+Use it before an action that cannot be undone. The dialog is a bottom sheet on phones and a modal on desktop.
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from "@omega24/polymorph";
+
+export function DeleteProject() {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button variant="outline">Delete project</Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+          <AlertDialogDescription>
+            The project, its files and its history are removed for everyone. This cannot be undone.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Keep project</AlertDialogCancel>
+          <AlertDialogAction>Delete</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+```
+
+- Name the safe choice in `AlertDialogCancel` ("Keep project"), not just "Cancel".
+- Put your action in `onClick` on `AlertDialogAction`. A client component needs `"use client"` for this; see
+  [server-and-client.md](./server-and-client.md).
+- `presentation` on `AlertDialogContent` forces `"sheet"` or `"modal"`. The default is `"auto"`.
+
+Source: [alert-dialog.stories.tsx](../apps/docs/stories/alert-dialog.stories.tsx), which is also the story.
+
+## App layout with a sidebar
+
+Use it for the frame of an app: a header, navigation and a main area.
+
+```tsx
+import {
+  AppShell,
+  AppShellAside,
+  AppShellHeader,
+  AppShellMain,
+  AppShellNav,
+  AppShellNavItem,
+  Button,
+  Icon,
+} from "@omega24/polymorph";
+
+const NAV = [
+  { label: "Home", icon: "panel-left" },
+  { label: "Search", icon: "search" },
+  { label: "Calendar", icon: "calendar" },
+] as const;
+
+export function Shell() {
+  return (
+    <AppShell>
+      <AppShellHeader>
+        <h1 className="flex-1 text-lg">Projects</h1>
+        <Button size="sm">New project</Button>
+      </AppShellHeader>
+      <AppShellNav>
+        {NAV.map((item, i) => (
+          <AppShellNavItem key={item.label} href={`#${item.label}`} icon={<Icon name={item.icon} />} active={i === 0}>
+            {item.label}
+          </AppShellNavItem>
+        ))}
+      </AppShellNav>
+      <AppShellMain className="p-4">Content</AppShellMain>
+      <AppShellAside className="p-4">Details</AppShellAside>
+    </AppShell>
+  );
+}
+```
+
+- `AppShellNav` is a bottom tab bar on phones, an icon rail on tablets and a sidebar from 1200px wide.
+- `AppShellNavItem` takes `icon` and `active` (the current page).
+- `AppShellAside` is optional. It shows beside the content only at the `wide` size class (2400px and up), so
+  make its content reachable another way on smaller screens.
+
+Source and story: [app-shell.stories.tsx](../apps/docs/stories/app-shell.stories.tsx).
