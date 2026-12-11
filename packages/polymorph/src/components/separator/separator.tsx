@@ -1,21 +1,24 @@
-"use client";
-
-import { Separator as SeparatorPrimitive } from "radix-ui";
 import type { ComponentProps, ReactElement } from "react";
 
 import { cn } from "../../lib/cn.ts";
-import { useDefaults } from "../../provider/defaults.ts";
+import { getDefaults } from "../../provider/component-defaults.ts";
 
-export type SeparatorProps = ComponentProps<typeof SeparatorPrimitive.Root>;
+export type SeparatorProps = ComponentProps<"div"> & {
+  orientation?: "horizontal" | "vertical";
+  /** Default `true`: hidden from assistive technology. `false` exposes it as a separator. */
+  decorative?: boolean;
+};
 
 /** A thin rule between content. Decorative by default; pass `decorative={false}` for a semantic separator. */
 export function Separator(ownProps: SeparatorProps): ReactElement {
-  const { className, orientation = "horizontal", decorative = true, ...props } = useDefaults("Separator", ownProps);
+  const { className, orientation = "horizontal", decorative = true, ...props } = getDefaults("Separator", ownProps);
   return (
-    <SeparatorPrimitive.Root
+    <div
       data-slot="separator"
-      decorative={decorative}
-      orientation={orientation}
+      data-orientation={orientation}
+      role={decorative ? "none" : "separator"}
+      // A separator is horizontal unless it says otherwise.
+      aria-orientation={!decorative && orientation === "vertical" ? "vertical" : undefined}
       className={cn(
         "shrink-0 bg-border",
         "data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full",

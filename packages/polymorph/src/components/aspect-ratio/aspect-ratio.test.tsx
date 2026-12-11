@@ -16,8 +16,9 @@ test("keeps content at the given ratio", () => {
   const el = screen.getByTestId("ratio");
 
   expect(el.dataset["slot"]).toBe("aspect-ratio");
-  // Radix reserves the height with padding on a wrapper: 9/16 = 56.25%.
-  expect(el.parentElement?.style.paddingBottom).toBe("56.25%");
+  // The wrapper reserves the height with CSS aspect-ratio; the content fills it.
+  expect(el.parentElement?.style.aspectRatio).toBe(`${16 / 9} / 1`);
+  expect(el.style.position).toBe("absolute");
 
   screen.getByRole("img", { name: "Landscape" });
 });

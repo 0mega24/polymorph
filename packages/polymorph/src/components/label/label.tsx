@@ -1,17 +1,15 @@
-"use client";
-
-import { Label as LabelPrimitive } from "radix-ui";
 import type { ComponentProps, ReactElement } from "react";
 
 import { cn } from "../../lib/cn.ts";
-import { useDefaults } from "../../provider/defaults.ts";
+import { getDefaults } from "../../provider/component-defaults.ts";
 
-export type LabelProps = ComponentProps<typeof LabelPrimitive.Root>;
+export type LabelProps = ComponentProps<"label">;
 
 export function Label(ownProps: LabelProps): ReactElement {
-  const { className, ...props } = useDefaults("Label", ownProps);
+  const { className, ...props } = getDefaults("Label", ownProps);
   return (
-    <LabelPrimitive.Root
+    // oxlint-disable-next-line jsx-a11y/label-has-associated-control -- the caller passes htmlFor or a nested control
+    <label
       data-slot="label"
       className={cn(
         "flex items-center gap-2 text-sm leading-none font-medium select-none",
