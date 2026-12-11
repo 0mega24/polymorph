@@ -1,9 +1,7 @@
-"use client";
-
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 
 import { cn } from "../../lib/cn.ts";
-import { useDefaults } from "../../provider/defaults.ts";
+import { getDefaults } from "../../provider/component-defaults.ts";
 
 /** Shape of a react-hook-form / Standard Schema error. */
 export type FieldErrorItem = { message?: string | undefined } | undefined;
@@ -33,7 +31,7 @@ function errorContent(errors: readonly FieldErrorItem[]): ReactNode {
 
 /** Announced as an alert. Renders nothing without children or error messages. */
 export function FieldError(ownProps: FieldErrorProps): ReactElement | null {
-  const { className, children, errors = [], ...props } = useDefaults("FieldError", ownProps);
+  const { className, children, errors = [], ...props } = getDefaults("FieldError", ownProps);
   const content = children ?? errorContent(errors);
   if (content === undefined || content === null || content === false || content === "") {
     return null;

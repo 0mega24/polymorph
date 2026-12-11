@@ -61,6 +61,7 @@ const APPS: readonly App[] = [
         /components\/aspect-ratio\/aspect-ratio\.js/u,
         /components\/label\/label\.js/u,
         /components\/progress\/progress\.js/u,
+        /components\/field\/field\.js/u,
       ],
     },
   },
