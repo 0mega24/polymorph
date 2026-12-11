@@ -4,6 +4,8 @@ import { cn } from "../../lib/cn.ts";
 import { getDefaults } from "../../provider/component-defaults.ts";
 
 export type TableProps = ComponentProps<"table"> & {
+  /** Accessible name of the scroll container (a focusable region), e.g. "Invoices". */
+  scrollLabel: string;
   /** Keep the first column in view while the rest of the table scrolls sideways. */
   stickyFirstColumn?: boolean;
   /** Keep the header row in view while the rows scroll; the table is then at most 70% of the screen high. */
@@ -27,14 +29,22 @@ const STICKY_HEADER = "max-h-[70svh] [&_thead]:sticky [&_thead]:top-0 [&_thead]:
 
 /**
  * The table scrolls sideways inside its own container, so wide tables never push the page wider than the screen.
- * The container is focusable so keyboard users can scroll it.
+ * The container is a focusable region named by `scrollLabel`, so keyboard users can scroll it and hear what it is.
  */
 export function Table(ownProps: TableProps): ReactElement {
-  const { className, stickyFirstColumn = false, stickyHeader = false, ...props } = getDefaults("Table", ownProps);
+  const {
+    className,
+    scrollLabel,
+    stickyFirstColumn = false,
+    stickyHeader = false,
+    ...props
+  } = getDefaults("Table", ownProps);
   return (
-    <div
+    // A named section is a region landmark.
+    <section
       data-slot="table-container"
       data-sticky-first-column={stickyFirstColumn ? "" : undefined}
+      aria-label={scrollLabel}
       // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region must be keyboard-scrollable (WCAG 2.1.1)
       tabIndex={0}
       className={cn(
@@ -44,7 +54,7 @@ export function Table(ownProps: TableProps): ReactElement {
       )}
     >
       <table data-slot="table" className={cn("w-full caption-bottom text-sm", className)} {...props} />
-    </div>
+    </section>
   );
 }
 

@@ -18,7 +18,7 @@ export const Default: Story = {
       </p>
       <Sidenote>An aside that sits inline here and moves into the margin under some shapes.</Sidenote>
       <PullQuote cite="Ada">The point of a system is that you stop thinking about it.</PullQuote>
-      <CodeBlock>pnpm add @omega24/polymorph</CodeBlock>
+      <CodeBlock aria-label="Install command">pnpm add @omega24/polymorph</CodeBlock>
     </Prose>
   ),
 };
@@ -27,7 +27,7 @@ export const LongContent: Story = {
   render: (args) => (
     <Prose {...args}>
       <p>{"Words that keep going. ".repeat(80)}</p>
-      <CodeBlock>{`const aVeryLongLine = ${"'x' + ".repeat(20)}'end';`}</CodeBlock>
+      <CodeBlock aria-label="Long line">{`const aVeryLongLine = ${"'x' + ".repeat(20)}'end';`}</CodeBlock>
       <PullQuote>A quote without a cite line.</PullQuote>
     </Prose>
   ),

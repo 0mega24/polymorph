@@ -151,7 +151,7 @@ export function Product(): ReactElement {
       </Section>
       <Section tone="alt">
         <Rail label="Specifications">
-          <Table>
+          <Table scrollLabel="Specifications">
             <TableBody>
               {SPECS.map(([name, value]) => (
                 <TableRow key={name}>
