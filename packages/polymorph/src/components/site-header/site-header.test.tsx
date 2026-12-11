@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, expect, test } from "vitest";
 
+import { SiteHeaderSheetMenu } from "./site-header-sheet.tsx";
 import { SiteHeader } from "./site-header.tsx";
 
 afterEach(cleanup);
 
-test("shows brand, nav and actions; the menu button opens a sheet with the links", () => {
+test("shows brand, nav and actions; the menu button shows the one nav as a popover", () => {
   render(
     <SiteHeader
       brand="Atlas"
@@ -21,10 +23,18 @@ test("shows brand, nav and actions; the menu button opens a sheet with the links
   screen.getByText("Atlas");
   screen.getByRole("button", { name: "Sign in" });
 
-  fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+  const nav = screen.getByRole("navigation", { hidden: true });
 
-  // The open sheet hides the page behind it, so only the menu's copy of the link is exposed.
-  within(screen.getByRole("dialog")).getByRole("link", { name: "Docs" });
+  expect(nav.getAttribute("popover")).toBe("auto");
+  expect(screen.getByRole("button", { name: "Menu" }).getAttribute("popovertarget")).toBe(nav.id);
+  expect(screen.getAllByRole("link", { name: "Docs", hidden: true })).toHaveLength(1);
+});
+
+test("renders on the server with no client code", () => {
+  const html = renderToString(<SiteHeader brand="Atlas" menuLabel="Menu" nav={<a href="/docs">Docs</a>} />);
+
+  expect(html.match(/<nav/gu)).toHaveLength(1);
+  expect(html).toMatch(/popovertarget="[^"]+"/iu);
 });
 
 test("without nav there is no menu button", () => {
@@ -47,4 +57,26 @@ test("the brand uses the heading type and `contained` limits the bar to the wrap
 
   expect(screen.getByText("Atlas").className).toContain("heading-type");
   expect(screen.getByText("Atlas").parentElement?.className).toContain("max-w-(--pm-wrap-width,75rem)");
+});
+
+test("`menu` replaces the built-in menu: the opt-in sheet menu opens a dialog with the links", () => {
+  render(
+    <SiteHeader
+      brand="Atlas"
+      menuLabel="Menu"
+      nav={<a href="/docs">Docs</a>}
+      menu={
+        <SiteHeaderSheetMenu label="Menu">
+          <a href="/docs">Docs</a>
+        </SiteHeaderSheetMenu>
+      }
+    />,
+  );
+
+  expect(screen.getByRole("banner").querySelector("[popover]")).toBeNull();
+
+  fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+
+  // The open sheet hides the page behind it, so only the menu's copy of the link is exposed.
+  within(screen.getByRole("dialog")).getByRole("link", { name: "Docs" });
 });
