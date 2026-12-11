@@ -10,7 +10,7 @@ export function StatusBar(ownProps: ComponentProps<"div">): ReactElement {
   return (
     <div
       data-slot="status-bar"
-      className={cn("flex items-center gap-3 overflow-hidden bg-muted text-sm whitespace-nowrap", className)}
+      className={cn("flex items-center gap-3 overflow-x-auto bg-muted text-sm whitespace-nowrap", className)}
       {...props}
     />
   );
@@ -27,8 +27,12 @@ export function StatusBarChip(ownProps: ComponentProps<"span">): ReactElement {
   );
 }
 
-/** Pass `aria-label` (e.g. "Sections") so the landmark has a name. */
-export function StatusBarTabs(ownProps: ComponentProps<"nav">): ReactElement {
+export type StatusBarTabsProps = ComponentProps<"nav"> & {
+  /** The landmark's name (e.g. "Sections"). */
+  "aria-label": string;
+};
+
+export function StatusBarTabs(ownProps: StatusBarTabsProps): ReactElement {
   const { className, ...props } = getDefaults("StatusBarTabs", ownProps);
   return <nav data-slot="status-bar-tabs" className={cn("flex items-center", className)} {...props} />;
 }

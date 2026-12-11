@@ -55,3 +55,10 @@ test("asChild renders on a router-link child", () => {
 test("renders on the server", () => {
   expect(renderToString(<Bar />)).toContain('data-slot="status-bar-tab"');
 });
+
+test("the nav name is required by the type", () => {
+  // @ts-expect-error a nav without a name is a type error
+  render(<StatusBarTabs />);
+
+  expect(screen.getByRole("navigation").dataset["slot"]).toBe("status-bar-tabs");
+});

@@ -193,7 +193,7 @@ export {
   StatusBarTab,
   StatusBarTabs,
 } from "./components/status-bar/status-bar.tsx";
-export type { StatusBarTabProps } from "./components/status-bar/status-bar.tsx";
+export type { StatusBarTabProps, StatusBarTabsProps } from "./components/status-bar/status-bar.tsx";
 export { Eyebrow } from "./components/eyebrow/eyebrow.tsx";
 export type { EyebrowProps } from "./components/eyebrow/eyebrow.tsx";
 export { Section, SectionRail } from "./components/section/section.tsx";
