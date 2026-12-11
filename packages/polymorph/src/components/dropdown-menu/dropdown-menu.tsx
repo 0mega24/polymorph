@@ -4,7 +4,7 @@ import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 import type { ComponentProps, ReactElement } from "react";
 
 import { chevronRightGlyph } from "../../icons/builtin/chevron-right.tsx";
-import { Glyph } from "../../icons/glyph.tsx";
+import { ContextGlyph } from "../../icons/context-glyph.tsx";
 import { useDefaults } from "../../provider/defaults.ts";
 import { dropdownMenuVariants } from "./dropdown-menu.styles.ts";
 
@@ -78,9 +78,9 @@ export function DropdownMenuSubTrigger(
       {...props}
     >
       {children}
-      <Glyph name="chevron-right" className={styles.chevron()}>
+      <ContextGlyph name="chevron-right" className={styles.chevron()}>
         {chevronRightGlyph}
-      </Glyph>
+      </ContextGlyph>
     </DropdownMenuPrimitive.SubTrigger>
   );
 }

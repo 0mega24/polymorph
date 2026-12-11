@@ -45,11 +45,18 @@ const APPS: readonly App[] = [
     devDependencies: ["tailwindcss", "@tailwindcss/postcss", "postcss", "typescript", "@types/react", "@types/node"],
     scripts: ["build"],
     cssDir: ".next/static",
-    // Checkbox is a client component; Card, Badge and Button render in the server component with no client JS.
+    // Checkbox is a client component; the parts in `absent` render in the server component with no client JS.
     clientManifest: {
       dir: ".next/server/app",
       present: [/components\/checkbox\/checkbox\.js/u],
-      absent: [/components\/card\/card\.js/u, /components\/badge\/badge\.js/u, /components\/button\/button\.js/u],
+      absent: [
+        /components\/card\/card\.js/u,
+        /components\/badge\/badge\.js/u,
+        /components\/button\/button\.js/u,
+        /components\/breadcrumb\/breadcrumb\.js/u,
+        /components\/spinner\/spinner\.js/u,
+        /components\/native-select\/native-select\.js/u,
+      ],
     },
   },
 ];

@@ -4,6 +4,7 @@ import { Direction } from "radix-ui";
 import { createContext, useContext } from "react";
 import type { ReactElement, ReactNode } from "react";
 
+import { setIcons } from "../icons/app-icons.ts";
 import { IconContext } from "../icons/context.ts";
 import type { IconSet } from "../icons/names.ts";
 import { setComponentDefaults } from "./component-defaults.ts";
@@ -29,10 +30,15 @@ const InsideProvider = createContext(false);
 export function PolymorphProvider({ icons, dir, components, children }: PolymorphProviderProps): ReactElement {
   const parentIcons = useContext(IconContext);
   const nested = useContext(InsideProvider);
-  // Only the root provider sets the app-wide defaults that server-safe display components read; a nested
-  // provider's defaults reach interactive components only (they read the context).
-  if (components !== undefined && !nested) {
-    setComponentDefaults(components);
+  // Only the root provider sets the app-wide defaults and icons that server-safe components read; a nested
+  // provider's defaults and icons reach client components only (they read the context).
+  if (!nested) {
+    if (components !== undefined) {
+      setComponentDefaults(components);
+    }
+    if (icons !== undefined) {
+      setIcons(icons);
+    }
   }
   return (
     <InsideProvider value>

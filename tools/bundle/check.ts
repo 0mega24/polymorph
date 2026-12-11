@@ -31,14 +31,14 @@ const RADIX_EXCEPT_ASPECT_RATIO = /@radix-ui\/react-(?!aspect-ratio|primitive|sl
 const RADIX_EXCEPT_SEPARATOR = /@radix-ui\/react-(?!separator|primitive|slot|compose-refs)/u;
 const TAILWIND_VARIANTS = /tailwind-variants/u;
 const PROVIDER = /polymorph\/dist\/provider\//u;
-// The defaults context: server-safe display components read app-wide defaults without it.
-const DEFAULTS_CONTEXT = /polymorph\/dist\/provider\/defaults\.js$/u;
+// The defaults and icon contexts: server-safe parts read app-wide defaults and icons without them.
+const CONTEXTS = /polymorph\/dist\/(?:provider\/defaults|icons\/context(?:-glyph)?)\.js$/u;
 // The name-to-glyph map behind <Icon name>: components import one module per built-in glyph instead.
 const ICON_MAP = /polymorph\/dist\/icons\/icon\.js$/u;
 
 const RULES: Readonly<Record<string, Rule>> = {
-  "app-shell": { budget: 2600, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, DEFAULTS_CONTEXT] },
-  button: { budget: 2180, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, DEFAULTS_CONTEXT] },
+  "app-shell": { budget: 2600, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
+  button: { budget: 2180, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   icon: { budget: 1450, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX] },
   provider: { budget: 540, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX_EXCEPT_SLOT] },
   // Preset b: the type and shape tables (variables and per-shape rules) add about 2.1 KB.
@@ -48,9 +48,9 @@ const RULES: Readonly<Record<string, Rule>> = {
   "preset-decode": { budget: 2000, forbid: [PRESET_ENGINE, ADAPTERS, CLI, RADIX, TAILWIND_VARIANTS, /react/u] },
   "lucide-adapter": { budget: 4000, forbid: [ANY_PRESET, CLI, RADIX, TAILWIND_VARIANTS] },
   label: { budget: 2950, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
-  input: { budget: 840, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
-  textarea: { budget: 810, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
-  "native-select": { budget: 1770, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, DEFAULTS_CONTEXT] },
+  input: { budget: 840, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  textarea: { budget: 810, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  "native-select": { budget: 1760, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, CONTEXTS] },
   field: { budget: 4110, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   "input-group": { budget: 3470, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   checkbox: { budget: 7730, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
@@ -75,13 +75,13 @@ const RULES: Readonly<Record<string, Rule>> = {
   },
   skeleton: {
     budget: 540,
-    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, DEFAULTS_CONTEXT],
+    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS],
   },
-  kbd: { budget: 740, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, DEFAULTS_CONTEXT] },
-  badge: { budget: 2220, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, DEFAULTS_CONTEXT] },
+  kbd: { budget: 740, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS] },
+  badge: { budget: 2220, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   spinner: {
-    budget: 890,
-    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, ICON_MAP, DEFAULTS_CONTEXT],
+    budget: 880,
+    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, ICON_MAP, CONTEXTS],
   },
   dialog: { budget: 17_920, cap: 38_400, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   "alert-dialog": { budget: 18_400, cap: 38_000, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
@@ -90,39 +90,40 @@ const RULES: Readonly<Record<string, Rule>> = {
   tooltip: { budget: 24_490, cap: 45_000, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   "dropdown-menu": { budget: 35_770, cap: 57_500, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   toaster: { budget: 11_900, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
-  card: { budget: 1130, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
-  item: { budget: 2730, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, DEFAULTS_CONTEXT] },
+  card: { budget: 1130, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  item: { budget: 2730, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   "ordered-list": { budget: 3470, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX] },
   avatar: { budget: 4700, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
-  alert: { budget: 1330, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
-  empty: { budget: 1420, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
+  alert: { budget: 1330, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  empty: { budget: 1420, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   progress: { budget: 4500, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   // Sticky header (P34).
-  table: { budget: 1250, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
+  table: { budget: 1250, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   // Destructive variant from P31 (buttonVariants).
   "table-sort": {
     budget: 1960,
-    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX, DEFAULTS_CONTEXT],
+    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX, CONTEXTS],
   },
-  "table-select": { budget: 7820, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
+  // Checkbox renders ContextGlyph since P25 (+38 B).
+  "table-select": { budget: 7830, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   tabs: { budget: 12_900, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   // Heading uses a variant recipe, like Button.
-  heading: { budget: 1910, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, DEFAULTS_CONTEXT] },
+  heading: { budget: 1910, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   container: { budget: 700, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, PROVIDER] },
-  "dated-list": { budget: 880, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
-  eyebrow: { budget: 1430, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, DEFAULTS_CONTEXT] },
-  section: { budget: 1400, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
-  prose: { budget: 920, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
-  "code-block": { budget: 660, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
-  stat: { budget: 860, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
-  sparkline: { budget: 940, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
+  "dated-list": { budget: 880, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  eyebrow: { budget: 1430, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
+  section: { budget: 1400, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  prose: { budget: 920, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  "code-block": { budget: 660, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  stat: { budget: 860, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  sparkline: { budget: 940, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   "tile-grid": { budget: 660, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, TAILWIND_VARIANTS] },
-  rating: { budget: 1020, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
-  price: { budget: 660, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
-  breadcrumb: { budget: 2230, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX] },
+  rating: { budget: 1020, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  price: { budget: 660, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  breadcrumb: { budget: 2200, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX, CONTEXTS] },
   // Destructive variant from P31 (buttonVariants).
-  pagination: { budget: 3500, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX, DEFAULTS_CONTEXT] },
-  "site-footer": { budget: 610, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, DEFAULTS_CONTEXT] },
+  pagination: { budget: 3500, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX, CONTEXTS] },
+  "site-footer": { budget: 610, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   "site-header": { budget: 19_380, cap: 38_300, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   // Accordion and Collapsible share Radix's collapsible primitive, so they are measured together.
   accordion: { budget: 11_480, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },

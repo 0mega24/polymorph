@@ -5,7 +5,7 @@ import type { ComponentProps, KeyboardEvent, ReactElement, RefObject } from "rea
 
 import { chevronDownGlyph } from "../../icons/builtin/chevron-down.tsx";
 import { chevronUpGlyph } from "../../icons/builtin/chevron-up.tsx";
-import { Glyph } from "../../icons/glyph.tsx";
+import { ContextGlyph } from "../../icons/context-glyph.tsx";
 import { cn } from "../../lib/cn.ts";
 import { useDefaults } from "../../provider/defaults.ts";
 import { Button } from "../button/button.tsx";
@@ -97,7 +97,7 @@ export function OrderedListItem(ownProps: OrderedListItemProps): ReactElement {
               move("up");
             }}
           >
-            <Glyph name="chevron-up">{chevronUpGlyph}</Glyph>
+            <ContextGlyph name="chevron-up">{chevronUpGlyph}</ContextGlyph>
           </MoveButton>
           <MoveButton
             ref={down}
@@ -107,7 +107,7 @@ export function OrderedListItem(ownProps: OrderedListItemProps): ReactElement {
               move("down");
             }}
           >
-            <Glyph name="chevron-down">{chevronDownGlyph}</Glyph>
+            <ContextGlyph name="chevron-down">{chevronDownGlyph}</ContextGlyph>
           </MoveButton>
         </ItemActions>
       </li>

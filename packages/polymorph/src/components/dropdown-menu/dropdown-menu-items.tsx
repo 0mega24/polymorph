@@ -5,7 +5,7 @@ import type { ComponentProps, ReactElement } from "react";
 
 import { checkGlyph } from "../../icons/builtin/check.tsx";
 import { circleGlyph } from "../../icons/builtin/circle.tsx";
-import { Glyph } from "../../icons/glyph.tsx";
+import { ContextGlyph } from "../../icons/context-glyph.tsx";
 import type { VariantProps } from "../../lib/variants.ts";
 import { useDefaults } from "../../provider/defaults.ts";
 import { dropdownMenuVariants } from "./dropdown-menu.styles.ts";
@@ -39,9 +39,9 @@ export function DropdownMenuCheckboxItem(
     >
       <span className={styles.indicator()}>
         <DropdownMenuPrimitive.ItemIndicator>
-          <Glyph name="check" className="size-4">
+          <ContextGlyph name="check" className="size-4">
             {checkGlyph}
-          </Glyph>
+          </ContextGlyph>
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -67,9 +67,9 @@ export function DropdownMenuRadioItem(ownProps: ComponentProps<typeof DropdownMe
     >
       <span className={styles.indicator()}>
         <DropdownMenuPrimitive.ItemIndicator>
-          <Glyph name="circle" className="size-2 fill-current">
+          <ContextGlyph name="circle" className="size-2 fill-current">
             {circleGlyph}
-          </Glyph>
+          </ContextGlyph>
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
