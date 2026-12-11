@@ -7,7 +7,7 @@ import { Direction } from "radix-ui";
 import { afterEach, expect, test } from "vitest";
 
 import { renderCounter } from "../../test/render-count.tsx";
-import { Label } from "../components/label/label.tsx";
+import { Switch } from "../components/switch/switch.tsx";
 import { Icon } from "../icons/icon.tsx";
 import type { IconSet } from "../icons/names.ts";
 import type { ComponentDefaults } from "./defaults.ts";
@@ -33,8 +33,8 @@ const children = (
     <Counted id="icon">
       <Icon name="check" />
     </Counted>
-    <Counted id="label">
-      <Label>Name</Label>
+    <Counted id="switch">
+      <Switch aria-label="Name" />
     </Counted>
     <Counted id="dir">
       <ShowDir />
@@ -48,8 +48,8 @@ const children = (
 type Setup = { icons: IconSet; components: ComponentDefaults; dir: "ltr" | "rtl" };
 const STAR: IconSet = { check: Star };
 const DOT: IconSet = { check: Dot };
-const LOOSE: ComponentDefaults = { Label: { className: "gap-1" } };
-const TIGHT: ComponentDefaults = { Label: { className: "gap-3" } };
+const LOOSE: ComponentDefaults = { Switch: { className: "gap-1" } };
+const TIGHT: ComponentDefaults = { Switch: { className: "gap-3" } };
 const start: Setup = { icons: STAR, components: LOOSE, dir: "ltr" };
 
 const tree = ({ icons, components, dir }: Setup) => (
@@ -68,7 +68,7 @@ function countsAfterChange(change: Partial<Setup>): Record<string, number> {
 
 test.each([
   ["icons", { icons: DOT }, { icon: 1 }],
-  ["component defaults", { components: TIGHT }, { label: 1 }],
+  ["component defaults", { components: TIGHT }, { switch: 1 }],
   ["direction", { dir: "rtl" }, { dir: 1 }],
   ["nothing", {}, {}],
 ] as const)("a change of %s re-renders only the parts that read it", (_, change, expected) => {

@@ -37,12 +37,10 @@ starts with `"use client"`.
 | input-group | none | client | 3425 | [story](../../../../apps/docs/stories/input-group.stories.tsx) |
 | item | none | server-safe | 2651 | [story](../../../../apps/docs/stories/item.stories.tsx) |
 | kbd | none | server-safe | 710 | [story](../../../../apps/docs/stories/kbd.stories.tsx) |
-| label | Label | client | 2633 | [story](../../../../apps/docs/stories/label.stories.tsx) |
+| label | none | server-safe | 595 | [story](../../../../apps/docs/stories/label.stories.tsx) |
 | native-select | none | server-safe | 1717 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
 | ordered-list | none | client | 3437 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
 | pagination | none | client | 3388 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
-| label | none | server-safe | 595 | [story](../../../../apps/docs/stories/label.stories.tsx) |
-| native-select | none | client | 1725 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
 | popover | Popover | client | 27473 | [story](../../../../apps/docs/stories/popover.stories.tsx) |
 | price | none | server-safe | 637 | [story](../../../../apps/docs/stories/price.stories.tsx) |
 | progress | none | server-safe | 870 | [story](../../../../apps/docs/stories/progress.stories.tsx) |
@@ -51,10 +49,8 @@ starts with `"use client"`.
 | rating | none | server-safe | 987 | [story](../../../../apps/docs/stories/rating.stories.tsx) |
 | reel | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/reel.stories.tsx) |
 | section | none | server-safe | 1356 | [story](../../../../apps/docs/stories/section.stories.tsx) |
-| separator | Separator | client | 2702 | [story](../../../../apps/docs/stories/separator.stories.tsx) |
-| sheet | Dialog | client | 17379 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
 | separator | none | server-safe | 626 | [story](../../../../apps/docs/stories/separator.stories.tsx) |
-| sheet | Dialog | client | 17338 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
+| sheet | Dialog | client | 17379 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
 | sidebar-layout | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/sidebar-layout.stories.tsx) |
 | site-footer | none | server-safe | 589 | [story](../../../../apps/docs/stories/site-footer.stories.tsx) |
 | site-header | none | client | 3061 | [story](../../../../apps/docs/stories/site-header.stories.tsx) |
