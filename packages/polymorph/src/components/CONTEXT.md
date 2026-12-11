@@ -23,6 +23,7 @@ Do NOT load: other component folders you do not change, `../preset/` internals, 
    Variant words: `variant` is the look (`default`, `outline`, `ghost`, `destructive`, …), `size` is `sm`/`md`/`lg`,
    `tone` is the surface colour of a region (Section). Do not add synonyms (`intent`, `color`, `kind`); other
    axes take the name of the layout idea (`orientation`, `side`, `align`).
+   Each link part takes `asChild` (through `../lib/slot.tsx`), so a router link can render it.
    Icons: `<Glyph name="x">{xGlyph}</Glyph>` with `../icons/builtin/x.tsx`, not `<Icon name>` (it bundles every glyph).
    `Glyph` reads the app-wide set (`setIcons`) and is server-safe; a client part uses `ContextGlyph` (same props),
    so a nested provider's icons reach it.

@@ -24,7 +24,7 @@ starts with `"use client"`.
 | collapsible | Collapsible | client | — | [story](../../../../apps/docs/stories/collapsible.stories.tsx) |
 | container | none | server-safe | 447 | [story](../../../../apps/docs/stories/container.stories.tsx) |
 | cover | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cover.stories.tsx) |
-| dated-list | none | server-safe | 853 | [story](../../../../apps/docs/stories/dated-list.stories.tsx) |
+| dated-list | none | server-safe | 1753 | [story](../../../../apps/docs/stories/dated-list.stories.tsx) |
 | dialog | Dialog | client | 17446 | [story](../../../../apps/docs/stories/dialog.stories.tsx) |
 | dropdown-menu | DropdownMenu | client | 34755 | [story](../../../../apps/docs/stories/dropdown-menu.stories.tsx) |
 | empty | none | server-safe | 1378 | [story](../../../../apps/docs/stories/empty.stories.tsx) |
