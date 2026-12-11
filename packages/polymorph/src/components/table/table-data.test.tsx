@@ -13,7 +13,7 @@ const labels = { ascending: "Sort by name, A to Z", descending: "Sort by name, Z
 
 function Example({ sort }: { sort?: "ascending" | "descending" }) {
   return (
-    <Table stickyHeader>
+    <Table scrollLabel="People" stickyHeader>
       <TableHeader>
         <TableRow>
           <TableSelectCell head aria-label="Select all" checked="indeterminate" />
