@@ -184,6 +184,8 @@ export { DatedList, DatedRow } from "./components/dated-list/dated-list.tsx";
 export type { DatedRowProps } from "./components/dated-list/dated-list.tsx";
 export { Pane } from "./components/pane/pane.tsx";
 export type { PaneProps } from "./components/pane/pane.tsx";
+export { HeatmapCalendar } from "./components/heatmap-calendar/heatmap-calendar.tsx";
+export type { HeatmapCalendarProps, HeatmapDay } from "./components/heatmap-calendar/heatmap-calendar.tsx";
 export { Eyebrow } from "./components/eyebrow/eyebrow.tsx";
 export type { EyebrowProps } from "./components/eyebrow/eyebrow.tsx";
 export { Section, SectionRail } from "./components/section/section.tsx";
