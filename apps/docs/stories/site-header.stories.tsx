@@ -1,0 +1,39 @@
+import { Button, SiteHeader } from "@omega24/polymorph";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+
+const LINKS = ["Product", "Docs", "Pricing", "Changelog"];
+
+const meta = {
+  title: "Layout/Site Header",
+  component: SiteHeader,
+  parameters: { layout: "fullscreen" },
+  args: {
+    brand: "Atlas",
+    menuLabel: "Menu",
+    nav: LINKS.map((link) => (
+      <a key={link} href={`#${link}`}>
+        {link}
+      </a>
+    )),
+    actions: <Button size="sm">Sign in</Button>,
+  },
+} satisfies Meta<typeof SiteHeader>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+export const NoNav: Story = { args: { nav: undefined } };
+export const LongContent: Story = {
+  args: { brand: "A company name that is far too long for a header on a phone screen" },
+};
+export const RightToLeft: Story = {
+  args: { brand: "أطلس", menuLabel: "القائمة" },
+  decorators: [
+    (Story) => (
+      <div dir="rtl">
+        <Story />
+      </div>
+    ),
+  ],
+};

@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@omega24/polymorph": ["../../packages/polymorph/src/index.ts"],
+      "@omega24/polymorph/preset": ["../../packages/polymorph/src/preset/index.ts"],
+      "@omega24/polymorph/icons/*": ["../../packages/polymorph/src/icons/adapters/*"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

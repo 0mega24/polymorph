@@ -1,0 +1,81 @@
+import {
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  PolymorphProvider,
+} from "@omega24/polymorph";
+import type { Presentation } from "@omega24/polymorph";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+
+import { InStory } from "./in-story.tsx";
+
+const PARAGRAPHS = Array.from(
+  { length: 12 },
+  (_, i) =>
+    `Section ${i + 1}. These terms describe how your workspace data is stored, who can see it, and how long it is kept after you leave. Scroll to read them all before accepting.`,
+);
+
+function Example({ presentation = "auto", long = false }: { presentation?: Presentation; long?: boolean }) {
+  return (
+    <InStory>
+      {(container) => (
+        <Dialog defaultOpen>
+          <DialogTrigger asChild>
+            <Button variant="outline">Edit profile</Button>
+          </DialogTrigger>
+          <DialogContent presentation={presentation} container={container}>
+            <DialogHeader>
+              <DialogTitle>{long ? "Terms of service" : "Edit profile"}</DialogTitle>
+              <DialogDescription>
+                {long ? "Please read the full terms." : "Changes to your profile are visible to your team."}
+              </DialogDescription>
+            </DialogHeader>
+            {long ? (
+              <div className="grid gap-3 text-sm">
+                {PARAGRAPHS.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </div>
+            ) : null}
+            <DialogFooter>
+              <DialogClose asChild>
+                <Button variant="outline">Cancel</Button>
+              </DialogClose>
+              <Button>{long ? "Accept" : "Save changes"}</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+    </InStory>
+  );
+}
+
+const meta = {
+  title: "Overlays/Dialog",
+  component: Example,
+} satisfies Meta<typeof Example>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** Bottom sheet on phones and touch screens, centred modal on expanded screens with a mouse. */
+export const Auto: Story = {};
+export const Sheet: Story = { args: { presentation: "sheet" } };
+export const Modal: Story = { args: { presentation: "modal" } };
+export const LongContent: Story = { args: { long: true } };
+
+export const RightToLeft: Story = {
+  render: () => (
+    <PolymorphProvider dir="rtl">
+      <div dir="rtl">
+        <Example />
+      </div>
+    </PolymorphProvider>
+  ),
+};

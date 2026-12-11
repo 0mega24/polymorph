@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "@omega24/polymorph/theme.css";
+@import "./look-lab/fonts.css";
+
+/* The workspace library's classes live in src, not dist. */
+@source "../../../packages/polymorph/src";

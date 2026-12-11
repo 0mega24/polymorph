@@ -1,0 +1,11 @@
+/* Fonts of the six type paradigms (LOOK_TYPE_FONTS), self-hosted through Fontsource. */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource-variable/crimson-pro";
+@import "@fontsource-variable/crimson-pro/wght-italic.css";
+@import "@fontsource-variable/ubuntu-sans";
+@import "@fontsource-variable/noto-serif-display";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/lato/300.css";
+@import "@fontsource/lato/400.css";
+@import "@fontsource/lato/700.css";

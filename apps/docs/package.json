@@ -1,0 +1,24 @@
+{
+  "name": "docs",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build -o storybook-static",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@omega24/polymorph": "workspace:*",
+    "@storybook/react-vite": "^10.6.9",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-scan": "0.5.7",
+    "storybook": "^10.6.9",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
+  }
+}
