@@ -186,6 +186,14 @@ export { Pane } from "./components/pane/pane.tsx";
 export type { PaneProps } from "./components/pane/pane.tsx";
 export { HeatmapCalendar } from "./components/heatmap-calendar/heatmap-calendar.tsx";
 export type { HeatmapCalendarProps, HeatmapDay } from "./components/heatmap-calendar/heatmap-calendar.tsx";
+export {
+  StatusBar,
+  StatusBarChip,
+  StatusBarHints,
+  StatusBarTab,
+  StatusBarTabs,
+} from "./components/status-bar/status-bar.tsx";
+export type { StatusBarTabProps } from "./components/status-bar/status-bar.tsx";
 export { Eyebrow } from "./components/eyebrow/eyebrow.tsx";
 export type { EyebrowProps } from "./components/eyebrow/eyebrow.tsx";
 export { Section, SectionRail } from "./components/section/section.tsx";
