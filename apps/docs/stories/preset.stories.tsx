@@ -3,6 +3,8 @@ import { applyPreset, DEFAULT_CONFIG, decode, encode, palette } from "@omega24/p
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useLayoutEffect, useRef } from "react";
 
+import { presetCode } from "../.storybook/preset-code.ts";
+
 const DEFAULT_CODE = encode(DEFAULT_CONFIG);
 
 function PresetPreview({ code }: { code: string }) {
@@ -46,7 +48,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+// Follows the toolbar (preset, type, shape, palette); the named stories below keep their own codes.
+export const Default: Story = {
+  render: (_, { globals }) => <PresetPreview code={presetCode(globals)} />,
+};
 export const WarmHighContrast: Story = {
   args: { code: encode({ ...DEFAULT_CONFIG, brandHue: 30, brandChroma: 0.2, neutralHue: 40, contrast: "high" }) },
 };

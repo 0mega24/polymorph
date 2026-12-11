@@ -1,35 +1,33 @@
 import { ThemeScope } from "@omega24/polymorph";
+import { LOOK_PALETTES, SHAPES, TYPES } from "@omega24/polymorph/preset";
 import type { Decorator, Preview } from "@storybook/react-vite";
 
 import { profiles } from "../../../e2e/devices.ts";
 import { presets } from "../../../e2e/presets.ts";
 import { ParityBoard } from "./parity-board.tsx";
+import { DEFAULT_PRESET, globalString, presetCode } from "./preset-code.ts";
+import { ThemeBody } from "./theme-body.tsx";
 
 import "../styles.css";
 
-const DEFAULT_PRESET = presets["Default"] ?? "";
-
-/** Storybook globals are untyped; read one as a string with a fallback. */
-const globalString = (value: unknown, fallback: string): string =>
-  typeof value === "string" && value !== "" ? value : fallback;
-
 /** Wraps every story in the chosen preset and light/dark mode (toolbar, or `globals=` in the URL). */
-const withTheme: Decorator = (Story, { globals }) => (
-  <ThemeScope
-    preset={globalString(globals["preset"], DEFAULT_PRESET)}
-    className={`${globalString(globals["theme"], "light")} min-h-dvh bg-background p-4 text-foreground`}
-  >
-    <Story />
-  </ThemeScope>
-);
+const withTheme: Decorator = (Story, { globals }) => {
+  const preset = presetCode(globals);
+  const mode = globalString(globals["theme"], "light");
+  return (
+    <ThemeScope preset={preset} className={`${mode} min-h-dvh bg-background p-4 text-foreground`}>
+      <ThemeBody preset={preset} mode={mode} />
+      <Story />
+    </ThemeScope>
+  );
+};
 
 const withParity: Decorator = (Story, { globals, id }) => {
   if (globals["parity"] !== "on") {
     return <Story />;
   }
-  const preset = globalString(globals["preset"], DEFAULT_PRESET);
   const theme = globalString(globals["theme"], "light");
-  return <ParityBoard storyId={id} globals={`parity:off;preset:${preset};theme:${theme}`} />;
+  return <ParityBoard storyId={id} globals={`parity:off;preset:${presetCode(globals)};theme:${theme}`} />;
 };
 
 const viewports = Object.fromEntries(
@@ -55,6 +53,23 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    type: {
+      description: "Type paradigm (overrides the preset's)",
+      toolbar: { title: "Type", icon: "text", items: [...TYPES], dynamicTitle: true },
+    },
+    shape: {
+      description: "Shape paradigm (overrides the preset's)",
+      toolbar: { title: "Shape", icon: "box", items: [...SHAPES], dynamicTitle: true },
+    },
+    palette: {
+      description: "Look palette (overrides the preset's colours)",
+      toolbar: {
+        title: "Palette",
+        icon: "paintbrush",
+        items: ["default", ...Object.keys(LOOK_PALETTES)],
+        dynamicTitle: true,
+      },
+    },
     theme: {
       description: "Light or dark",
       toolbar: { title: "Theme", icon: "mirror", items: ["light", "dark"], dynamicTitle: true },
@@ -72,7 +87,14 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { preset: DEFAULT_PRESET, theme: "light", parity: "off" },
+  initialGlobals: {
+    preset: DEFAULT_PRESET,
+    type: "default",
+    shape: "default",
+    palette: "default",
+    theme: "light",
+    parity: "off",
+  },
   parameters: { layout: "fullscreen", viewport: { options: viewports } },
 };
 
