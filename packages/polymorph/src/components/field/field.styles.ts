@@ -9,7 +9,7 @@ const horizontal = [
 ];
 
 export const fieldVariants = variants({
-  base: "group/field flex w-full min-w-0 gap-3 data-[invalid=true]:text-destructive",
+  base: "group/field flex w-full min-w-0 gap-3 has-[[aria-invalid=true]]:text-destructive data-[invalid=true]:text-destructive",
   variants: {
     orientation: {
       vertical: "flex-col [&>*]:w-full [&>.sr-only]:w-auto",
