@@ -1,0 +1,91 @@
+"use client";
+
+import { Dialog as DialogPrimitive } from "radix-ui";
+import type { ComponentProps, ReactElement } from "react";
+
+import { usePresentation } from "../../hooks/use-presentation.ts";
+import type { Presentation } from "../../hooks/use-presentation.ts";
+import { closeGlyph } from "../../icons/builtin/close.tsx";
+import { Glyph } from "../../icons/glyph.tsx";
+import { useDefaults } from "../../provider/defaults.ts";
+import { dialogVariants } from "./dialog.styles.ts";
+
+export type DialogProps = ComponentProps<typeof DialogPrimitive.Root>;
+
+export function Dialog(ownProps: DialogProps): ReactElement {
+  const props = useDefaults<DialogProps & { className?: string }>("Dialog", ownProps);
+  return <DialogPrimitive.Root data-slot="dialog" {...props} />;
+}
+
+export function DialogTrigger(ownProps: ComponentProps<typeof DialogPrimitive.Trigger>): ReactElement {
+  const props = useDefaults("DialogTrigger", ownProps);
+  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
+}
+
+type DialogPortalProps = ComponentProps<typeof DialogPrimitive.Portal>;
+
+export function DialogPortal(ownProps: DialogPortalProps): ReactElement {
+  const props = useDefaults<DialogPortalProps & { className?: string }>("DialogPortal", ownProps);
+  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
+}
+
+export function DialogClose(ownProps: ComponentProps<typeof DialogPrimitive.Close>): ReactElement {
+  const props = useDefaults("DialogClose", ownProps);
+  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
+}
+
+export function DialogOverlay(ownProps: ComponentProps<typeof DialogPrimitive.Overlay>): ReactElement {
+  const { className, ...props } = useDefaults("DialogOverlay", ownProps);
+  return (
+    <DialogPrimitive.Overlay
+      data-slot="dialog-overlay"
+      className={dialogVariants().overlay({ className })}
+      {...props}
+    />
+  );
+}
+
+export type DialogContentProps = ComponentProps<typeof DialogPrimitive.Content> & {
+  /** `auto` (default): bottom sheet on compact or touch screens, centred modal on expanded screens with a mouse. */
+  presentation?: Presentation;
+  showCloseButton?: boolean;
+  /** Accessible name of the close button. */
+  closeLabel?: string;
+  /** Where the dialog is portalled; defaults to `document.body`. Use it to keep a scoped theme. */
+  container?: HTMLElement | null;
+};
+
+export function DialogContent(ownProps: DialogContentProps): ReactElement {
+  const {
+    className,
+    children,
+    presentation = "auto",
+    showCloseButton = true,
+    closeLabel = "Close",
+    container = null,
+    ...props
+  } = useDefaults("DialogContent", ownProps);
+  const resolved = usePresentation(presentation);
+  const styles = dialogVariants({ presentation: resolved });
+  return (
+    <DialogPortal container={container}>
+      <DialogOverlay />
+      <DialogPrimitive.Content
+        data-slot="dialog-content"
+        data-presentation={resolved}
+        className={styles.content({ className })}
+        {...props}
+      >
+        {children}
+        {showCloseButton ? (
+          <DialogPrimitive.Close data-slot="dialog-close" className={styles.close()}>
+            <Glyph name="close" className="size-4">
+              {closeGlyph}
+            </Glyph>
+            <span className="sr-only">{closeLabel}</span>
+          </DialogPrimitive.Close>
+        ) : null}
+      </DialogPrimitive.Content>
+    </DialogPortal>
+  );
+}

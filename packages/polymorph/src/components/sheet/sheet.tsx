@@ -1,0 +1,85 @@
+"use client";
+
+import { Dialog as SheetPrimitive } from "radix-ui";
+import type { ComponentProps, ReactElement } from "react";
+
+import { closeGlyph } from "../../icons/builtin/close.tsx";
+import { Glyph } from "../../icons/glyph.tsx";
+import type { VariantProps } from "../../lib/variants.ts";
+import { useDefaults } from "../../provider/defaults.ts";
+import { dialogVariants } from "../dialog/dialog.styles.ts";
+import { sheetVariants } from "./sheet.styles.ts";
+
+export type SheetProps = ComponentProps<typeof SheetPrimitive.Root>;
+
+export function Sheet(ownProps: SheetProps): ReactElement {
+  const props = useDefaults<SheetProps & { className?: string }>("Sheet", ownProps);
+  return <SheetPrimitive.Root data-slot="sheet" {...props} />;
+}
+
+export function SheetTrigger(ownProps: ComponentProps<typeof SheetPrimitive.Trigger>): ReactElement {
+  const props = useDefaults("SheetTrigger", ownProps);
+  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />;
+}
+
+export function SheetClose(ownProps: ComponentProps<typeof SheetPrimitive.Close>): ReactElement {
+  const props = useDefaults("SheetClose", ownProps);
+  return <SheetPrimitive.Close data-slot="sheet-close" {...props} />;
+}
+
+type SheetPortalProps = ComponentProps<typeof SheetPrimitive.Portal>;
+
+export function SheetPortal(ownProps: SheetPortalProps): ReactElement {
+  const props = useDefaults<SheetPortalProps & { className?: string }>("SheetPortal", ownProps);
+  return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />;
+}
+
+export function SheetOverlay(ownProps: ComponentProps<typeof SheetPrimitive.Overlay>): ReactElement {
+  const { className, ...props } = useDefaults("SheetOverlay", ownProps);
+  return (
+    <SheetPrimitive.Overlay data-slot="sheet-overlay" className={dialogVariants().overlay({ className })} {...props} />
+  );
+}
+
+export type SheetContentProps = ComponentProps<typeof SheetPrimitive.Content> &
+  VariantProps<typeof sheetVariants> & {
+    showCloseButton?: boolean;
+    /** Accessible name of the close button. */
+    closeLabel?: string;
+    /** Where the sheet is portalled; defaults to `document.body`. Use it to keep a scoped theme. */
+    container?: HTMLElement | null;
+  };
+
+/** `side` is logical: `start` and `end` swap in right-to-left layouts. */
+export function SheetContent(ownProps: SheetContentProps): ReactElement {
+  const {
+    className,
+    children,
+    side = "end",
+    showCloseButton = true,
+    closeLabel = "Close",
+    container = null,
+    ...props
+  } = useDefaults("SheetContent", ownProps);
+  return (
+    <SheetPortal container={container}>
+      <SheetOverlay />
+      <SheetPrimitive.Content
+        data-slot="sheet-content"
+        data-side={side}
+        className={sheetVariants({ side, className })}
+        {...props}
+      >
+        {children}
+        {showCloseButton ? (
+          <SheetPrimitive.Close data-slot="sheet-close" className={dialogVariants().close()}>
+            <Glyph name="close" className="size-4">
+              {closeGlyph}
+            </Glyph>
+            <span className="sr-only">{closeLabel}</span>
+          </SheetPrimitive.Close>
+        ) : null}
+      </SheetPrimitive.Content>
+    </SheetPortal>
+  );
+}
