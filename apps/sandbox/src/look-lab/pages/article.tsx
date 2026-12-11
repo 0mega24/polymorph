@@ -93,7 +93,7 @@ export function Article(): ReactElement {
               We measured the time from opening the board to clicking the blocking ticket. Lower was better, and every
               removal moved it down.
             </p>
-            <Table>
+            <Table scrollLabel="Filters by year">
               <TableHeader>
                 <TableRow>
                   <TableHead className="eyebrow">Year</TableHead>
@@ -116,7 +116,7 @@ export function Article(): ReactElement {
               </TableBody>
             </Table>
             <p>The check that keeps us honest is a small test in CI:</p>
-            <CodeBlock>
+            <CodeBlock aria-label="CI test">
               <span className="text-signal">expect</span>
               {"(board.filters).toHaveLength(4);\n"}
               <span className="text-signal">expect</span>

@@ -37,7 +37,7 @@ function OwnerCell({ ownerId }: { ownerId: string }): ReactElement {
 
 function TaskTable({ tasks }: { tasks: readonly Task[] }): ReactElement {
   return (
-    <Table stickyFirstColumn aria-label="Tasks">
+    <Table stickyFirstColumn scrollLabel="Tasks" aria-label="Tasks">
       <TableHeader>
         <TableRow>
           <TableHead>Task</TableHead>

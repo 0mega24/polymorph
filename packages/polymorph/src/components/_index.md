@@ -20,7 +20,7 @@ starts with `"use client"`.
 | center | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/center.stories.tsx) |
 | checkbox | Checkbox | client | 7591 | [story](../../../../apps/docs/stories/checkbox.stories.tsx) |
 | cluster | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cluster.stories.tsx) |
-| code-block | none | server-safe | 633 | [story](../../../../apps/docs/stories/code-block.stories.tsx) |
+| code-block | none | server-safe | 642 | [story](../../../../apps/docs/stories/code-block.stories.tsx) |
 | collapsible | Collapsible | client | — | [story](../../../../apps/docs/stories/collapsible.stories.tsx) |
 | container | none | server-safe | 447 | [story](../../../../apps/docs/stories/container.stories.tsx) |
 | cover | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cover.stories.tsx) |
