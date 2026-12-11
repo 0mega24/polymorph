@@ -94,7 +94,7 @@ export const DataTable: Story = {
         <Heading level={2}>Orders</Heading>
         <Input aria-label="Filter orders" placeholder="Filter" className="max-w-xs" />
       </Cluster>
-      <Table>
+      <Table scrollLabel="Orders">
         <TableHeader>
           <TableRow>
             <TableHead>Order</TableHead>
