@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "useTabs": false,
+  "tabWidth": 2,
+  "printWidth": 120,
+  "singleQuote": false,
+  "jsxSingleQuote": false,
+  "quoteProps": "as-needed",
+  "trailingComma": "all",
+  "semi": true,
+  "arrowParens": "always",
+  "bracketSameLine": false,
+  "bracketSpacing": true,
+  "ignorePatterns": [
+    "**/storybook-static",
+    "**/dist",
+    "**/__snapshots__",
+    "**/styles/default-preset.css",
+    "packages/polymorph/src/components/_index.md",
+    "tools/bundle/report",
+    "pnpm-lock.yaml",
+    ".claude"
+  ],
+  "sortImports": true,
+  "sortPackageJson": true,
+  "sortTailwindcss": {
+    "stylesheet": "./apps/docs/styles.css",
+    "functions": ["variants", "cn"]
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+storybook-static/
+test-results/
+playwright-report/
+*.tsbuildinfo
+tools/bundle/report/
+coverage/
+.claude/
+reports/mutation/
+reports/stryker-incremental.json
+.stryker-tmp/

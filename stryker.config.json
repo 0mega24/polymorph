@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "_comment": "Mutation testing of @omega24/polymorph (make mutants). Runs from the repo root so the sandbox keeps tsconfig's ../../ extends path. Scope: the pure core, then the interactive components. Incremental: only mutants in changed code or tests run again. tsconfigFile names no file: Stryker's tsconfig rewrite needs the TypeScript 5 API, which TypeScript 7 lacks.",
+  "testRunner": "vitest",
+  "plugins": ["@stryker-mutator/vitest-runner"],
+  "vitest": { "configFile": "packages/polymorph/vitest.config.ts", "dir": "packages/polymorph" },
+  "tsconfigFile": "tsconfig.stryker-skip.json",
+  "coverageAnalysis": "perTest",
+  "ignorePatterns": [
+    "apps",
+    "e2e",
+    "tools",
+    "docs",
+    ".github",
+    ".claude",
+    "packages/polymorph/coverage",
+    "packages/polymorph/dist"
+  ],
+  "mutate": [
+    "packages/polymorph/src/lib/**/*.{ts,tsx}",
+    "packages/polymorph/src/provider/**/*.{ts,tsx}",
+    "packages/polymorph/src/preset/**/*.{ts,tsx}",
+    "packages/polymorph/src/components/{accordion,dialog,dropdown-menu,radio-group,slider,sonner,tabs,toggle-group}/**/*.{ts,tsx}",
+    "!**/*.test.{ts,tsx}"
+  ],
+  "incremental": true,
+  "incrementalFile": "reports/stryker-incremental.json",
+  "reporters": ["clear-text", "html", "json", "progress"],
+  "htmlReporter": { "fileName": "reports/mutation/index.html" },
+  "jsonReporter": { "fileName": "reports/mutation/mutation.json" },
+  "thresholds": { "high": 80, "low": 60, "break": null },
+  "concurrency": 8
+}

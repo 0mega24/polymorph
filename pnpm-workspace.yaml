@@ -1,0 +1,11 @@
+packages:
+  - packages/*
+  - apps/*
+  - e2e
+  - tools/*
+onlyBuiltDependencies:
+  - esbuild
+# react-scan (Storybook dev only) asks for these at "latest"; pin them so an install is repeatable.
+overrides:
+  react-doctor: 0.9.23
+  react-grab: 0.2.0

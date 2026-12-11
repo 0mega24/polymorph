@@ -1,0 +1,237 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // Every category is an error, with type-aware rules. A rule is only switched off below when it
+  // contradicts another rule or the toolchain, and each one says why. Library source
+  // (packages/polymorph/src) gets the strictest settings; tests, stories and tooling relax a few.
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "import", "react", "react-perf", "jsx-a11y", "promise", "node"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "pedantic": "error",
+    "perf": "error",
+    "style": "error",
+    "restriction": "error"
+  },
+  "options": { "typeAware": true, "denyWarnings": true, "reportUnusedDisableDirectives": "error" },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/storybook-static/**",
+    "**/__snapshots__/**",
+    "tools/bundle/report/**",
+    "**/coverage/**",
+    // Stand-ins for user apps; checked by the smoke test with their own installs, not by this config.
+    "tools/smoke/templates/**",
+    // Blank component files to copy (ICM templates); their placeholders are not real code.
+    "packages/polymorph/_templates/**",
+    // Agent/worktree checkouts of this repo; each is linted in its own checkout.
+    ".claude/**"
+  ],
+  "settings": { "react": { "version": "19.3" } },
+  "rules": {
+    // --- Size and shape limits: keep files, components and functions small. ---
+    "eslint/max-lines": ["error", { "max": 200, "skipBlankLines": true, "skipComments": true }],
+    "eslint/max-lines-per-function": ["error", { "max": 60, "skipBlankLines": true, "skipComments": true }],
+    "eslint/complexity": ["error", 10],
+    "eslint/max-depth": ["error", 3],
+    "eslint/max-params": ["error", 3],
+    "eslint/max-statements": ["error", 15],
+    "eslint/max-nested-callbacks": ["error", 3],
+    "react/jsx-max-depth": ["error", { "max": 5 }],
+    "import/max-dependencies": ["error", { "max": 12 }],
+    "import/no-cycle": ["error", { "maxDepth": 4294967295 }],
+
+    // --- Configured instead of disabled. ---
+    "eslint/one-var": ["error", "never"],
+    // Top-level await only matters for code apps might require(); that is library source (rule re-enabled there).
+    "node/no-top-level-await": "off",
+    "eslint/no-inline-comments": "off", // owner decision: a short note may end a line (and @__PURE__ hints sit inline)
+    "eslint/no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }],
+    "eslint/func-style": ["error", "declaration", { "allowArrowFunctions": true }],
+    "eslint/no-plusplus": ["error", { "allowForLoopAfterthoughts": true }],
+    "eslint/new-cap": ["error", { "capIsNewExceptions": ["BigInt", "Number", "String", "Boolean", "Symbol"] }],
+    "eslint/id-length": ["error", { "min": 2, "exceptions": ["_", "a", "b", "c", "h", "i", "l", "x", "y"] }],
+    "eslint/no-magic-numbers": [
+      "error",
+      {
+        "ignore": [-1, 0, 1, 2, 100],
+        "ignoreArrayIndexes": true,
+        "ignoreDefaultValues": true,
+        "ignoreTypeIndexes": true
+      }
+    ],
+    "typescript/consistent-type-definitions": ["error", "type"],
+    // tsconfig's noPropertyAccessFromIndexSignature requires obj["key"] for index signatures.
+    "typescript/dot-notation": ["error", { "allowIndexSignaturePropertyAccess": true }],
+    // Relative imports must name the file (.ts/.tsx); tsc rewrites them to .js so the output runs in Node.
+    "import/extensions": ["error", "always", { "ignorePackages": true, "checkTypeImports": true }],
+    "react/jsx-filename-extension": ["error", { "extensions": [".tsx"] }],
+    "react/function-component-definition": [
+      "error",
+      { "namedComponents": "function-declaration", "unnamedComponents": "arrow-function" }
+    ],
+    "react/only-export-components": ["error", { "allowConstantExport": true }],
+
+    // --- Off: contradicts another rule in this config. ---
+    "import/no-named-export": "off", // we use named exports only (import/no-default-export is on)
+    "import/prefer-default-export": "off", // same
+    "eslint/sort-imports": "off", // oxfmt sorts imports by module path; this rule wants a different order
+    "eslint/no-ternary": "off", // contradicts idiomatic conditional JSX; nested ternaries stay banned
+    "import/group-exports": "off", // contradicts exporting declarations where they are defined
+    "import/exports-last": "off", // same
+
+    // --- Off: wrong for this toolchain or React/Tailwind. ---
+    "react/react-in-jsx-scope": "off", // automatic JSX runtime
+    "react/jsx-props-no-spreading": "off", // primitives must forward unknown props to the DOM/Radix element
+    "react/forbid-component-props": "off", // className is how Tailwind styling reaches components
+    "react/no-multi-comp": "off", // compound components (DialogTrigger, DialogContent, …) live together
+    "oxc/no-rest-spread-properties": "off", // targets ES2018+; rest/spread is required for prop forwarding
+    "oxc/no-async-await": "off", // targets ES2022
+    "oxc/no-optional-chaining": "off", // targets ES2022
+    "unicorn/no-null": "off", // React components return null to render nothing
+    "eslint/no-undefined": "off", // TypeScript optional values are `undefined` by definition
+    "typescript/prefer-readonly-parameter-types": "off", // React/DOM prop types are not deeply readonly
+    "typescript/explicit-function-return-type": "off", // explicit-module-boundary-types (kept) covers exported functions
+    "import/no-relative-parent-imports": "off", // relative imports are what tsc rewrites to .js on build
+    "eslint/sort-keys": "off", // key order is meaningful (preset field order, CSS variable order)
+    "eslint/capitalized-comments": "off", // comments often start with a code identifier
+    "react-perf/jsx-no-new-function-as-prop": "off" // event handlers; memoising every one is noise (React Compiler territory)
+  },
+  "overrides": [
+    {
+      // Library source must run in browsers: no Node built-ins, no console, no hard-coded UI text.
+      "files": ["packages/polymorph/src/**"],
+      "rules": {
+        "import/no-nodejs-modules": "error",
+        "react/jsx-no-literals": "error",
+        "node/no-top-level-await": "error",
+        "unicorn/prefer-top-level-await": "off", // contradicts node/no-top-level-await, which wins for library code
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "tailwind-variants",
+                "message": "Use variants/VariantProps from src/lib/variants.ts (no second recipe runtime)."
+              },
+              {
+                "name": "tailwind-merge",
+                "message": "Import cn from src/lib/cn.ts so every component uses the configured merger."
+              },
+              { "name": "clsx", "message": "Use cn from src/lib/cn.ts." }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/polymorph/src/lib/slot.tsx"],
+      "rules": { "react/no-react-children": "off", "react/no-clone-element": "off" } // asChild is cloning the child
+    },
+    {
+      "files": ["packages/polymorph/src/icons/adapters/**", "packages/polymorph/src/icons/icon.tsx"],
+      "rules": { "import/max-dependencies": "off" } // mapping ~25 icons (a library's, or the built-in glyphs) is the file's whole job
+    },
+    {
+      "files": ["packages/polymorph/src/lib/cn.ts"],
+      "rules": { "eslint/no-restricted-imports": "off" } // the one module allowed to configure the class merger
+    },
+    {
+      "files": ["packages/polymorph/src/index.ts", "packages/polymorph/src/preset/index.ts"],
+      // Package entry points re-export by design, and their length grows with the public API.
+      "rules": { "oxc/no-barrel-file": "off", "eslint/max-lines": "off" }
+    },
+    {
+      // Colour science and SVG geometry are numbers by nature; naming each constant hurts readability.
+      "files": [
+        "packages/polymorph/src/preset/**",
+        "packages/polymorph/src/icons/builtin/**",
+        "packages/polymorph/src/cli/**"
+      ],
+      "rules": { "eslint/no-magic-numbers": "off" }
+    },
+    {
+      "files": ["packages/polymorph/src/preset/look-palettes.ts"],
+      "rules": { "eslint/max-lines": "off" } // a data table: 14 palettes of 13 fields
+    },
+    {
+      "files": ["packages/polymorph/src/preset/codec.ts", "packages/polymorph/src/preset/codec.test.ts"],
+      "rules": { "eslint/no-bitwise": "off" } // bit-packing preset codes
+    },
+    {
+      // Node tooling: the CLI, build scripts and tests run in Node.
+      "files": ["packages/polymorph/src/cli/**", "packages/polymorph/scripts/**", "**/*.test.ts", "**/*.test.tsx"],
+      "rules": { "import/no-nodejs-modules": "off", "node/no-sync": "off", "eslint/no-console": "off" }
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx"],
+      "plugins": ["vitest"],
+      "rules": {
+        "vitest/consistent-test-it": ["error", { "fn": "test" }],
+        "vitest/max-expects": ["error", { "max": 10 }],
+        "vitest/prefer-to-be-falsy": "off", // contradicts vitest/prefer-strict-boolean-matchers (kept)
+        "vitest/prefer-to-be-truthy": "off", // same
+        "oxc/no-map-spread": "off", // a performance rule; test data generation isn't a hot path
+        "vitest/no-importing-vitest-globals": "off", // contradicts vitest/prefer-importing-vitest-globals (kept)
+        "vitest/prefer-expect-assertions": "off", // for callback-style tests; ours are async/await
+        "vitest/require-test-timeout": "off", // global timeout in the Vitest config
+        "vitest/require-top-level-describe": "off", // small test files don't need a describe wrapper
+        "vitest/prefer-describe-function-title": "off", // describe titles describe behaviour, not a function
+        "vitest/no-hooks": "off", // Testing Library needs afterEach(cleanup)
+        "vitest/require-hook": "off", // flags plain top-level setup data in test files
+        "eslint/no-magic-numbers": "off",
+        "eslint/max-lines": ["error", { "max": 400, "skipBlankLines": true, "skipComments": true }],
+        "eslint/max-lines-per-function": ["error", { "max": 150, "skipBlankLines": true, "skipComments": true }],
+        "eslint/max-statements": ["error", 40],
+        "eslint/id-length": "off",
+        "react/jsx-no-literals": "off",
+        "react-perf/jsx-no-new-object-as-prop": "off",
+        "react-perf/jsx-no-new-array-as-prop": "off",
+        "react-perf/jsx-no-jsx-as-prop": "off"
+      }
+    },
+    {
+      // Playwright, not Vitest.
+      "files": ["e2e/**"],
+      "rules": {
+        "eslint/no-await-in-loop": "off", // steps run one after another on purpose
+        "import/no-nodejs-modules": "off",
+        "unicorn/prefer-number-coercion": "off", // CSS lengths like "44px" need parseFloat, not Number()
+        "node/no-process-env": "off",
+        "node/no-sync": "off",
+        "eslint/no-magic-numbers": "off",
+        "eslint/max-statements": ["error", 30]
+      }
+    },
+    {
+      // Storybook and tool configs require default exports; stories show literal demo text.
+      "files": ["apps/**", "**/*.config.ts", "tools/**"],
+      "rules": {
+        "eslint/no-console": "off", // tools report to the terminal
+        "node/no-process-env": "off",
+        "oxc/no-barrel-file": "off", // tools/bundle/entries/everything.ts measures the full barrel on purpose
+        "node/no-sync": "off",
+        "import/no-default-export": "off",
+        "react/jsx-no-literals": "off",
+        "react-perf/jsx-no-new-object-as-prop": "off",
+        "react-perf/jsx-no-new-array-as-prop": "off",
+        "react-perf/jsx-no-jsx-as-prop": "off",
+        "eslint/no-magic-numbers": "off",
+        "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+        "import/no-nodejs-modules": "off"
+      }
+    },
+    {
+      // The look lab is eight full demo pages written as one JSX tree each; the nesting and length are the content.
+      "files": ["apps/sandbox/src/look-lab/**"],
+      "rules": {
+        "react/jsx-max-depth": "off",
+        "eslint/max-lines": "off",
+        "eslint/max-lines-per-function": "off",
+        "eslint/id-length": "off", // [v, name, …] rows in demo data
+        "jsx-a11y/anchor-is-valid": "off", // demo links go nowhere
+        "react/no-array-index-key": "off", // static demo lists
+        "import/no-unassigned-import": "off" // Fontsource packages are CSS side-effect imports
+      }
+    }
+  ]
+}

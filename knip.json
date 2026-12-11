@@ -1,0 +1,33 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    "packages/polymorph": {
+      "entry": ["src/index.ts", "src/preset/index.ts", "src/icons/adapters/*.ts", "src/cli/index.ts", "scripts/*.ts"],
+      "project": ["src/**/*.{ts,tsx}", "scripts/**/*.ts"],
+      "ignoreDependencies": ["tailwindcss"]
+    },
+    "apps/docs": {
+      "entry": [".storybook/{main,preview}.{ts,tsx}", "stories/**/*.stories.tsx"],
+      "project": [".storybook/**/*.{ts,tsx}", "stories/**/*.tsx"]
+    },
+    "e2e": {
+      "entry": ["*.spec.ts"],
+      "project": ["*.ts"],
+      "ignoreBinaries": ["vite"]
+    },
+    "tools/ci": {
+      "ignoreBinaries": ["make"]
+    },
+    "tools/bundle": {
+      "entry": ["entries/*.ts"],
+      "project": ["*.ts", "entries/*.ts"]
+    },
+    "tools/smoke": {
+      "ignore": ["templates/**"]
+    },
+    "apps/sandbox": {
+      "project": ["src/**/*.{ts,tsx}"],
+      "ignoreDependencies": ["@fontsource-variable/*", "@fontsource/*"]
+    }
+  }
+}

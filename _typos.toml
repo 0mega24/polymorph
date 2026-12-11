@@ -1,0 +1,10 @@
+# typos (make lint). Only real exceptions; fix a real typo instead of adding it here.
+[files]
+# Generated CSS: preset codes are random base62 ("bTHQ3S…") and read as typos.
+extend-exclude = ["**/__snapshots__/**"]
+
+[default.extend-words]
+# "look-alikes": typos splits the word at the hyphen.
+alikes = "alikes"
+# A person's name in the look lab's sample content.
+ines = "ines"

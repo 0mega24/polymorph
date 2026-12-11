@@ -1,0 +1,41 @@
+{
+  "name": "polymorph-monorepo",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter @omega24/polymorph build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "oxfmt --check && oxlint && node packages/polymorph/scripts/lint-classes.ts",
+    "format": "oxfmt && oxlint --fix",
+    "test": "pnpm --filter @omega24/polymorph test",
+    "storybook": "pnpm --filter docs dev",
+    "build-storybook": "pnpm --filter docs build",
+    "e2e": "pnpm build-storybook && pnpm --filter e2e test",
+    "changeset": "changeset",
+    "check:package": "publint packages/polymorph && d=$(mktemp -d) && pnpm -C packages/polymorph pack --config.ignore-scripts=true --pack-destination \"$d\" > /dev/null && attw \"$d\"/*.tgz --profile esm-only --exclude-entrypoints theme.css --include-entrypoints icons/lucide icons/tabler icons/phosphor icons/heroicons icons/radix icons/hugeicons icons/remix; s=$?; rm -rf \"$d\"; exit $s",
+    "knip": "knip",
+    "bundle": "pnpm --filter bundle check",
+    "inventory": "pnpm --filter bundle inventory",
+    "smoke": "pnpm --filter smoke check",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "sandbox": "pnpm --filter sandbox dev",
+    "mutants": "stryker run"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.1.0",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "knip": "^6.49.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "publint": "^0.3.25",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.29.3"
+}
