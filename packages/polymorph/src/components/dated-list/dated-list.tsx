@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 
 import { cn } from "../../lib/cn.ts";
+import { Slot, Slottable } from "../../lib/slot.tsx";
 import { getDefaults } from "../../provider/component-defaults.ts";
 
 /** A list of dated rows (archives, work lists). The shape decides the rows: hairlines, tinted tiles or striped pills. */
@@ -16,13 +17,16 @@ export type DatedRowProps = Omit<ComponentProps<"a">, "title"> & {
   text?: ReactNode;
   /** Right-hand detail (a category, a reading time). It moves under the title on narrow containers. */
   meta?: ReactNode;
+  /** Render the row on the child link (e.g. a router link) instead of an `<a>`. */
+  asChild?: boolean;
 };
 
 /** One row: date, title with text, meta. A link; the container (not the screen) decides when the meta gets its own column. */
 export function DatedRow(ownProps: DatedRowProps): ReactElement {
-  const { className, date, title, text, meta, ...props } = getDefaults("DatedRow", ownProps);
+  const { className, date, title, text, meta, asChild = false, children, ...props } = getDefaults("DatedRow", ownProps);
+  const Comp = asChild ? Slot : "a";
   return (
-    <a
+    <Comp
       data-slot="dated-row"
       className={cn(
         "grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-x-5 gap-y-1 border-t py-4 text-inherit no-underline last:border-b @expanded:grid-cols-[7rem_minmax(0,1fr)_auto]",
@@ -47,6 +51,7 @@ export function DatedRow(ownProps: DatedRowProps): ReactElement {
           {meta}
         </span>
       )}
-    </a>
+      <Slottable>{children}</Slottable>
+    </Comp>
   );
 }
