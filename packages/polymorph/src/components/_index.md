@@ -6,7 +6,7 @@ starts with `"use client"`.
 
 | Group | Radix primitive | Client or server | Gzip (B) | Story |
 | --- | --- | --- | --- | --- |
-| accordion | Accordion | client | 11196 | [story](../../../../apps/docs/stories/accordion.stories.tsx) |
+| accordion | Accordion | client | 11237 | [story](../../../../apps/docs/stories/accordion.stories.tsx) |
 | alert | none | server-safe | 1288 | [story](../../../../apps/docs/stories/alert.stories.tsx) |
 | alert-dialog | AlertDialog | client | 17902 | [story](../../../../apps/docs/stories/alert-dialog.stories.tsx) |
 | app-shell | none | server-safe | 2525 | [story](../../../../apps/docs/stories/app-shell.stories.tsx) |
@@ -18,14 +18,14 @@ starts with `"use client"`.
 | button-group | Separator | client | 4102 | [story](../../../../apps/docs/stories/button-group.stories.tsx) |
 | card | none | server-safe | 1095 | [story](../../../../apps/docs/stories/card.stories.tsx) |
 | center | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/center.stories.tsx) |
-| checkbox | Checkbox | client | 7553 | [story](../../../../apps/docs/stories/checkbox.stories.tsx) |
+| checkbox | Checkbox | client | 7591 | [story](../../../../apps/docs/stories/checkbox.stories.tsx) |
 | cluster | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cluster.stories.tsx) |
 | code-block | none | server-safe | 633 | [story](../../../../apps/docs/stories/code-block.stories.tsx) |
 | collapsible | Collapsible | client | — | [story](../../../../apps/docs/stories/collapsible.stories.tsx) |
 | container | none | server-safe | 447 | [story](../../../../apps/docs/stories/container.stories.tsx) |
 | cover | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cover.stories.tsx) |
 | dated-list | none | server-safe | 853 | [story](../../../../apps/docs/stories/dated-list.stories.tsx) |
-| dialog | Dialog | client | 17406 | [story](../../../../apps/docs/stories/dialog.stories.tsx) |
+| dialog | Dialog | client | 17446 | [story](../../../../apps/docs/stories/dialog.stories.tsx) |
 | dropdown-menu | DropdownMenu | client | 34755 | [story](../../../../apps/docs/stories/dropdown-menu.stories.tsx) |
 | empty | none | server-safe | 1378 | [story](../../../../apps/docs/stories/empty.stories.tsx) |
 | eyebrow | none | server-safe | 1381 | [story](../../../../apps/docs/stories/eyebrow.stories.tsx) |
@@ -50,7 +50,7 @@ starts with `"use client"`.
 | reel | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/reel.stories.tsx) |
 | section | none | server-safe | 1356 | [story](../../../../apps/docs/stories/section.stories.tsx) |
 | separator | Separator | client | 2702 | [story](../../../../apps/docs/stories/separator.stories.tsx) |
-| sheet | Dialog | client | 17338 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
+| sheet | Dialog | client | 17379 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
 | sidebar-layout | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/sidebar-layout.stories.tsx) |
 | site-footer | none | server-safe | 589 | [story](../../../../apps/docs/stories/site-footer.stories.tsx) |
 | site-header | none | client | 18883 | [story](../../../../apps/docs/stories/site-header.stories.tsx) |
@@ -58,7 +58,7 @@ starts with `"use client"`.
 | slider | Slider | client | 12178 | [story](../../../../apps/docs/stories/slider.stories.tsx) |
 | sonner | Direction | client | 11573 (toaster entry) | [story](../../../../apps/docs/stories/sonner.stories.tsx) |
 | sparkline | none | server-safe | 908 | [story](../../../../apps/docs/stories/sparkline.stories.tsx) |
-| spinner | none | client | 872 | [story](../../../../apps/docs/stories/spinner.stories.tsx) |
+| spinner | none | server-safe | 857 | [story](../../../../apps/docs/stories/spinner.stories.tsx) |
 | stack | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/stack.stories.tsx) |
 | stat | none | server-safe | 833 | [story](../../../../apps/docs/stories/stat.stories.tsx) |
 | switch | Switch | client | 6220 | [story](../../../../apps/docs/stories/switch.stories.tsx) |

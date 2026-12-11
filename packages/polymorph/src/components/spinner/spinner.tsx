@@ -1,5 +1,3 @@
-"use client";
-
 import type { ComponentProps, ReactElement } from "react";
 
 import { loaderGlyph } from "../../icons/builtin/loader.tsx";
