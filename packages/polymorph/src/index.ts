@@ -189,6 +189,7 @@ export { sectionRailVariants, sectionVariants } from "./components/section/secti
 export { Prose, PullQuote, Sidenote } from "./components/prose/prose.tsx";
 export type { PullQuoteProps } from "./components/prose/prose.tsx";
 export { CodeBlock } from "./components/code-block/code-block.tsx";
+export type { CodeBlockProps } from "./components/code-block/code-block.tsx";
 export { Stat } from "./components/stat/stat.tsx";
 export type { StatProps } from "./components/stat/stat.tsx";
 export { Sparkline } from "./components/sparkline/sparkline.tsx";

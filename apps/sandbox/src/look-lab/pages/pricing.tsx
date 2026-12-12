@@ -112,7 +112,7 @@ export function Pricing(): ReactElement {
       </Section>
       <Section tone="alt">
         <Rail label="Compare">
-          <Table>
+          <Table scrollLabel="Compare plans">
             <TableHeader>
               <TableRow>
                 {["Feature", "Starter", "Team", "Enterprise"].map((name) => (

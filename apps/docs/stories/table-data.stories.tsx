@@ -16,6 +16,7 @@ import type { ReactElement } from "react";
 const meta = {
   title: "Components/Table Data",
   component: Table,
+  args: { scrollLabel: "People" },
 } satisfies Meta<typeof Table>;
 
 export default meta;
@@ -50,7 +51,7 @@ function DataTable({ sort, text = english }: DataTableProps): ReactElement {
     setSelected(new Set(on ? [...selected, id] : [...selected].filter((item) => item !== id)));
   };
   return (
-    <Table stickyHeader stickyFirstColumn>
+    <Table scrollLabel="People" stickyHeader stickyFirstColumn>
       <TableHeader>
         <TableRow>
           <TableSelectCell
