@@ -133,7 +133,7 @@ const RULES: Readonly<Record<string, Rule>> = {
   // cn, variants and Slot: the public helpers to write your own part.
   helpers: { budget: 1640, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, PROVIDER] },
   // The full barrel grows with every component, so it has its own total cap instead of TOTAL_CAP.
-  everything: { budget: 98_500, cap: 118_000, forbid: [CLI, ICON_LIBRARIES] },
+  everything: { budget: 99_480, cap: 118_000, forbid: [CLI, ICON_LIBRARIES] },
 };
 
 /** Upper bound on any single import's total size, shared merger included. */

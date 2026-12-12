@@ -63,7 +63,7 @@ starts with `"use client"`.
 | spinner | none | server-safe | 857 | [story](../../../../apps/docs/stories/spinner.stories.tsx) |
 | stack | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/stack.stories.tsx) |
 | stat | none | server-safe | 833 | [story](../../../../apps/docs/stories/stat.stories.tsx) |
-| status-bar | none | server-safe | 1677 | [story](../../../../apps/docs/stories/status-bar.stories.tsx) |
+| status-bar | none | server-safe | 1676 | [story](../../../../apps/docs/stories/status-bar.stories.tsx) |
 | switch | Switch | client | 6220 | [story](../../../../apps/docs/stories/switch.stories.tsx) |
 | switcher | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/switcher.stories.tsx) |
 | table | none | server-safe | 1258 | [story](../../../../apps/docs/stories/table.stories.tsx) |
