@@ -52,6 +52,12 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  /* HeatmapCalendar levels 0-4; a preset or theme maps them with --pm-heatmap-N. */
+  --color-heatmap-0: var(--pm-heatmap-0, var(--muted));
+  --color-heatmap-1: var(--pm-heatmap-1, color-mix(in oklab, var(--primary) 25%, transparent));
+  --color-heatmap-2: var(--pm-heatmap-2, color-mix(in oklab, var(--primary) 50%, transparent));
+  --color-heatmap-3: var(--pm-heatmap-3, color-mix(in oklab, var(--primary) 75%, transparent));
+  --color-heatmap-4: var(--pm-heatmap-4, var(--primary));
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);

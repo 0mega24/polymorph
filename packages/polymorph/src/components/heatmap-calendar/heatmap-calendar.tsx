@@ -27,14 +27,18 @@ function Cell({ day }: { day: HeatmapDay | null | undefined }): ReactElement {
     <td
       data-level={day?.level}
       title={day?.label}
-      className="size-(--heatmap-cell) rounded-[2px] p-0 data-[level=0]:bg-muted data-[level=1]:bg-primary/25 data-[level=2]:bg-primary/50 data-[level=3]:bg-primary/75 data-[level=4]:bg-primary"
+      className="size-(--heatmap-cell) rounded-[min(2px,var(--radius))] p-0 data-[level=0]:bg-heatmap-0 data-[level=1]:bg-heatmap-1 data-[level=2]:bg-heatmap-2 data-[level=3]:bg-heatmap-3 data-[level=4]:bg-heatmap-4"
     >
       {day === undefined || day === null ? null : <span className="sr-only">{day.label}</span>}
     </td>
   );
 }
 
-/** Weeks by days of levels 0-4. Cell size and gap come from `--heatmap-cell` and `--heatmap-gap` (set them with a class). */
+/**
+ * Weeks by days of levels 0-4. Cell size and gap come from `--heatmap-cell` and `--heatmap-gap` (set them with a class).
+ * Level colours come from `--pm-heatmap-0` to `--pm-heatmap-4` (a preset or theme sets them); without them level 0 is
+ * `--muted` and levels 1-4 are `--primary` at 25, 50, 75 and 100%. Cells follow `--radius` (square at radius 0).
+ */
 export function HeatmapCalendar(ownProps: HeatmapCalendarProps): ReactElement {
   const { className, label, weeks, total, ...props } = getDefaults("HeatmapCalendar", ownProps);
   return (
