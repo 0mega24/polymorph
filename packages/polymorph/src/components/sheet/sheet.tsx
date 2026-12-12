@@ -59,12 +59,17 @@ export type SheetContentProps = ComponentProps<typeof SheetPrimitive.Content> &
     container?: HTMLElement | null;
   };
 
-/** `side` is logical: `start` and `end` swap in right-to-left layouts. */
+/**
+ * `side` is logical: `start` and `end` swap in right-to-left layouts. `size` sets the width of a start/end sheet and
+ * the maximum height of a top/bottom sheet; `fullScreen` covers the viewport with safe-area padding.
+ */
 export function SheetContent(ownProps: SheetContentProps): ReactElement {
   const {
     className,
     children,
     side = "end",
+    size = "md",
+    fullScreen = false,
     showCloseButton = true,
     closeLabel = "Close",
     container = null,
@@ -81,7 +86,7 @@ export function SheetContent(ownProps: SheetContentProps): ReactElement {
       <SheetPrimitive.Content
         data-slot="sheet-content"
         data-side={side}
-        className={sheetVariants({ side, className })}
+        className={sheetVariants({ side, size, fullScreen, className })}
         {...props}
         {...dismissHandlers({ closeOnOutsideClick, closeOnEscape }, { onInteractOutside, onEscapeKeyDown })}
       >

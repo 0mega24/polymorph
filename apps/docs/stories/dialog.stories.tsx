@@ -26,11 +26,15 @@ function Example({
   long = false,
   backdrop = "dim",
   locked = false,
+  size = "md",
+  fullScreen = false,
 }: {
   presentation?: Presentation;
   long?: boolean;
   backdrop?: Backdrop;
   locked?: boolean;
+  size?: "sm" | "md" | "lg";
+  fullScreen?: boolean;
 }) {
   return (
     <InStory>
@@ -45,6 +49,8 @@ function Example({
             backdrop={backdrop}
             closeOnOutsideClick={!locked}
             closeOnEscape={!locked}
+            size={size}
+            fullScreen={fullScreen}
           >
             <DialogHeader>
               <DialogTitle>{long ? "Terms of service" : "Edit profile"}</DialogTitle>
@@ -87,6 +93,9 @@ export const Modal: Story = { args: { presentation: "modal" } };
 export const LongContent: Story = { args: { long: true } };
 export const BackdropBlur: Story = { args: { backdrop: "blur" } };
 export const BackdropNone: Story = { args: { backdrop: "none" } };
+export const SizeSmall: Story = { args: { presentation: "modal", size: "sm" } };
+export const SizeLarge: Story = { args: { presentation: "modal", size: "lg" } };
+export const FullScreen: Story = { args: { fullScreen: true, long: true } };
 /** Outside click and Escape do not close it; the footer button does. */
 export const NoOutsideClose: Story = { args: { locked: true } };
 

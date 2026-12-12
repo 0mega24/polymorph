@@ -156,3 +156,48 @@ test("closeOnEscape=false keeps it open after Escape", () => {
 
   expect(screen.queryByRole("dialog")).not.toBeNull();
 });
+
+test.each([
+  ["sm", "max-w-[min(24rem,calc(100%-2rem))]"],
+  ["md", "max-w-[min(32rem,calc(100%-2rem))]"],
+  ["lg", "max-w-[min(48rem,calc(100%-2rem))]"],
+] as const)("size=%s sets the modal width", (size, cls) => {
+  stubViewport(true);
+  render(
+    <Dialog defaultOpen>
+      <DialogContent size={size} aria-describedby={undefined}>
+        <DialogTitle>Title</DialogTitle>
+      </DialogContent>
+    </Dialog>,
+  );
+
+  expect(screen.getByRole("dialog").className).toContain(`data-[presentation=modal]:${cls}`);
+});
+
+test("fullScreen covers the viewport, also on a wide screen, and the header and footer get the row look", () => {
+  stubViewport(true);
+  render(
+    <Dialog defaultOpen>
+      <DialogContent fullScreen aria-describedby={undefined}>
+        <DialogHeader>
+          <DialogTitle>Editor</DialogTitle>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose>Cancel</DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>,
+  );
+  const dialog = screen.getByRole("dialog");
+
+  expect(dialog.dataset["presentation"]).toBe("full");
+  expect(dialog.className).toContain("inset-0");
+  expect(dialog.className).toContain("pt-safe-6");
+  expect(dialog.className).not.toContain("m-auto");
+  expect(screen.getByText("Editor").parentElement?.className).toContain(
+    "group-data-[presentation=full]/dialog:text-start",
+  );
+  expect(screen.getByRole("button", { name: "Cancel" }).parentElement?.className).toContain(
+    "group-data-[presentation=full]/dialog:flex-row",
+  );
+});
