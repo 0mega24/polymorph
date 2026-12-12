@@ -212,6 +212,12 @@ export { headingVariants } from "./components/heading/heading.styles.ts";
 export { Container } from "./components/container/container.tsx";
 export { DatedList, DatedRow } from "./components/dated-list/dated-list.tsx";
 export type { DatedRowProps } from "./components/dated-list/dated-list.tsx";
+export {
+  DescriptionDetails,
+  DescriptionList,
+  DescriptionTerm,
+} from "./components/description-list/description-list.tsx";
+export type { DescriptionListProps } from "./components/description-list/description-list.tsx";
 export { Pane } from "./components/pane/pane.tsx";
 export type { PaneProps } from "./components/pane/pane.tsx";
 export { HeatmapCalendar } from "./components/heatmap-calendar/heatmap-calendar.tsx";
