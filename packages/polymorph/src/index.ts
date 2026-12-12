@@ -153,6 +153,21 @@ export { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./co
 export { dialogVariants } from "./components/dialog/dialog.styles.ts";
 export type { Backdrop, OverlayOptions } from "./components/overlay/overlay-options.ts";
 export {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuGroup,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  ContextMenuTrigger,
+} from "./components/context-menu/context-menu.tsx";
+export type {
+  ContextMenuContentProps,
+  ContextMenuItemProps,
+  ContextMenuProps,
+} from "./components/context-menu/context-menu.tsx";
+export {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
