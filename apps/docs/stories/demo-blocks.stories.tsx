@@ -1,0 +1,74 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { ReactElement, ReactNode } from "react";
+
+import { BuyBlock, PayoutBlock, SignInBlock } from "./blocks/forms.tsx";
+import { CommandBlock, NotificationsBlock, OrdersBlock } from "./blocks/lists.tsx";
+import { ClaimableBlock, SavingsBlock, TransactionsBlock } from "./blocks/money.tsx";
+import { EmptyBlock, PreferencesBlock, TeamBlock } from "./blocks/people.tsx";
+
+// Real-world blocks built only from library parts and theme tokens, so the toolbar's preset and theme change them all.
+const meta = {
+  title: "Demo/Blocks",
+  tags: ["page"],
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** One block, centred in a full-width main. */
+function Solo({ children }: { children: ReactNode }): ReactElement {
+  return (
+    <main className="flex justify-center">
+      <div className="w-full max-w-md">{children}</div>
+    </main>
+  );
+}
+
+const solo = (block: ReactNode): Story => ({ render: () => <Solo>{block}</Solo> });
+
+export const PayoutThreshold: Story = solo(<PayoutBlock />);
+export const SavingsTargets: Story = solo(<SavingsBlock />);
+export const BuyForm: Story = solo(<BuyBlock />);
+export const RecentTransactions: Story = solo(<TransactionsBlock />);
+export const EmptyState: Story = solo(<EmptyBlock />);
+export const ClaimableBalance: Story = solo(<ClaimableBlock />);
+export const Preferences: Story = solo(<PreferencesBlock />);
+export const TeamMembers: Story = solo(<TeamBlock />);
+export const SignInCard: Story = solo(<SignInBlock />);
+export const Notifications: Story = solo(<NotificationsBlock />);
+export const CommandBar: Story = solo(<CommandBlock />);
+export const Orders: Story = solo(<OrdersBlock />);
+
+/** Every block in a CSS-columns masonry: one column on a phone, up to four on a wide screen. */
+export const All: Story = {
+  render: () => (
+    <main className="columns-1 gap-4 sm:columns-2 lg:columns-3 min-[100rem]:columns-4">
+      <PayoutBlock />
+      <SavingsBlock />
+      <BuyBlock />
+      <TransactionsBlock />
+      <EmptyBlock />
+      <ClaimableBlock />
+      <PreferencesBlock />
+      <TeamBlock />
+      <SignInBlock />
+      <NotificationsBlock />
+      <CommandBlock />
+      <OrdersBlock />
+    </main>
+  ),
+};
+
+/** Five blocks in three columns, 1024px wide: the README image. Not a full-width page, so it drops the `page` tag. */
+export const Hero: Story = {
+  tags: ["!page"],
+  render: () => (
+    <main className="w-5xl max-w-full columns-1 gap-4 sm:columns-2 lg:columns-3">
+      <PayoutBlock />
+      <TeamBlock />
+      <SavingsBlock />
+      <PreferencesBlock />
+      <ClaimableBlock />
+    </main>
+  ),
+};

@@ -48,6 +48,7 @@ const settings: Panel = {
   hide: "main > div > :first-child > :nth-child(n+3), main > div > :nth-child(n+2)", // the Profile and Notifications cards
 };
 const landing: Panel = { id: "demo-atlas--landing", theme: "light", frame: "main > div > :first-child" };
+const blocks: Panel = { id: "demo-blocks--hero", theme: "light" };
 const dialog: Panel = { id: "overlays-dialog--auto", theme: "dark", overlay: '[role="dialog"]' };
 const theming = (story: string): Panel => ({ id: `theme-showcase--${story}`, theme: "light" });
 const card = (nth: number): Panel => ({ ...theming("light-and-dark"), frame: `${ROOT} > div > :nth-child(${nth})` });
@@ -59,6 +60,7 @@ const SHOTS: Shot[] = [
     split: true,
     panels: [dashboard, { ...dashboard, theme: "dark" }],
   },
+  { name: "blocks-desktop", viewport: "desktop", split: true, panels: [blocks, { ...blocks, theme: "dark" }] },
   { name: "atlas-dashboard-phone", viewport: "phone", panels: [dashboard] },
   { name: "atlas-settings-desktop", viewport: "desktop", panels: [settings] },
   {
