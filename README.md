@@ -1,5 +1,7 @@
 # Polymorph
 
+<img src="docs/images/blocks-desktop.png" alt="Five demo blocks in three columns: payout threshold, team members, savings targets, preferences and a claimable balance; light mode on the left half and dark mode on the right half">
+
 A design system for static and dynamic web apps: React components on [Radix](https://www.radix-ui.com/)
 primitives, a preset theme engine, and Tailwind CSS v4. Phones and large screens get equal weight.
 
