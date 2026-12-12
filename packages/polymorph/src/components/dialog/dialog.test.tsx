@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
 import type { Presentation } from "../../hooks/use-presentation.ts";
+import { AlertDialogDescription, AlertDialogTitle } from "../alert-dialog/alert-dialog-parts.tsx";
+import { AlertDialog, AlertDialogContent, AlertDialogTrigger } from "../alert-dialog/alert-dialog.tsx";
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./dialog-parts.tsx";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "./dialog.tsx";
 
@@ -200,4 +202,34 @@ test("fullScreen covers the viewport, also on a wide screen, and the header and 
   expect(screen.getByRole("button", { name: "Cancel" }).parentElement?.className).toContain(
     "group-data-[presentation=full]/dialog:flex-row",
   );
+});
+
+test("a nested AlertDialog has a transparent overlay; Escape closes only the inner one", () => {
+  stubViewport(true);
+  render(
+    <Dialog defaultOpen>
+      <DialogContent aria-describedby={undefined}>
+        <DialogTitle>Profile</DialogTitle>
+        <AlertDialog>
+          <AlertDialogTrigger>Delete</AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogTitle>Sure?</AlertDialogTitle>
+            <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
+          </AlertDialogContent>
+        </AlertDialog>
+      </DialogContent>
+    </Dialog>,
+  );
+  const trigger = screen.getByRole("button", { name: "Delete" });
+  fireEvent.click(trigger);
+  const overlays = document.querySelectorAll('[data-slot$="-overlay"]');
+
+  expect(overlays).toHaveLength(2);
+  expect(overlays[1]?.className).toContain("peer-data-[state=open]/overlay:bg-transparent");
+
+  fireEvent.keyDown(screen.getByRole("alertdialog"), { key: "Escape" });
+
+  expect(screen.queryByRole("alertdialog")).toBeNull();
+  expect(screen.getByRole("dialog")).not.toBeNull();
+  expect(document.activeElement).toBe(trigger);
 });

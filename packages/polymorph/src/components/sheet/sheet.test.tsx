@@ -176,3 +176,20 @@ test.each([
 
   expect(screen.getByRole("dialog").className).toContain(cls);
 });
+
+test("modal={false} has no overlay and leaves the page usable", () => {
+  render(
+    <>
+      <button type="button">Page</button>
+      <Sheet modal={false} defaultOpen>
+        <SheetContent aria-describedby={undefined}>
+          <SheetTitle>Inspector</SheetTitle>
+        </SheetContent>
+      </Sheet>
+    </>,
+  );
+  const page = screen.getByRole("button", { name: "Page" });
+
+  expect(document.querySelector('[data-slot="sheet-overlay"]')).toBeNull();
+  expect(page.closest("[aria-hidden]")).toBeNull();
+});
