@@ -61,7 +61,7 @@ export function ItemContent(ownProps: ComponentProps<"div">): ReactElement {
   return (
     <div
       data-slot="item-content"
-      className={cn("flex min-w-0 flex-1 flex-col gap-1 [&+[data-slot=item-content]]:flex-none", className)}
+      className={cn("flex min-w-0 flex-1 basis-32 flex-col gap-1 [&+[data-slot=item-content]]:flex-none", className)}
       {...props}
     />
   );
@@ -98,8 +98,8 @@ export function ItemActions(ownProps: ComponentProps<"div">): ReactElement {
   return (
     <div
       data-slot="item-actions"
-      // Narrow item: actions get their own row under the content. Wider: they sit at the end of the row.
-      className={cn("flex basis-full flex-wrap items-center gap-2 @sm/item:basis-auto", className)}
+      // Natural size: the actions wrap below the content only when it would get narrower than its basis.
+      className={cn("flex flex-wrap items-center gap-2", className)}
       {...props}
     />
   );

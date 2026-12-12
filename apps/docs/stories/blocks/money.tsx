@@ -89,7 +89,7 @@ export function TransactionsBlock(): ReactElement {
                 <ItemTitle>{row.title}</ItemTitle>
                 <ItemDescription>{row.detail}</ItemDescription>
               </ItemContent>
-              <ItemActions className="basis-auto flex-col items-end gap-1">
+              <ItemActions className="flex-col items-end gap-1">
                 <Price className="*:data-[slot=price-amount]:text-base" amount={row.amount} />
                 <Badge variant={row.status === "Done" ? "brand" : "muted"}>{row.status}</Badge>
               </ItemActions>

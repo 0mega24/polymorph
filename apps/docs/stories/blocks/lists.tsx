@@ -113,7 +113,7 @@ export function CommandBlock(): ReactElement {
             <ItemContent>
               <ItemTitle>{command.label}</ItemTitle>
             </ItemContent>
-            <ItemActions className="basis-auto">
+            <ItemActions>
               <KbdGroup>
                 {command.keys.map((key) => (
                   <Kbd key={key}>{key}</Kbd>

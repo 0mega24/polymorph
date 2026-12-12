@@ -2,8 +2,7 @@ import { variants } from "../../lib/variants.ts";
 
 export const itemVariants = variants({
   base: [
-    // The item is its own container so ItemActions can sit beside the content when there is room, below it when not.
-    "group/item @container/item flex flex-wrap items-center rounded-md border border-transparent text-sm",
+    "group/item flex flex-wrap items-center rounded-md border border-transparent text-sm",
     "transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
     "[a]:hover:bg-accent/50",
     // Linked or button items are tap targets: at least 44px on touch screens.
