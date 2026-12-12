@@ -58,6 +58,10 @@ export type DialogContentProps = ComponentProps<typeof DialogPrimitive.Content> 
     closeLabel?: string;
     /** Where the dialog is portalled; defaults to `document.body`. Use it to keep a scoped theme. */
     container?: HTMLElement | null;
+    /** Width of the centred dialog; the sheet form stays full width. */
+    size?: "sm" | "md" | "lg";
+    /** Covers the whole viewport with safe-area padding, for editors and wizards. */
+    fullScreen?: boolean;
   };
 
 export function DialogContent(ownProps: DialogContentProps): ReactElement {
@@ -69,14 +73,17 @@ export function DialogContent(ownProps: DialogContentProps): ReactElement {
     closeLabel = "Close",
     container = null,
     backdrop = "dim",
+    size = "md",
+    fullScreen = false,
     closeOnOutsideClick,
     closeOnEscape,
     onInteractOutside,
     onEscapeKeyDown,
     ...props
   } = useDefaults("DialogContent", ownProps);
-  const resolved = usePresentation(presentation);
-  const styles = dialogVariants({ presentation: resolved });
+  const auto = usePresentation(presentation); // always called: hooks cannot be conditional
+  const resolved = fullScreen ? "full" : auto;
+  const styles = dialogVariants({ presentation: resolved, size });
   return (
     <DialogPortal container={container}>
       <DialogOverlay backdrop={backdrop} />

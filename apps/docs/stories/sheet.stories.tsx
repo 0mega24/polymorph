@@ -21,10 +21,14 @@ function Example({
   side = "end",
   long = false,
   backdrop = "dim",
+  size = "md",
+  fullScreen = false,
 }: {
   side?: "top" | "bottom" | "start" | "end";
   long?: boolean;
   backdrop?: Backdrop;
+  size?: "sm" | "md" | "lg";
+  fullScreen?: boolean;
 }) {
   return (
     <InStory>
@@ -33,7 +37,7 @@ function Example({
           <SheetTrigger asChild>
             <Button variant="outline">Filters</Button>
           </SheetTrigger>
-          <SheetContent side={side} container={container} backdrop={backdrop}>
+          <SheetContent side={side} container={container} backdrop={backdrop} size={size} fullScreen={fullScreen}>
             <SheetHeader>
               <SheetTitle>Filters</SheetTitle>
               <SheetDescription>Narrow the results by category and date.</SheetDescription>
@@ -71,6 +75,10 @@ export const Start: Story = { args: { side: "start" } };
 export const Top: Story = { args: { side: "top" } };
 export const Bottom: Story = { args: { side: "bottom" } };
 export const BackdropBlur: Story = { args: { backdrop: "blur" } };
+export const SizeSmall: Story = { args: { size: "sm" } };
+export const SizeLarge: Story = { args: { size: "lg" } };
+export const FullScreen: Story = { args: { fullScreen: true, long: true } };
+export const BottomLarge: Story = { args: { side: "bottom", size: "lg", long: true } };
 export const LongContent: Story = { args: { long: true } };
 export const LongContentBottom: Story = { args: { side: "bottom", long: true } };
 

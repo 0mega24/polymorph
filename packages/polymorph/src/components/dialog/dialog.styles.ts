@@ -10,11 +10,15 @@ export const dialogVariants = variants({
     content: [
       "group/dialog fixed z-50 grid w-full gap-4 overflow-y-auto overscroll-contain bg-background text-foreground shadow-lg outline-none",
     ],
-    header: "flex flex-col gap-2 text-center group-data-[presentation=modal]/dialog:text-start",
+    header: [
+      "flex flex-col gap-2 text-center group-data-[presentation=modal]/dialog:text-start",
+      "group-data-[presentation=full]/dialog:text-start",
+    ],
     // Sheet: full-width buttons stacked with the main action nearest the thumb. Modal: a row at the end.
     footer: [
       "flex flex-col-reverse gap-2",
       "group-data-[presentation=modal]/dialog:flex-row group-data-[presentation=modal]/dialog:justify-end",
+      "group-data-[presentation=full]/dialog:flex-row group-data-[presentation=full]/dialog:justify-end",
     ],
     title: "text-lg leading-tight",
     description: "text-sm text-muted-foreground",
@@ -37,8 +41,15 @@ export const dialogVariants = variants({
           "short:top-0 short:max-h-none short:rounded-none short:border-t-0 short:pt-safe-6",
         ],
       },
-      modal: { content: "inset-0 m-auto h-fit max-h-[85dvh] max-w-[min(32rem,calc(100%-2rem))] rounded-lg border p-6" },
+      modal: { content: "inset-0 m-auto h-fit max-h-[85dvh] rounded-lg border p-6" },
+      full: { content: "inset-0 rounded-none border-0 pt-safe-6 px-safe-6 pb-safe-6" },
+    },
+    // Modal width only; the sheet form stays full width.
+    size: {
+      sm: { content: "data-[presentation=modal]:max-w-[min(24rem,calc(100%-2rem))]" },
+      md: { content: "data-[presentation=modal]:max-w-[min(32rem,calc(100%-2rem))]" },
+      lg: { content: "data-[presentation=modal]:max-w-[min(48rem,calc(100%-2rem))]" },
     },
   },
-  defaultVariants: { presentation: "sheet", backdrop: "dim" },
+  defaultVariants: { presentation: "sheet", backdrop: "dim", size: "md" },
 });

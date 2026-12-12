@@ -8,17 +8,27 @@ export const sheetVariants = variants({
   ],
   variants: {
     side: {
-      top: "inset-x-0 top-0 max-h-[90dvh] border-b pt-safe-6 px-safe-6",
-      bottom: "inset-x-0 bottom-0 max-h-[90dvh] rounded-t-xl border-t px-safe-6 pb-safe-6",
+      top: "inset-x-0 top-0 max-h-(--sheet-h) border-b pt-safe-6 px-safe-6",
+      bottom: "inset-x-0 bottom-0 max-h-(--sheet-h) rounded-t-xl border-t px-safe-6 pb-safe-6",
       start: [
-        "inset-y-0 start-0 w-3/4 max-w-sm border-e pt-safe-6 pb-safe-6",
+        "inset-y-0 start-0 w-3/4 max-w-(--sheet-w) border-e pt-safe-6 pb-safe-6",
         "ps-[max(1.5rem,env(safe-area-inset-left))] rtl:ps-[max(1.5rem,env(safe-area-inset-right))]",
       ],
       end: [
-        "inset-y-0 end-0 w-3/4 max-w-sm border-s pt-safe-6 pb-safe-6",
+        "inset-y-0 end-0 w-3/4 max-w-(--sheet-w) border-s pt-safe-6 pb-safe-6",
         "pe-[max(1.5rem,env(safe-area-inset-right))] rtl:pe-[max(1.5rem,env(safe-area-inset-left))]",
       ],
     },
+    // Sets both variables; each side reads the one it needs. Width: start/end. Max height: top/bottom.
+    size: {
+      sm: "[--sheet-h:50dvh] [--sheet-w:20rem]",
+      md: "[--sheet-h:90dvh] [--sheet-w:24rem]",
+      lg: "[--sheet-h:100dvh] [--sheet-w:40rem]",
+    },
+    // After side and size so it wins the class merge.
+    fullScreen: {
+      true: "inset-0 max-h-none w-full max-w-none rounded-none border-0 pt-safe-6 px-safe-6 pb-safe-6",
+    },
   },
-  defaultVariants: { side: "end" },
+  defaultVariants: { side: "end", size: "md" },
 });

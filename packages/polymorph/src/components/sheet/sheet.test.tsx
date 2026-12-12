@@ -122,3 +122,57 @@ test("closeOnEscape=false keeps it open after Escape", () => {
 
   expect(screen.queryByRole("dialog")).not.toBeNull();
 });
+
+test.each([
+  ["sm", "start", "[--sheet-w:20rem]"],
+  ["md", "start", "[--sheet-w:24rem]"],
+  ["lg", "start", "[--sheet-w:40rem]"],
+  ["sm", "bottom", "[--sheet-h:50dvh]"],
+  ["md", "bottom", "[--sheet-h:90dvh]"],
+  ["lg", "bottom", "[--sheet-h:100dvh]"],
+] as const)("size=%s on side=%s sets %s", (size, side, cls) => {
+  render(
+    <Sheet defaultOpen>
+      <SheetContent size={size} side={side} aria-describedby={undefined}>
+        <SheetTitle>Title</SheetTitle>
+      </SheetContent>
+    </Sheet>,
+  );
+  const sheet = screen.getByRole("dialog");
+
+  expect(sheet.className).toContain(cls);
+});
+
+test("fullScreen covers the viewport and drops the side size classes", () => {
+  render(
+    <Sheet defaultOpen>
+      <SheetContent fullScreen aria-describedby={undefined}>
+        <SheetTitle>Title</SheetTitle>
+      </SheetContent>
+    </Sheet>,
+  );
+  const cls = screen.getByRole("dialog").className;
+
+  expect(cls).toContain("inset-0");
+  expect(cls).toContain("max-w-none");
+  expect(cls).not.toContain("max-w-(--sheet-w)");
+  expect(cls).not.toContain("end-0");
+  expect(cls).not.toContain("inset-y-0");
+});
+
+test.each([
+  ["start", "max-w-(--sheet-w)"],
+  ["end", "max-w-(--sheet-w)"],
+  ["top", "max-h-(--sheet-h)"],
+  ["bottom", "max-h-(--sheet-h)"],
+] as const)("side=%s reads the size variable through %s", (side, cls) => {
+  render(
+    <Sheet defaultOpen>
+      <SheetContent side={side} aria-describedby={undefined}>
+        <SheetTitle>Title</SheetTitle>
+      </SheetContent>
+    </Sheet>,
+  );
+
+  expect(screen.getByRole("dialog").className).toContain(cls);
+});
