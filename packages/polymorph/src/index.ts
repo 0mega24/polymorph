@@ -128,6 +128,8 @@ export { Spinner } from "./components/spinner/spinner.tsx";
 export type { SpinnerProps } from "./components/spinner/spinner.tsx";
 export { Stack } from "./components/stack/stack.tsx";
 export type { StackProps } from "./components/stack/stack.tsx";
+export { Steps, StepsItem } from "./components/steps/steps.tsx";
+export type { StepsItemProps } from "./components/steps/steps.tsx";
 export { stackVariants } from "./components/stack/stack.styles.ts";
 export { Switcher } from "./components/switcher/switcher.tsx";
 export type { SwitcherProps } from "./components/switcher/switcher.tsx";

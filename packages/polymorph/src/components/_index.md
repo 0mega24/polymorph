@@ -81,6 +81,7 @@ starts with `"use client"`.
 | stack | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/stack.stories.tsx) |
 | stat | none | server-safe | 833 | [story](../../../../apps/docs/stories/stat.stories.tsx) |
 | status-bar | none | server-safe | 1698 | [story](../../../../apps/docs/stories/status-bar.stories.tsx) |
+| steps | none | server-safe | 2067 | [story](../../../../apps/docs/stories/steps.stories.tsx) |
 | switch | Switch | client | 6220 | [story](../../../../apps/docs/stories/switch.stories.tsx) |
 | switcher | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/switcher.stories.tsx) |
 | table | none | server-safe | 1258 | [story](../../../../apps/docs/stories/table.stories.tsx) |
