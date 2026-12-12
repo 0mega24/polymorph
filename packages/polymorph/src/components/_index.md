@@ -42,6 +42,7 @@ starts with `"use client"`.
 | label | none | server-safe | 595 | [story](../../../../apps/docs/stories/label.stories.tsx) |
 | native-select | none | server-safe | 1717 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
 | ordered-list | none | client | 3417 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
+| otp-input | none | server-safe | 1210 | [story](../../../../apps/docs/stories/otp-input.stories.tsx) |
 | pagination | none | client | 3388 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
 | pane | none | server-safe | 714 | [story](../../../../apps/docs/stories/pane.stories.tsx) |
 | password-input | none | client | 4179 | [story](../../../../apps/docs/stories/password-input.stories.tsx) |
