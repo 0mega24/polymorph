@@ -48,6 +48,7 @@ export const RULES: Readonly<Record<string, Rule>> = {
   "input-group": { budget: 3470, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   "file-drop": { budget: 1240, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, ICON_MAP] },
   "number-input": { budget: 4130, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, ICON_MAP] },
+  "color-input": { budget: 2750, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, ICON_MAP] },
   "password-input": { budget: 4180, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   checkbox: { budget: 7730, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   "radio-group": { budget: 14_100, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },

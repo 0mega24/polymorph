@@ -23,6 +23,7 @@ starts with `"use client"`.
 | cluster | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cluster.stories.tsx) |
 | code-block | none | server-safe | 642 | [story](../../../../apps/docs/stories/code-block.stories.tsx) |
 | collapsible | Collapsible | client | — | [story](../../../../apps/docs/stories/collapsible.stories.tsx) |
+| color-input | none | client | 2750 | [story](../../../../apps/docs/stories/color-input.stories.tsx) |
 | container | none | server-safe | 447 | [story](../../../../apps/docs/stories/container.stories.tsx) |
 | context-menu | ContextMenu | client | 34817 | [story](../../../../apps/docs/stories/context-menu.stories.tsx) |
 | copy-button | none | client | 2940 | [story](../../../../apps/docs/stories/copy-button.stories.tsx) |
