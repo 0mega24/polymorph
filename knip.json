@@ -22,6 +22,11 @@
       "entry": ["entries/*.ts"],
       "project": ["*.ts", "entries/*.ts"]
     },
+    "tools/bench": {
+      "entry": ["*.ts", "profile-ssr.tsx", "floor/*.ts", "browser/main.tsx"],
+      "project": ["**/*.{ts,tsx}"],
+      "ignoreBinaries": ["taskset"]
+    },
     "tools/smoke": {
       "ignore": ["templates/**"]
     },
