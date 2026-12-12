@@ -100,6 +100,10 @@ const RULES: Readonly<Record<string, Rule>> = {
   empty: { budget: 1420, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   "password-strength": { budget: 760, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   progress: { budget: 900, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
+  "relative-time": {
+    budget: 860,
+    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS, TAILWIND_VARIANTS],
+  },
   // Sticky header (P34); named scroll region (P30).
   table: { budget: 1260, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   // Destructive variant from P31 (buttonVariants).
