@@ -46,6 +46,7 @@ starts with `"use client"`.
 | item | none | server-safe | 2647 | [story](../../../../apps/docs/stories/item.stories.tsx) |
 | kbd | none | server-safe | 710 | [story](../../../../apps/docs/stories/kbd.stories.tsx) |
 | label | none | server-safe | 595 | [story](../../../../apps/docs/stories/label.stories.tsx) |
+| month-view | none | server-safe | 3793 | [story](../../../../apps/docs/stories/month-view.stories.tsx) |
 | native-select | none | server-safe | 1717 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
 | number-input | none | client | 4121 | [story](../../../../apps/docs/stories/number-input.stories.tsx) |
 | ordered-list | none | client | 3417 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
