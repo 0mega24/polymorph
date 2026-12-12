@@ -26,6 +26,8 @@ import {
   Search01Icon,
   SidebarLeftIcon,
   Tick02Icon,
+  ViewIcon,
+  ViewOffIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { IconSvgElement } from "@hugeicons/react";
@@ -70,4 +72,6 @@ export const hugeicons = createIconSet({
   error: hi(CancelCircleIcon),
   success: hi(CheckmarkCircle02Icon),
   menu: hi(Menu01Icon),
+  eye: hi(ViewIcon),
+  "eye-off": hi(ViewOffIcon),
 });

@@ -26,6 +26,8 @@ import {
   IconPlus,
   IconSearch,
   IconX,
+  IconEye,
+  IconEyeOff,
 } from "@tabler/icons-react";
 
 import { createIconSet } from "../names.ts";
@@ -56,4 +58,6 @@ export const tabler = createIconSet({
   error: IconCircleX,
   success: IconCircleCheck,
   menu: IconMenu2,
+  eye: IconEye,
+  "eye-off": IconEyeOff,
 });
