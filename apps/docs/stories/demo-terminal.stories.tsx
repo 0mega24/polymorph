@@ -65,8 +65,6 @@ function Terminal(): ReactElement {
               key={name}
               href={`#pane-${index + 1}`}
               current={active === index}
-              // gap: the tab has no 44px touch height of its own
-              className="flex items-center pointer-coarse:min-h-11"
               onClick={(event) => {
                 event.preventDefault();
                 select(index);
