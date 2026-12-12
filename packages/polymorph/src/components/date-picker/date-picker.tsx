@@ -8,9 +8,11 @@ import { useDefaults } from "../../provider/defaults.ts";
 import { Calendar } from "../calendar/calendar.tsx";
 import type { CalendarOptions } from "../calendar/calendar.types.ts";
 import { PickerPopover } from "./picker-popover.tsx";
+import type { PickerContainerProps } from "./picker-popover.tsx";
 
 export type DatePickerProps = Omit<ComponentProps<"button">, "children" | "defaultValue" | "value" | "name"> &
-  CalendarOptions & {
+  CalendarOptions &
+  PickerContainerProps & {
     /** The name of the hidden input that carries the ISO date (empty when none) in a form. */
     name?: string | undefined;
     /** The selected day (`YYYY-MM-DD`), when the app keeps the state. */

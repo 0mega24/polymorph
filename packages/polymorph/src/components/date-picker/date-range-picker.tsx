@@ -9,9 +9,11 @@ import { useDefaults } from "../../provider/defaults.ts";
 import { Calendar } from "../calendar/calendar.tsx";
 import type { CalendarOptions } from "../calendar/calendar.types.ts";
 import { PickerPopover } from "./picker-popover.tsx";
+import type { PickerContainerProps } from "./picker-popover.tsx";
 
 export type DateRangePickerProps = Omit<ComponentProps<"button">, "children" | "defaultValue" | "value" | "name"> &
-  CalendarOptions & {
+  CalendarOptions &
+  PickerContainerProps & {
     /** The names of the two hidden inputs, the start and the end (empty strings when there is no range). */
     name?: readonly [string, string] | undefined;
     /** The selected range, when the app keeps the state. */
