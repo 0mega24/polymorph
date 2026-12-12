@@ -195,6 +195,8 @@ export { HeatmapCalendar } from "./components/heatmap-calendar/heatmap-calendar.
 export type { HeatmapCalendarProps, HeatmapDay } from "./components/heatmap-calendar/heatmap-calendar.tsx";
 export { Calendar } from "./components/calendar/calendar.tsx";
 export type { CalendarOptions, CalendarProps, CalendarSelection } from "./components/calendar/calendar.types.ts";
+export { DatePicker } from "./components/date-picker/date-picker.tsx";
+export type { DatePickerProps } from "./components/date-picker/date-picker.tsx";
 export type { DateRange, WeekStart } from "./lib/date.ts";
 export {
   StatusBar,

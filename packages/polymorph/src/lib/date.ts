@@ -65,6 +65,10 @@ export function dateFormats(locale: string | undefined): Record<"caption" | "day
   };
 }
 
+/** A date as the locale writes it in a trigger or a list, for example `Mar 12, 2025`. */
+export const formatMediumDate = (iso: string, locale: string | undefined): string =>
+  new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(parseIso(iso));
+
 /** Short and long weekday names, first day of the week first. */
 export function weekdayNames(locale: string | undefined, weekStartsOn: WeekStart): { short: string; long: string }[] {
   const short = new Intl.DateTimeFormat(locale, { weekday: "short" });
