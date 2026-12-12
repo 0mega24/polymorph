@@ -15,11 +15,45 @@ import { InStory } from "./in-story.tsx";
 
 type ExampleProps = { labels?: string[] };
 
-function Example({ labels = ["Orders", "Customers", "Invoices"] }: ExampleProps): ReactElement {
-  const [open, setOpen] = useState(false);
+const DESTINATIONS = ["Orders", "Customers", "Invoices"];
+
+type PaletteProps = { open: boolean; onOpenChange: (open: boolean) => void; labels: string[]; container: HTMLElement };
+
+function Palette({ open, onOpenChange, labels, container }: PaletteProps): ReactElement {
   const close = (): void => {
-    setOpen(false);
+    onOpenChange(false);
   };
+  return (
+    <Command open={open} onOpenChange={onOpenChange} label="Command palette" shortcut="mod+k" container={container}>
+      <CommandInput placeholder="Search commands" aria-label="Search commands" />
+      <CommandList emptyText="No command matches.">
+        <CommandGroup label="Go to">
+          {labels.map((label) => (
+            <CommandItem key={label} asChild textValue={label}>
+              <a href={`#${label}`} onClick={close}>
+                {label}
+              </a>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+        <CommandGroup label="Actions">
+          <CommandItem onSelect={close} keys={["Ctrl", "N"]}>
+            New order
+          </CommandItem>
+          <CommandItem onSelect={close} keys={["Ctrl", "I"]}>
+            Invite a teammate
+          </CommandItem>
+          <CommandItem onSelect={close} disabled>
+            Archive all
+          </CommandItem>
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  );
+}
+
+function Example({ labels = DESTINATIONS }: ExampleProps): ReactElement {
+  const [open, setOpen] = useState(false);
   return (
     <InStory>
       {(container) => (
@@ -32,31 +66,7 @@ function Example({ labels = ["Orders", "Customers", "Invoices"] }: ExampleProps)
           >
             Search commands
           </Button>
-          <Command open={open} onOpenChange={setOpen} label="Command palette" shortcut="mod+k" container={container}>
-            <CommandInput placeholder="Search commands" aria-label="Search commands" />
-            <CommandList emptyText="No command matches.">
-              <CommandGroup label="Go to">
-                {labels.map((label) => (
-                  <CommandItem key={label} asChild textValue={label}>
-                    <a href={`#${label}`} onClick={close}>
-                      {label}
-                    </a>
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-              <CommandGroup label="Actions">
-                <CommandItem onSelect={close} keys={["Ctrl", "N"]}>
-                  New order
-                </CommandItem>
-                <CommandItem onSelect={close} keys={["Ctrl", "I"]}>
-                  Invite a teammate
-                </CommandItem>
-                <CommandItem onSelect={close} disabled>
-                  Archive all
-                </CommandItem>
-              </CommandGroup>
-            </CommandList>
-          </Command>
+          <Palette open={open} onOpenChange={setOpen} labels={labels} container={container} />
         </>
       )}
     </InStory>
