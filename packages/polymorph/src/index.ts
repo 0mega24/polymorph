@@ -274,6 +274,7 @@ export type { PaginationControlProps } from "./components/pagination/pagination-
 export { paginationRange } from "./components/pagination/pagination-range.ts";
 export type { PaginationRangeItem } from "./components/pagination/pagination-range.ts";
 export { Progress } from "./components/progress/progress.tsx";
+export type { ProgressProps } from "./components/progress/progress.tsx";
 export {
   Table,
   TableBody,
