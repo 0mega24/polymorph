@@ -10,7 +10,7 @@ import {
   DialogTrigger,
   PolymorphProvider,
 } from "@omega24/polymorph";
-import type { Presentation } from "@omega24/polymorph";
+import type { Backdrop, Presentation } from "@omega24/polymorph";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { InStory } from "./in-story.tsx";
@@ -21,7 +21,17 @@ const PARAGRAPHS = Array.from(
     `Section ${i + 1}. These terms describe how your workspace data is stored, who can see it, and how long it is kept after you leave. Scroll to read them all before accepting.`,
 );
 
-function Example({ presentation = "auto", long = false }: { presentation?: Presentation; long?: boolean }) {
+function Example({
+  presentation = "auto",
+  long = false,
+  backdrop = "dim",
+  locked = false,
+}: {
+  presentation?: Presentation;
+  long?: boolean;
+  backdrop?: Backdrop;
+  locked?: boolean;
+}) {
   return (
     <InStory>
       {(container) => (
@@ -29,7 +39,13 @@ function Example({ presentation = "auto", long = false }: { presentation?: Prese
           <DialogTrigger asChild>
             <Button variant="outline">Edit profile</Button>
           </DialogTrigger>
-          <DialogContent presentation={presentation} container={container}>
+          <DialogContent
+            presentation={presentation}
+            container={container}
+            backdrop={backdrop}
+            closeOnOutsideClick={!locked}
+            closeOnEscape={!locked}
+          >
             <DialogHeader>
               <DialogTitle>{long ? "Terms of service" : "Edit profile"}</DialogTitle>
               <DialogDescription>
@@ -69,6 +85,10 @@ export const Auto: Story = {};
 export const Sheet: Story = { args: { presentation: "sheet" } };
 export const Modal: Story = { args: { presentation: "modal" } };
 export const LongContent: Story = { args: { long: true } };
+export const BackdropBlur: Story = { args: { backdrop: "blur" } };
+export const BackdropNone: Story = { args: { backdrop: "none" } };
+/** Outside click and Escape do not close it; the footer button does. */
+export const NoOutsideClose: Story = { args: { locked: true } };
 
 export const RightToLeft: Story = {
   render: () => (

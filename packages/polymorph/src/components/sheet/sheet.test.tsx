@@ -93,3 +93,32 @@ test("portals into the given container", () => {
 
   container.remove();
 });
+
+test.each([
+  ["dim", "bg-background/80"],
+  ["blur", "backdrop-blur-sm"],
+  ["none", "bg-transparent"],
+] as const)("backdrop=%s puts %s on the overlay", (backdrop, cls) => {
+  render(
+    <Sheet defaultOpen>
+      <SheetContent backdrop={backdrop} aria-describedby={undefined}>
+        <SheetTitle>Title</SheetTitle>
+      </SheetContent>
+    </Sheet>,
+  );
+
+  expect(document.querySelector('[data-slot$="-overlay"]')?.className).toContain(cls);
+});
+
+test("closeOnEscape=false keeps it open after Escape", () => {
+  render(
+    <Sheet defaultOpen>
+      <SheetContent closeOnEscape={false} aria-describedby={undefined}>
+        <SheetTitle>Title</SheetTitle>
+      </SheetContent>
+    </Sheet>,
+  );
+  fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+
+  expect(screen.queryByRole("dialog")).not.toBeNull();
+});

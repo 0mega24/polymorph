@@ -11,12 +11,12 @@ import {
   Button,
   PolymorphProvider,
 } from "@omega24/polymorph";
-import type { Presentation } from "@omega24/polymorph";
+import type { Backdrop, Presentation } from "@omega24/polymorph";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { InStory } from "./in-story.tsx";
 
-function Example({ presentation = "auto" }: { presentation?: Presentation }) {
+function Example({ presentation = "auto", backdrop = "dim" }: { presentation?: Presentation; backdrop?: Backdrop }) {
   return (
     <InStory>
       {(container) => (
@@ -24,7 +24,7 @@ function Example({ presentation = "auto" }: { presentation?: Presentation }) {
           <AlertDialogTrigger asChild>
             <Button variant="outline">Delete project</Button>
           </AlertDialogTrigger>
-          <AlertDialogContent presentation={presentation} container={container}>
+          <AlertDialogContent presentation={presentation} container={container} backdrop={backdrop}>
             <AlertDialogHeader>
               <AlertDialogTitle>Delete this project?</AlertDialogTitle>
               <AlertDialogDescription>
@@ -54,6 +54,7 @@ type Story = StoryObj<typeof meta>;
 export const Auto: Story = {};
 export const Sheet: Story = { args: { presentation: "sheet" } };
 export const Modal: Story = { args: { presentation: "modal" } };
+export const BackdropBlur: Story = { args: { backdrop: "blur" } };
 
 export const RightToLeft: Story = {
   render: () => (

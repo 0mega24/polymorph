@@ -8,6 +8,8 @@ import type { Presentation } from "../../hooks/use-presentation.ts";
 import { closeGlyph } from "../../icons/builtin/close.tsx";
 import { ContextGlyph } from "../../icons/context-glyph.tsx";
 import { useDefaults } from "../../provider/defaults.ts";
+import { dismissHandlers } from "../overlay/overlay-options.ts";
+import type { Backdrop, OverlayOptions } from "../overlay/overlay-options.ts";
 import { dialogVariants } from "./dialog.styles.ts";
 
 export type DialogProps = ComponentProps<typeof DialogPrimitive.Root>;
@@ -34,26 +36,29 @@ export function DialogClose(ownProps: ComponentProps<typeof DialogPrimitive.Clos
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
 }
 
-export function DialogOverlay(ownProps: ComponentProps<typeof DialogPrimitive.Overlay>): ReactElement {
-  const { className, ...props } = useDefaults("DialogOverlay", ownProps);
+export function DialogOverlay(
+  ownProps: ComponentProps<typeof DialogPrimitive.Overlay> & { backdrop?: Backdrop },
+): ReactElement {
+  const { className, backdrop = "dim", ...props } = useDefaults("DialogOverlay", ownProps);
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
-      className={dialogVariants().overlay({ className })}
+      className={dialogVariants({ backdrop }).overlay({ className })}
       {...props}
     />
   );
 }
 
-export type DialogContentProps = ComponentProps<typeof DialogPrimitive.Content> & {
-  /** `auto` (default): bottom sheet on compact or touch screens, centred modal on expanded screens with a mouse. */
-  presentation?: Presentation;
-  showCloseButton?: boolean;
-  /** Accessible name of the close button. */
-  closeLabel?: string;
-  /** Where the dialog is portalled; defaults to `document.body`. Use it to keep a scoped theme. */
-  container?: HTMLElement | null;
-};
+export type DialogContentProps = ComponentProps<typeof DialogPrimitive.Content> &
+  OverlayOptions & {
+    /** `auto` (default): bottom sheet on compact or touch screens, centred modal on expanded screens with a mouse. */
+    presentation?: Presentation;
+    showCloseButton?: boolean;
+    /** Accessible name of the close button. */
+    closeLabel?: string;
+    /** Where the dialog is portalled; defaults to `document.body`. Use it to keep a scoped theme. */
+    container?: HTMLElement | null;
+  };
 
 export function DialogContent(ownProps: DialogContentProps): ReactElement {
   const {
@@ -63,18 +68,24 @@ export function DialogContent(ownProps: DialogContentProps): ReactElement {
     showCloseButton = true,
     closeLabel = "Close",
     container = null,
+    backdrop = "dim",
+    closeOnOutsideClick,
+    closeOnEscape,
+    onInteractOutside,
+    onEscapeKeyDown,
     ...props
   } = useDefaults("DialogContent", ownProps);
   const resolved = usePresentation(presentation);
   const styles = dialogVariants({ presentation: resolved });
   return (
     <DialogPortal container={container}>
-      <DialogOverlay />
+      <DialogOverlay backdrop={backdrop} />
       <DialogPrimitive.Content
         data-slot="dialog-content"
         data-presentation={resolved}
         className={styles.content({ className })}
         {...props}
+        {...dismissHandlers({ closeOnOutsideClick, closeOnEscape }, { onInteractOutside, onEscapeKeyDown })}
       >
         {children}
         {showCloseButton ? (
