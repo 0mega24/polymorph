@@ -58,6 +58,8 @@ export {
   inputGroupButtonVariants,
   inputGroupVariants,
 } from "./components/input-group/input-group.styles.ts";
+export { ColorInput } from "./components/color-input/color-input.tsx";
+export type { ColorInputProps } from "./components/color-input/color-input.tsx";
 export { Label } from "./components/label/label.tsx";
 export type { LabelProps } from "./components/label/label.tsx";
 export { NativeSelect, NativeSelectOption } from "./components/native-select/native-select.tsx";
