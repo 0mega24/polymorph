@@ -81,6 +81,7 @@ starts with `"use client"`.
 | table | none | server-safe | 1258 | [story](../../../../apps/docs/stories/table.stories.tsx) |
 | tabs | Tabs | client | 11331 | [story](../../../../apps/docs/stories/tabs.stories.tsx) |
 | tag | none | server-safe | 1743 | [story](../../../../apps/docs/stories/tag.stories.tsx) |
+| tags-input | none | client | 3353 | [story](../../../../apps/docs/stories/tags-input.stories.tsx) |
 | textarea | none | server-safe | 778 | [story](../../../../apps/docs/stories/textarea.stories.tsx) |
 | tile-grid | none | server-safe | 632 | [story](../../../../apps/docs/stories/tile-grid.stories.tsx) |
 | toggle | Toggle | client | 4721 | [story](../../../../apps/docs/stories/toggle.stories.tsx) |

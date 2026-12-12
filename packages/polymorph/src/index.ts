@@ -89,6 +89,8 @@ export type { AspectRatioProps } from "./components/aspect-ratio/aspect-ratio.ts
 export { Badge } from "./components/badge/badge.tsx";
 export type { BadgeProps } from "./components/badge/badge.tsx";
 export { badgeVariants } from "./components/badge/badge.styles.ts";
+export { TagsInput } from "./components/tags-input/tags-input.tsx";
+export type { TagsInputProps } from "./components/tags-input/tags-input.tsx";
 export { Tag } from "./components/tag/tag.tsx";
 export type { TagProps } from "./components/tag/tag.tsx";
 export { Center } from "./components/center/center.tsx";
