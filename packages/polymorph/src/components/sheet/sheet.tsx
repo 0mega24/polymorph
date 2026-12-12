@@ -8,6 +8,8 @@ import { ContextGlyph } from "../../icons/context-glyph.tsx";
 import type { VariantProps } from "../../lib/variants.ts";
 import { useDefaults } from "../../provider/defaults.ts";
 import { dialogVariants } from "../dialog/dialog.styles.ts";
+import { dismissHandlers } from "../overlay/overlay-options.ts";
+import type { Backdrop, OverlayOptions } from "../overlay/overlay-options.ts";
 import { sheetVariants } from "./sheet.styles.ts";
 
 export type SheetProps = ComponentProps<typeof SheetPrimitive.Root>;
@@ -34,15 +36,22 @@ export function SheetPortal(ownProps: SheetPortalProps): ReactElement {
   return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />;
 }
 
-export function SheetOverlay(ownProps: ComponentProps<typeof SheetPrimitive.Overlay>): ReactElement {
-  const { className, ...props } = useDefaults("SheetOverlay", ownProps);
+export function SheetOverlay(
+  ownProps: ComponentProps<typeof SheetPrimitive.Overlay> & { backdrop?: Backdrop },
+): ReactElement {
+  const { className, backdrop = "dim", ...props } = useDefaults("SheetOverlay", ownProps);
   return (
-    <SheetPrimitive.Overlay data-slot="sheet-overlay" className={dialogVariants().overlay({ className })} {...props} />
+    <SheetPrimitive.Overlay
+      data-slot="sheet-overlay"
+      className={dialogVariants({ backdrop }).overlay({ className })}
+      {...props}
+    />
   );
 }
 
 export type SheetContentProps = ComponentProps<typeof SheetPrimitive.Content> &
-  VariantProps<typeof sheetVariants> & {
+  VariantProps<typeof sheetVariants> &
+  OverlayOptions & {
     showCloseButton?: boolean;
     /** Accessible name of the close button. */
     closeLabel?: string;
@@ -59,16 +68,22 @@ export function SheetContent(ownProps: SheetContentProps): ReactElement {
     showCloseButton = true,
     closeLabel = "Close",
     container = null,
+    backdrop = "dim",
+    closeOnOutsideClick,
+    closeOnEscape,
+    onInteractOutside,
+    onEscapeKeyDown,
     ...props
   } = useDefaults("SheetContent", ownProps);
   return (
     <SheetPortal container={container}>
-      <SheetOverlay />
+      <SheetOverlay backdrop={backdrop} />
       <SheetPrimitive.Content
         data-slot="sheet-content"
         data-side={side}
         className={sheetVariants({ side, className })}
         {...props}
+        {...dismissHandlers({ closeOnOutsideClick, closeOnEscape }, { onInteractOutside, onEscapeKeyDown })}
       >
         {children}
         {showCloseButton ? (

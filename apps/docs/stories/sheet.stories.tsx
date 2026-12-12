@@ -10,13 +10,22 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@omega24/polymorph";
+import type { Backdrop } from "@omega24/polymorph";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { InStory } from "./in-story.tsx";
 
 const FILTERS = Array.from({ length: 24 }, (_, i) => `Category ${i + 1}`);
 
-function Example({ side = "end", long = false }: { side?: "top" | "bottom" | "start" | "end"; long?: boolean }) {
+function Example({
+  side = "end",
+  long = false,
+  backdrop = "dim",
+}: {
+  side?: "top" | "bottom" | "start" | "end";
+  long?: boolean;
+  backdrop?: Backdrop;
+}) {
   return (
     <InStory>
       {(container) => (
@@ -24,7 +33,7 @@ function Example({ side = "end", long = false }: { side?: "top" | "bottom" | "st
           <SheetTrigger asChild>
             <Button variant="outline">Filters</Button>
           </SheetTrigger>
-          <SheetContent side={side} container={container}>
+          <SheetContent side={side} container={container} backdrop={backdrop}>
             <SheetHeader>
               <SheetTitle>Filters</SheetTitle>
               <SheetDescription>Narrow the results by category and date.</SheetDescription>
@@ -61,6 +70,7 @@ export const End: Story = {};
 export const Start: Story = { args: { side: "start" } };
 export const Top: Story = { args: { side: "top" } };
 export const Bottom: Story = { args: { side: "bottom" } };
+export const BackdropBlur: Story = { args: { backdrop: "blur" } };
 export const LongContent: Story = { args: { long: true } };
 export const LongContentBottom: Story = { args: { side: "bottom", long: true } };
 

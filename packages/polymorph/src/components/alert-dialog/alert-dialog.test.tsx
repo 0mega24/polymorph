@@ -99,3 +99,20 @@ test("an explicit presentation and container are honoured", () => {
 
   container.remove();
 });
+
+test.each([
+  ["dim", "bg-background/80"],
+  ["blur", "backdrop-blur-sm"],
+  ["none", "bg-transparent"],
+] as const)("backdrop=%s puts %s on the overlay", (backdrop, cls) => {
+  stubViewport(true);
+  render(
+    <AlertDialog defaultOpen>
+      <AlertDialogContent backdrop={backdrop} aria-describedby={undefined}>
+        <AlertDialogTitle>Title</AlertDialogTitle>
+      </AlertDialogContent>
+    </AlertDialog>,
+  );
+
+  expect(document.querySelector('[data-slot$="-overlay"]')?.className).toContain(cls);
+});

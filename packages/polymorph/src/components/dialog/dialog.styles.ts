@@ -6,7 +6,7 @@ import { variants } from "../../lib/variants.ts";
  */
 export const dialogVariants = variants({
   slots: {
-    overlay: "fixed inset-0 z-50 bg-background/80",
+    overlay: "fixed inset-0 z-50",
     content: [
       "group/dialog fixed z-50 grid w-full gap-4 overflow-y-auto overscroll-contain bg-background text-foreground shadow-lg outline-none",
     ],
@@ -25,6 +25,11 @@ export const dialogVariants = variants({
     ],
   },
   variants: {
+    backdrop: {
+      dim: { overlay: "bg-background/80" },
+      blur: { overlay: "bg-background/40 backdrop-blur-sm" },
+      none: { overlay: "bg-transparent" },
+    },
     presentation: {
       sheet: {
         content: [
@@ -35,5 +40,5 @@ export const dialogVariants = variants({
       modal: { content: "inset-0 m-auto h-fit max-h-[85dvh] max-w-[min(32rem,calc(100%-2rem))] rounded-lg border p-6" },
     },
   },
-  defaultVariants: { presentation: "sheet" },
+  defaultVariants: { presentation: "sheet", backdrop: "dim" },
 });

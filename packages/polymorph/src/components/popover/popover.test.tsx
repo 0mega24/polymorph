@@ -52,3 +52,16 @@ test("portals into the given container and merges className", () => {
 
   container.remove();
 });
+
+test("closeOnEscape=false keeps it open after Escape", () => {
+  render(
+    <Popover defaultOpen>
+      <PopoverContent closeOnEscape={false} aria-label="Details">
+        More.
+      </PopoverContent>
+    </Popover>,
+  );
+  fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+
+  expect(screen.queryByRole("dialog")).not.toBeNull();
+});

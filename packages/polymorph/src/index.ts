@@ -141,6 +141,7 @@ export {
 export type { DialogContentProps, DialogProps } from "./components/dialog/dialog.tsx";
 export { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./components/dialog/dialog-parts.tsx";
 export { dialogVariants } from "./components/dialog/dialog.styles.ts";
+export type { Backdrop, OverlayOptions } from "./components/overlay/overlay-options.ts";
 export {
   DropdownMenu,
   DropdownMenuContent,
