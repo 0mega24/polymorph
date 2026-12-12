@@ -7,11 +7,11 @@ import {
   ItemTitle,
   Kbd,
   Pane,
+  useRovingFocus,
 } from "@omega24/polymorph";
 import type { ComponentProps, ReactElement } from "react";
 
 import { LOG, PANES, SESSIONS, WEEKS } from "./data.ts";
-import { useRovingRows } from "./use-roving-rows.ts";
 
 /** What every pane gets from the page: its number, whether it is active, and the focus handler. */
 export type PaneState = { index: number; active: boolean; onActivate: (index: number) => void };
@@ -29,12 +29,12 @@ const shared = ({ index, active, onActivate }: PaneState): Shared => ({
 });
 
 export function SessionsPane(state: PaneState): ReactElement {
-  const row = useRovingRows();
+  const { group, item } = useRovingFocus();
   return (
     <Pane {...shared(state)}>
-      <ItemGroup>
-        {SESSIONS.map((session, index) => (
-          <Item key={session.name} size="xs" {...row(index)}>
+      <ItemGroup {...group}>
+        {SESSIONS.map((session) => (
+          <Item key={session.name} size="xs" {...item(session.name)}>
             <ItemContent>
               <ItemTitle>{session.name}</ItemTitle>
               <ItemDescription>{session.note}</ItemDescription>
@@ -47,18 +47,20 @@ export function SessionsPane(state: PaneState): ReactElement {
 }
 
 export function LogPane(state: PaneState): ReactElement {
-  const row = useRovingRows();
+  const { group, item } = useRovingFocus();
   return (
     <Pane {...shared(state)}>
-      {LOG.map((line, index) => (
-        <div
-          key={line}
-          className="min-h-6 px-2 focus-visible:bg-accent focus-visible:outline-none pointer-coarse:min-h-11"
-          {...row(index)}
-        >
-          {line}
-        </div>
-      ))}
+      <div {...group}>
+        {LOG.map((line) => (
+          <div
+            key={line}
+            className="min-h-6 px-2 focus-visible:bg-accent focus-visible:outline-none pointer-coarse:min-h-11"
+            {...item(line)}
+          >
+            {line}
+          </div>
+        ))}
+      </div>
     </Pane>
   );
 }
@@ -73,7 +75,7 @@ export function ActivityPane(state: PaneState): ReactElement {
 
 const KEYS = [
   ["Ctrl-b 1-4", "go to a pane"],
-  ["j / k", "next / previous row"],
+  ["j / k, arrows", "next / previous row"],
   ["Tab", "next control"],
 ] as const;
 

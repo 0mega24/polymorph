@@ -8,9 +8,9 @@ test("terminal demo: Ctrl-b 2 activates and focuses pane 2, j moves to the next 
   await page.keyboard.press("Control+b");
   await page.keyboard.press("2");
   await expect(page.locator("#pane-2")).toHaveAttribute("data-active", "true");
-  await expect(page.locator("#pane-2 [data-row]").nth(0)).toBeFocused();
+  await expect(page.locator("#pane-2 [data-roving-item]").nth(0)).toBeFocused();
   await page.keyboard.press("j");
-  await expect(page.locator("#pane-2 [data-row]").nth(1)).toBeFocused();
+  await expect(page.locator("#pane-2 [data-roving-item]").nth(1)).toBeFocused();
 });
 
 test("terminal demo: a modifier key after Ctrl-b keeps the prefix", async ({ page }) => {
