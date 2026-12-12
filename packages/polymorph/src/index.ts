@@ -117,6 +117,8 @@ export type { KbdGroupProps, KbdProps } from "./components/kbd/kbd.tsx";
 export { Reel } from "./components/reel/reel.tsx";
 export type { ReelProps } from "./components/reel/reel.tsx";
 export { reelVariants } from "./components/reel/reel.styles.ts";
+export { ScrollArea } from "./components/scroll-area/scroll-area.tsx";
+export type { ScrollAreaProps } from "./components/scroll-area/scroll-area.tsx";
 export { Separator } from "./components/separator/separator.tsx";
 export type { SeparatorProps } from "./components/separator/separator.tsx";
 export { SidebarLayout } from "./components/sidebar-layout/sidebar-layout.tsx";
