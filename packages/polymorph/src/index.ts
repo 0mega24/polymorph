@@ -339,6 +339,8 @@ export { PaginationControl } from "./components/pagination/pagination-control.ts
 export type { PaginationControlProps } from "./components/pagination/pagination-control.tsx";
 export { paginationRange } from "./components/pagination/pagination-range.ts";
 export type { PaginationRangeItem } from "./components/pagination/pagination-range.ts";
+export { Meter } from "./components/meter/meter.tsx";
+export type { MeterProps } from "./components/meter/meter.tsx";
 export { Progress } from "./components/progress/progress.tsx";
 export type { ProgressProps } from "./components/progress/progress.tsx";
 export { RelativeTime } from "./components/relative-time/relative-time.tsx";
