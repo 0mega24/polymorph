@@ -229,6 +229,7 @@ export {
 } from "./components/breadcrumb/breadcrumb.tsx";
 export type { BreadcrumbEllipsisProps, BreadcrumbLinkProps } from "./components/breadcrumb/breadcrumb.tsx";
 export { useMediaQuery } from "./hooks/use-media-query.ts";
+export { useRovingFocus } from "./hooks/use-roving-focus.ts";
 export { usePresentation } from "./hooks/use-presentation.ts";
 export type { Presentation } from "./hooks/use-presentation.ts";
 export { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./components/accordion/accordion.tsx";
