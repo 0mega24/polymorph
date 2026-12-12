@@ -30,7 +30,7 @@ starts with `"use client"`.
 | cover | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cover.stories.tsx) |
 | date-picker | none | client | 32794 | [story](../../../../apps/docs/stories/date-picker.stories.tsx) |
 | dated-list | none | server-safe | 1753 | [story](../../../../apps/docs/stories/dated-list.stories.tsx) |
-| description-list | none | server-safe | 636 | [story](../../../../apps/docs/stories/description-list.stories.tsx) |
+| description-list | none | server-safe | 784 | [story](../../../../apps/docs/stories/description-list.stories.tsx) |
 | dialog | Dialog | client | 17882 | [story](../../../../apps/docs/stories/dialog.stories.tsx) |
 | drag-handle | Dialog | client | 4898 | [story](../../../../apps/docs/stories/drag-handle.stories.tsx) |
 | dropdown-menu | DropdownMenu | client | 34755 | [story](../../../../apps/docs/stories/dropdown-menu.stories.tsx) |
