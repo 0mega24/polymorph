@@ -195,6 +195,8 @@ export { Sparkline } from "./components/sparkline/sparkline.tsx";
 export type { SparklineProps } from "./components/sparkline/sparkline.tsx";
 export { SiteHeader } from "./components/site-header/site-header.tsx";
 export type { SiteHeaderProps } from "./components/site-header/site-header.tsx";
+export { SiteHeaderSheetMenu } from "./components/site-header/site-header-sheet.tsx";
+export type { SiteHeaderSheetMenuProps } from "./components/site-header/site-header-sheet.tsx";
 export { SiteFooter } from "./components/site-footer/site-footer.tsx";
 export { TileGrid } from "./components/tile-grid/tile-grid.tsx";
 export type { TileGridProps } from "./components/tile-grid/tile-grid.tsx";

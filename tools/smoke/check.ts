@@ -56,6 +56,7 @@ const APPS: readonly App[] = [
         /components\/breadcrumb\/breadcrumb\.js/u,
         /components\/spinner\/spinner\.js/u,
         /components\/native-select\/native-select\.js/u,
+        /components\/site-header\/site-header\.js/u,
       ],
     },
   },

@@ -73,10 +73,7 @@ const RULES: Readonly<Record<string, Rule>> = {
     budget: 3000,
     forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX_EXCEPT_SEPARATOR, TAILWIND_VARIANTS],
   },
-  skeleton: {
-    budget: 540,
-    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS],
-  },
+  skeleton: { budget: 540, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS] },
   kbd: { budget: 740, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS] },
   badge: { budget: 2220, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   spinner: {
@@ -124,7 +121,8 @@ const RULES: Readonly<Record<string, Rule>> = {
   // Destructive variant from P31 (buttonVariants).
   pagination: { budget: 3500, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX, CONTEXTS] },
   "site-footer": { budget: 610, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
-  "site-header": { budget: 19_380, cap: 38_300, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
+  "site-header": { budget: 3100, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX, CONTEXTS] },
+  "site-header-sheet": { budget: 19_100, cap: 38_300, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   // Accordion and Collapsible share Radix's collapsible primitive, so they are measured together.
   accordion: { budget: 11_480, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   // cn, variants and Slot: the public helpers to write your own part.

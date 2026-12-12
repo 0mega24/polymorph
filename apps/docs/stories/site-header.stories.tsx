@@ -1,4 +1,4 @@
-import { Button, SiteHeader } from "@omega24/polymorph";
+import { Button, SiteHeader, SiteHeaderSheetMenu } from "@omega24/polymorph";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const LINKS = ["Product", "Docs", "Pricing", "Changelog"];
@@ -24,6 +24,19 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const NoNav: Story = { args: { nav: undefined } };
+export const SheetMenu: Story = {
+  args: {
+    menu: (
+      <SiteHeaderSheetMenu label="Menu">
+        {LINKS.map((link) => (
+          <a key={link} href={`#${link}`}>
+            {link}
+          </a>
+        ))}
+      </SiteHeaderSheetMenu>
+    ),
+  },
+};
 export const LongContent: Story = {
   args: { brand: "A company name that is far too long for a header on a phone screen" },
 };

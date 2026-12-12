@@ -1,5 +1,5 @@
 // A server component rendering the client Checkbox, server-safe components (Card, Badge, Button, Breadcrumb,
-// Spinner, NativeSelect: no client JS) and using the server-safe preset module.
+// Spinner, NativeSelect, SiteHeader: no client JS) and using the server-safe preset module.
 import {
   Badge,
   Breadcrumb,
@@ -10,6 +10,7 @@ import {
   Card,
   Checkbox,
   NativeSelect,
+  SiteHeader,
   Spinner,
   ThemeScope,
 } from "@omega24/polymorph";
@@ -18,6 +19,7 @@ import { decode } from "@omega24/polymorph/preset";
 export default function Page() {
   return (
     <ThemeScope preset="aOtf7KZr2Cdk">
+      <SiteHeader brand="Smoke" menuLabel="Menu" nav={<a href="/docs">Docs</a>} />
       <Card>
         <Badge>New</Badge>
         <Checkbox aria-label="Agree" />
