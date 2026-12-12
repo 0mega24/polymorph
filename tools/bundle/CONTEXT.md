@@ -5,14 +5,14 @@ gzip size.
 
 ## Inputs
 
-- Working (this change): `entries/<name>.ts`, the budget rows in `check.ts`.
-- Reference (every change): `check.ts` header (rules, forbidden modules), `../../packages/polymorph/src/index.ts`.
+- Working (this change): `entries/<name>.ts`, the budget rows in `rules.ts`.
+- Reference (every change): `check.ts` header (rules), `rules.ts` (forbidden modules), `../../packages/polymorph/src/index.ts`.
 
 Do NOT load: `report/` (product; open `report/index.html` in a browser only to read a treemap), `node_modules/`.
 
 ## Process
 
-1. A new public import gets `entries/<name>.ts` that imports only it, and a budget row in `check.ts`.
+1. A new public import gets `entries/<name>.ts` that imports only it, and a budget row in `rules.ts`.
 2. A budget is a ceiling, not a target: never raise one to pass; find what grew in the treemap first. A raise
    needs the owner and a reason in the commit.
 3. Run after a build: `make bundle` (builds first).
