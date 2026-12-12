@@ -214,6 +214,8 @@ export { ComboboxInput } from "./components/combobox/combobox-input.tsx";
 export type { ComboboxInputProps } from "./components/combobox/combobox-input.tsx";
 export { ComboboxGroup, ComboboxItem } from "./components/combobox/combobox-item.tsx";
 export type { ComboboxGroupProps, ComboboxItemProps } from "./components/combobox/combobox-item.tsx";
+export { MultiSelect } from "./components/multi-select/multi-select.tsx";
+export type { MultiSelectProps } from "./components/multi-select/multi-select.tsx";
 export { Sheet, SheetClose, SheetContent, SheetOverlay, SheetPortal, SheetTrigger } from "./components/sheet/sheet.tsx";
 export type { SheetContentProps, SheetProps } from "./components/sheet/sheet.tsx";
 export { SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "./components/sheet/sheet-parts.tsx";
