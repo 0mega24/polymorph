@@ -33,6 +33,8 @@ export type {
 } from "./components/field/field.tsx";
 export { fieldVariants } from "./components/field/field.styles.ts";
 export { fieldProps } from "./components/field/field-props.ts";
+export { FileDrop } from "./components/file-drop/file-drop.tsx";
+export type { FileDropProps } from "./components/file-drop/file-drop.tsx";
 export { Input } from "./components/input/input.tsx";
 export type { InputProps } from "./components/input/input.tsx";
 export {
