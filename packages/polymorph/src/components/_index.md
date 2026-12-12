@@ -24,6 +24,7 @@ starts with `"use client"`.
 | code-block | none | server-safe | 642 | [story](../../../../apps/docs/stories/code-block.stories.tsx) |
 | collapsible | Collapsible | client | — | [story](../../../../apps/docs/stories/collapsible.stories.tsx) |
 | container | none | server-safe | 447 | [story](../../../../apps/docs/stories/container.stories.tsx) |
+| context-menu | ContextMenu | client | 34817 | [story](../../../../apps/docs/stories/context-menu.stories.tsx) |
 | cover | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cover.stories.tsx) |
 | date-picker | none | client | 32794 | [story](../../../../apps/docs/stories/date-picker.stories.tsx) |
 | date-range-picker | none | client | 32835 | [story](../../../../apps/docs/stories/date-range-picker.stories.tsx) |

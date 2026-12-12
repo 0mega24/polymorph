@@ -91,6 +91,7 @@ const RULES: Readonly<Record<string, Rule>> = {
   "drag-handle": { budget: 4900, cap: 38_300, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   popover: { budget: 28_260, cap: 49_100, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   tooltip: { budget: 24_490, cap: 45_000, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
+  "context-menu": { budget: 34_820, cap: 57_500, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   "dropdown-menu": { budget: 35_770, cap: 57_500, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   toaster: { budget: 11_900, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   card: { budget: 1130, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
