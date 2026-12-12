@@ -96,6 +96,7 @@ const RULES: Readonly<Record<string, Rule>> = {
   avatar: { budget: 4700, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   alert: { budget: 1330, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   empty: { budget: 1420, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  "password-strength": { budget: 760, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   progress: { budget: 900, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   // Sticky header (P34); named scroll region (P30).
   table: { budget: 1260, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },

@@ -44,6 +44,7 @@ starts with `"use client"`.
 | pagination | none | client | 3388 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
 | pane | none | server-safe | 714 | [story](../../../../apps/docs/stories/pane.stories.tsx) |
 | password-input | none | client | 4179 | [story](../../../../apps/docs/stories/password-input.stories.tsx) |
+| password-strength | none | server-safe | 759 | [story](../../../../apps/docs/stories/password-strength.stories.tsx) |
 | popover | Popover | client | 27473 | [story](../../../../apps/docs/stories/popover.stories.tsx) |
 | price | none | server-safe | 637 | [story](../../../../apps/docs/stories/price.stories.tsx) |
 | progress | none | server-safe | 870 | [story](../../../../apps/docs/stories/progress.stories.tsx) |
