@@ -66,6 +66,7 @@ starts with `"use client"`.
 | rating | none | server-safe | 987 | [story](../../../../apps/docs/stories/rating.stories.tsx) |
 | reel | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/reel.stories.tsx) |
 | relative-time | none | server-safe | 853 | [story](../../../../apps/docs/stories/relative-time.stories.tsx) |
+| scroll-area | none | server-safe | 702 | [story](../../../../apps/docs/stories/scroll-area.stories.tsx) |
 | section | none | server-safe | 1356 | [story](../../../../apps/docs/stories/section.stories.tsx) |
 | separator | none | server-safe | 626 | [story](../../../../apps/docs/stories/separator.stories.tsx) |
 | sheet | Dialog | client | 17895 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |

@@ -70,6 +70,10 @@ export const RULES: Readonly<Record<string, Rule>> = {
     budget: 790,
     forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS],
   },
+  "scroll-area": {
+    budget: 710,
+    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS],
+  },
   "aspect-ratio": {
     budget: 640,
     forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS],
