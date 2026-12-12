@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactElement, ReactNode } from "react";
 
+import { SignUpBlock, TwoFactorBlock } from "./blocks/auth.tsx";
 import { BuyBlock, PayoutBlock, SignInBlock } from "./blocks/forms.tsx";
 import { CommandBlock, NotificationsBlock, OrdersBlock } from "./blocks/lists.tsx";
 import { ClaimableBlock, SavingsBlock, TransactionsBlock } from "./blocks/money.tsx";
@@ -36,6 +37,8 @@ export const ClaimableBalance: Story = solo(<ClaimableBlock />);
 export const Preferences: Story = solo(<PreferencesBlock />);
 export const TeamMembers: Story = solo(<TeamBlock />);
 export const SignInCard: Story = solo(<SignInBlock />);
+export const SignUp: Story = solo(<SignUpBlock />);
+export const TwoFactor: Story = solo(<TwoFactorBlock />);
 export const Notifications: Story = solo(<NotificationsBlock />);
 export const CommandBar: Story = solo(<CommandBlock />);
 export const Orders: Story = solo(<OrdersBlock />);
@@ -54,6 +57,8 @@ export const All: Story = {
       <PreferencesBlock />
       <TeamBlock />
       <SignInBlock />
+      <SignUpBlock />
+      <TwoFactorBlock />
       <NotificationsBlock />
       <CommandBlock />
       <OrdersBlock />
