@@ -122,8 +122,8 @@ export function MultiSelect(ownProps: MultiSelectProps): ReactElement {
     ...rest
   } = useDefaults("MultiSelect", ownProps);
   const disabled = rest.disabled ?? false;
-  const listbox = useListbox(filter);
-  const popup = usePopupState(listbox, rest.onQueryChange, disabled);
+  const listbox = useListbox(filter, rest.onQueryChange);
+  const popup = usePopupState(listbox, disabled);
   const state = useMultiState({ value, onValueChange, popup, displayValue, removeLabel, disabled });
   return (
     <ListboxContext value={listbox}>

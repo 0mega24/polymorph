@@ -27,10 +27,15 @@ function optionsOf(list: HTMLElement | null): HTMLElement[] {
   return list ? [...list.querySelectorAll<HTMLElement>(OPTIONS)] : [];
 }
 
-export function useListbox(filter: boolean): Listbox {
+/** `onQueryChange` runs next to every `setQuery`, so a root does not repeat the call. */
+export function useListbox(filter: boolean, onQueryChange?: (query: string) => void): Listbox {
   const listId = useId();
   const listRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
+  const changeQuery = (next: string): void => {
+    setQuery(next);
+    onQueryChange?.(next);
+  };
   const [activeId, setActiveId] = useState<string>();
   const [empty, setEmpty] = useState(false);
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
@@ -50,13 +55,13 @@ export function useListbox(filter: boolean): Listbox {
       next?.scrollIntoView?.({ block: "nearest" });
     }
   };
-  return { listId, listRef, query, setQuery, filter, activeId, setActiveId, empty, setEmpty, onKeyDown };
+  return { listId, listRef, query, setQuery: changeQuery, filter, activeId, setActiveId, empty, setEmpty, onKeyDown };
 }
 
 export function useListboxContext(): Listbox {
   const listbox = useContext(ListboxContext);
   if (!listbox) {
-    throw new Error("Listbox parts must be used inside a Combobox.");
+    throw new Error("Listbox parts must be used inside a Combobox or a Command.");
   }
   return listbox;
 }

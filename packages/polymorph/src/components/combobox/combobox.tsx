@@ -29,11 +29,10 @@ const identity = (text: string): string => text;
 /** A searchable select: type to filter, arrow keys and Enter to choose. Pass `aria-label` or an `id` to its input. */
 export function Combobox(ownProps: ComboboxProps): ReactElement {
   const { value, name, filter = true, displayValue = identity, children, ...rest } = useDefaults("Combobox", ownProps);
-  const listbox = useListbox(filter);
+  const listbox = useListbox(filter, rest.onQueryChange);
   const state = useComboboxState(listbox, {
     value,
     onValueChange: rest.onValueChange,
-    onQueryChange: rest.onQueryChange,
     display: displayValue(value),
     disabled: rest.disabled ?? false,
   });

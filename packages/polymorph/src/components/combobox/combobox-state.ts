@@ -10,18 +10,13 @@ export type PopupState = Pick<
 >;
 
 /** Open and typing state over the listbox engine's query. */
-export function usePopupState(
-  listbox: Listbox,
-  onQueryChange: ((query: string) => void) | undefined,
-  disabled: boolean,
-): PopupState {
+export function usePopupState(listbox: Listbox, disabled: boolean): PopupState {
   const anchorRef = useRef<HTMLFieldSetElement>(null);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(false);
   const clearQuery = (): void => {
     if (listbox.query !== "") {
       listbox.setQuery("");
-      onQueryChange?.("");
     }
   };
   const close = (): void => {
@@ -31,7 +26,6 @@ export function usePopupState(
   };
   const type = (text: string): void => {
     listbox.setQuery(text);
-    onQueryChange?.(text);
     setEditing(true);
     setOpen(true);
   };
@@ -44,15 +38,14 @@ export function usePopupState(
 type Input = {
   value: string;
   onValueChange: (value: string) => void;
-  onQueryChange: ((query: string) => void) | undefined;
   display: string;
   disabled: boolean;
 };
 
 /** State of a single-select Combobox: the shared popup plus one chosen value. */
 export function useComboboxState(listbox: Listbox, input: Input): ComboboxState {
-  const { value, onValueChange, onQueryChange, display, disabled } = input;
-  const popup = usePopupState(listbox, onQueryChange, disabled);
+  const { value, onValueChange, display, disabled } = input;
+  const popup = usePopupState(listbox, disabled);
   const select = (next: string): void => {
     onValueChange(next);
     popup.close();
