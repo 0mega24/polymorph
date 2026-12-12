@@ -164,3 +164,14 @@ test("the rest props land on the trigger and FieldLabel names it", () => {
   expect(button.id).toBe("period");
   expect(button.getAttribute("aria-invalid")).toBe("true");
 });
+
+test("portals the popover into the given container", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  render(<DateRangePicker container={host} locale="en-US" labels={labels} placeholder="Pick dates" />);
+  fireEvent.click(trigger());
+
+  expect(host.querySelector('[data-slot="date-range-picker-content"]')).not.toBeNull();
+
+  host.remove();
+});

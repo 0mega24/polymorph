@@ -131,3 +131,14 @@ test("the rest props land on the trigger and FieldLabel names it", () => {
   expect(button.id).toBe("due-date");
   expect(button.getAttribute("aria-invalid")).toBe("true");
 });
+
+test("portals the popover into the given container", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  render(<DatePicker container={host} locale="en-US" labels={labels} placeholder="Pick a date" />);
+  fireEvent.click(trigger());
+
+  expect(host.querySelector('[data-slot="date-picker-content"]')).not.toBeNull();
+
+  host.remove();
+});

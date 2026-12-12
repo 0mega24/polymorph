@@ -9,17 +9,23 @@ import { cn } from "../../lib/cn.ts";
 import { Button } from "../button/button.tsx";
 import { Popover, PopoverContent, PopoverTrigger } from "../popover/popover.tsx";
 
-export type PickerPopoverProps = Omit<ComponentProps<"button">, "children"> & {
-  kind: "date-picker" | "date-range-picker";
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  /** The trigger text: the placeholder or the formatted value. */
-  text: string;
-  /** True when there is no value: the text is muted. */
-  empty: boolean;
-  /** The Calendar. */
-  children: ReactNode;
+export type PickerContainerProps = {
+  /** Where the popover is portalled; defaults to `document.body`. Use it to keep a scoped theme. */
+  container?: HTMLElement | null;
 };
+
+export type PickerPopoverProps = Omit<ComponentProps<"button">, "children"> &
+  PickerContainerProps & {
+    kind: "date-picker" | "date-range-picker";
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+    /** The trigger text: the placeholder or the formatted value. */
+    text: string;
+    /** True when there is no value: the text is muted. */
+    empty: boolean;
+    /** The Calendar. */
+    children: ReactNode;
+  };
 
 /** The trigger and the popover that the date pickers share. */
 export function PickerPopover({
@@ -29,6 +35,7 @@ export function PickerPopover({
   text,
   empty,
   className,
+  container = null,
   children,
   ...trigger
 }: PickerPopoverProps): ReactElement {
@@ -48,6 +55,7 @@ export function PickerPopover({
       </PopoverTrigger>
       <PopoverContent
         ref={content}
+        container={container}
         data-slot={`${kind}-content`}
         className="w-auto p-2"
         // The APG date picker dialog starts on the day, not on the previous-month button.
