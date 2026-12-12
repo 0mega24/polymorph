@@ -214,6 +214,8 @@ export { Heading } from "./components/heading/heading.tsx";
 export type { HeadingProps } from "./components/heading/heading.tsx";
 export { headingVariants } from "./components/heading/heading.styles.ts";
 export { Container } from "./components/container/container.tsx";
+export { CopyButton } from "./components/copy-button/copy-button.tsx";
+export type { CopyButtonProps } from "./components/copy-button/copy-button.tsx";
 export { DatedList, DatedRow } from "./components/dated-list/dated-list.tsx";
 export type { DatedRowProps } from "./components/dated-list/dated-list.tsx";
 export {
