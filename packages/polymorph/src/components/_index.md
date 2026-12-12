@@ -8,7 +8,7 @@ starts with `"use client"`.
 | --- | --- | --- | --- | --- |
 | accordion | Accordion | client | 11237 | [story](../../../../apps/docs/stories/accordion.stories.tsx) |
 | alert | none | server-safe | 1288 | [story](../../../../apps/docs/stories/alert.stories.tsx) |
-| alert-dialog | AlertDialog | client | 17902 | [story](../../../../apps/docs/stories/alert-dialog.stories.tsx) |
+| alert-dialog | AlertDialog | client | 18154 | [story](../../../../apps/docs/stories/alert-dialog.stories.tsx) |
 | app-shell | none | server-safe | 2525 | [story](../../../../apps/docs/stories/app-shell.stories.tsx) |
 | aspect-ratio | none | server-safe | 613 | [story](../../../../apps/docs/stories/aspect-ratio.stories.tsx) |
 | avatar | Avatar | client | 4169 | [story](../../../../apps/docs/stories/avatar.stories.tsx) |
@@ -27,7 +27,8 @@ starts with `"use client"`.
 | cover | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cover.stories.tsx) |
 | date-picker | none | client | 32723 | [story](../../../../apps/docs/stories/date-picker.stories.tsx) |
 | dated-list | none | server-safe | 1753 | [story](../../../../apps/docs/stories/dated-list.stories.tsx) |
-| dialog | Dialog | client | 17448 | [story](../../../../apps/docs/stories/dialog.stories.tsx) |
+| dialog | Dialog | client | 17882 | [story](../../../../apps/docs/stories/dialog.stories.tsx) |
+| drag-handle | Dialog | client | 4898 | [story](../../../../apps/docs/stories/drag-handle.stories.tsx) |
 | dropdown-menu | DropdownMenu | client | 34755 | [story](../../../../apps/docs/stories/dropdown-menu.stories.tsx) |
 | empty | none | server-safe | 1378 | [story](../../../../apps/docs/stories/empty.stories.tsx) |
 | eyebrow | none | server-safe | 1381 | [story](../../../../apps/docs/stories/eyebrow.stories.tsx) |
@@ -44,11 +45,12 @@ starts with `"use client"`.
 | native-select | none | server-safe | 1717 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
 | ordered-list | none | client | 3417 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
 | otp-input | none | server-safe | 1210 | [story](../../../../apps/docs/stories/otp-input.stories.tsx) |
-| pagination | none | client | 3388 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
+| overlay | none | server-safe | — | — |
+| pagination | none | client | 3387 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
 | pane | none | server-safe | 714 | [story](../../../../apps/docs/stories/pane.stories.tsx) |
 | password-input | none | client | 4179 | [story](../../../../apps/docs/stories/password-input.stories.tsx) |
 | password-strength | none | server-safe | 759 | [story](../../../../apps/docs/stories/password-strength.stories.tsx) |
-| popover | Popover | client | 27473 | [story](../../../../apps/docs/stories/popover.stories.tsx) |
+| popover | Popover | client | 27612 | [story](../../../../apps/docs/stories/popover.stories.tsx) |
 | price | none | server-safe | 637 | [story](../../../../apps/docs/stories/price.stories.tsx) |
 | progress | none | server-safe | 870 | [story](../../../../apps/docs/stories/progress.stories.tsx) |
 | prose | none | server-safe | 890 | [story](../../../../apps/docs/stories/prose.stories.tsx) |
@@ -57,7 +59,7 @@ starts with `"use client"`.
 | reel | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/reel.stories.tsx) |
 | section | none | server-safe | 1356 | [story](../../../../apps/docs/stories/section.stories.tsx) |
 | separator | none | server-safe | 626 | [story](../../../../apps/docs/stories/separator.stories.tsx) |
-| sheet | Dialog | client | 17379 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
+| sheet | Dialog | client | 17895 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
 | sidebar-layout | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/sidebar-layout.stories.tsx) |
 | site-footer | none | server-safe | 589 | [story](../../../../apps/docs/stories/site-footer.stories.tsx) |
 | site-header | none | client | 3061 | [story](../../../../apps/docs/stories/site-header.stories.tsx) |
@@ -73,9 +75,10 @@ starts with `"use client"`.
 | switcher | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/switcher.stories.tsx) |
 | table | none | server-safe | 1258 | [story](../../../../apps/docs/stories/table.stories.tsx) |
 | tabs | Tabs | client | 11331 | [story](../../../../apps/docs/stories/tabs.stories.tsx) |
-| tag | none | server-safe | 1735 | [story](../../../../apps/docs/stories/tag.stories.tsx) |
+| tag | none | server-safe | 1743 | [story](../../../../apps/docs/stories/tag.stories.tsx) |
 | textarea | none | server-safe | 778 | [story](../../../../apps/docs/stories/textarea.stories.tsx) |
 | tile-grid | none | server-safe | 632 | [story](../../../../apps/docs/stories/tile-grid.stories.tsx) |
 | toggle | Toggle | client | 4721 | [story](../../../../apps/docs/stories/toggle.stories.tsx) |
 | toggle-group | ToggleGroup | client | 11305 | [story](../../../../apps/docs/stories/toggle-group.stories.tsx) |
 | tooltip | Tooltip | client | 23788 | [story](../../../../apps/docs/stories/tooltip.stories.tsx) |
+| tree | none | client | 2271 | [story](../../../../apps/docs/stories/tree.stories.tsx) |
