@@ -81,6 +81,7 @@ const RULES: Readonly<Record<string, Rule>> = {
   kbd: { budget: 740, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS] },
   badge: { budget: 2220, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   tag: { budget: 1750, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS, ICON_MAP] },
+  "tags-input": { budget: 3360, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, ICON_MAP] },
   spinner: {
     budget: 880,
     forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, ICON_MAP, CONTEXTS],

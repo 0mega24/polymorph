@@ -26,7 +26,6 @@ starts with `"use client"`.
 | container | none | server-safe | 447 | [story](../../../../apps/docs/stories/container.stories.tsx) |
 | cover | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cover.stories.tsx) |
 | date-picker | none | client | 32794 | [story](../../../../apps/docs/stories/date-picker.stories.tsx) |
-| date-range-picker | none | client | 32835 | [story](../../../../apps/docs/stories/date-range-picker.stories.tsx) |
 | dated-list | none | server-safe | 1753 | [story](../../../../apps/docs/stories/dated-list.stories.tsx) |
 | dialog | Dialog | client | 17882 | [story](../../../../apps/docs/stories/dialog.stories.tsx) |
 | drag-handle | Dialog | client | 4898 | [story](../../../../apps/docs/stories/drag-handle.stories.tsx) |
@@ -79,6 +78,7 @@ starts with `"use client"`.
 | table | none | server-safe | 1258 | [story](../../../../apps/docs/stories/table.stories.tsx) |
 | tabs | Tabs | client | 11331 | [story](../../../../apps/docs/stories/tabs.stories.tsx) |
 | tag | none | server-safe | 1743 | [story](../../../../apps/docs/stories/tag.stories.tsx) |
+| tags-input | none | client | 3353 | [story](../../../../apps/docs/stories/tags-input.stories.tsx) |
 | textarea | none | server-safe | 778 | [story](../../../../apps/docs/stories/textarea.stories.tsx) |
 | tile-grid | none | server-safe | 632 | [story](../../../../apps/docs/stories/tile-grid.stories.tsx) |
 | toggle | Toggle | client | 4721 | [story](../../../../apps/docs/stories/toggle.stories.tsx) |
