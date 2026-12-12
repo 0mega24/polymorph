@@ -61,6 +61,10 @@ const RULES: Readonly<Record<string, Rule>> = {
   "radio-group": { budget: 14_100, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   switch: { budget: 7100, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   slider: { budget: 13_900, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
+  "copy-button": {
+    budget: 2940,
+    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX],
+  },
   toggle: { budget: 4840, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   "toggle-group": { budget: 11_590, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   "button-group": { budget: 4200, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
