@@ -322,6 +322,8 @@ export type { TableSelectCellProps } from "./components/table/table-select.tsx";
 export { TableSortHead } from "./components/table/table-sort.tsx";
 export type { TableSortHeadProps } from "./components/table/table-sort.tsx";
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/tabs/tabs.tsx";
+export { Tree, TreeItem } from "./components/tree/tree.tsx";
+export type { TreeItemProps, TreeProps } from "./components/tree/tree.tsx";
 export { Icon, IconProvider } from "./icons/icon.tsx";
 export { setIcons } from "./icons/app-icons.ts";
 export { createIconSet, ICON_NAMES } from "./icons/names.ts";
