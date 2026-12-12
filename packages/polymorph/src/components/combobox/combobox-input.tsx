@@ -22,7 +22,9 @@ export function ComboboxInput(ownProps: ComboboxInputProps): ReactElement {
     if (event.defaultPrevented) {
       return;
     }
-    if (combobox.open) {
+    if (combobox.removeLast !== undefined && event.key === "Backspace" && listbox.query === "") {
+      combobox.removeLast();
+    } else if (combobox.open) {
       listbox.onKeyDown(event);
     } else if (event.key === "ArrowDown") {
       event.preventDefault();
@@ -31,7 +33,13 @@ export function ComboboxInput(ownProps: ComboboxInputProps): ReactElement {
   };
   return (
     <PopoverAnchor asChild>
-      <InputGroup ref={combobox.anchorRef} disabled={combobox.disabled} data-disabled={combobox.disabled}>
+      <InputGroup
+        ref={combobox.anchorRef}
+        disabled={combobox.disabled}
+        data-disabled={combobox.disabled}
+        className={combobox.groupClassName}
+      >
+        {combobox.chips}
         <InputGroupInput
           // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an input with the ARIA combobox role is the APG editable combobox
           role="combobox"
