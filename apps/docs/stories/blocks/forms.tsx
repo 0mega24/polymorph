@@ -11,6 +11,7 @@ import {
   InputGroupText,
   NativeSelect,
   NativeSelectOption,
+  PasswordInput,
   Slider,
   Textarea,
 } from "@omega24/polymorph";
@@ -126,7 +127,7 @@ export function SignInBlock(): ReactElement {
           </Field>
           <Field>
             <FieldLabel htmlFor="sign-in-password">Password</FieldLabel>
-            <Input id="sign-in-password" type="password" autoComplete="current-password" defaultValue="correct horse" />
+            <PasswordInput id="sign-in-password" autoComplete="current-password" defaultValue="correct horse" />
           </Field>
           <Field orientation="horizontal">
             <Checkbox id="sign-in-remember" defaultChecked />
