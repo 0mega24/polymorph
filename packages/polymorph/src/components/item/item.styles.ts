@@ -18,6 +18,7 @@ export const itemVariants = variants({
     size: {
       default: "gap-4 p-4",
       sm: "gap-2.5 px-4 py-3",
+      xs: "gap-2 px-2 py-1",
     },
   },
   defaultVariants: { variant: "default", size: "default" },

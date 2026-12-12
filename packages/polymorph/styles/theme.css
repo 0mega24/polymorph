@@ -99,6 +99,8 @@
   --spacing-card: var(--pm-card-padding, 1.5rem);
   --spacing-section: var(--pm-section-space, clamp(3rem, 7cqi, 6.5rem));
   --spacing-rail: var(--pm-rail-width, 0px);
+  /* Pane padding: 0.75rem scaled by the preset density (compact 0.875). */
+  --spacing-pane: calc(var(--spacing) * 3 * var(--pm-density, 1));
   --font-sans: var(--pm-font-sans);
   --font-heading: var(--pm-font-heading);
   --font-mono: var(--pm-font-mono);

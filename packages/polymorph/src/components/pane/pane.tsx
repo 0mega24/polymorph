@@ -21,7 +21,7 @@ export function Pane(ownProps: PaneProps): ReactElement {
       data-active={active ? "true" : undefined}
       aria-labelledby={title === undefined ? undefined : titleId}
       className={cn(
-        "min-w-0 rounded-md border border-border p-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[active=true]:border-primary",
+        "min-w-0 rounded-md border border-border p-pane outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[active=true]:border-primary",
         className,
       )}
       {...props}

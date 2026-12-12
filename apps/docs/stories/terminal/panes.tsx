@@ -34,7 +34,7 @@ export function SessionsPane(state: PaneState): ReactElement {
     <Pane {...shared(state)}>
       <ItemGroup>
         {SESSIONS.map((session, index) => (
-          <Item key={session.name} size="sm" className="px-2 py-1 focus-visible:bg-accent" {...row(index)}>
+          <Item key={session.name} size="xs" {...row(index)}>
             <ItemContent>
               <ItemTitle>{session.name}</ItemTitle>
               <ItemDescription>{session.note}</ItemDescription>

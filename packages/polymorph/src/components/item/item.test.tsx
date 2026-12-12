@@ -80,3 +80,11 @@ test("asChild renders the link as the item", () => {
   expect(link.dataset["slot"]).toBe("item");
   expect(link.className).toContain("bg-muted/50");
 });
+
+test("xs is a tight row", () => {
+  render(<Item size="xs" aria-label="Row" />);
+  const item = screen.getByLabelText("Row");
+
+  expect(item.dataset["size"]).toBe("xs");
+  expect(item.className).toContain("gap-2 px-2 py-1");
+});

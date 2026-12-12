@@ -43,3 +43,9 @@ test("a pane may shrink in a grid", () => {
 test("renders on the server", () => {
   expect(renderToString(<Pane title="t" />)).toContain('data-slot="pane-title"');
 });
+
+test("padding follows the preset density", () => {
+  render(<Pane data-testid="p" />);
+
+  expect(screen.getByTestId("p").className).toContain("p-pane");
+});

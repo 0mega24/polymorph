@@ -59,6 +59,14 @@ export const Variants: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="grid max-w-2xl gap-4">
+      <Item variant="outline" size="xs">
+        <ItemContent>
+          <ItemTitle>Extra small item</ItemTitle>
+        </ItemContent>
+        <ItemActions>
+          <Icon name="chevron-right" />
+        </ItemActions>
+      </Item>
       <Item variant="outline" size="sm">
         <ItemContent>
           <ItemTitle>Small item</ItemTitle>
