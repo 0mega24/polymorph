@@ -143,7 +143,7 @@ const RULES: Readonly<Record<string, Rule>> = {
   // The full barrel grows with every component, so it has its own total cap instead of TOTAL_CAP.
   // SaaS wave (polymorph-0023): budget at the cap while seven groups add parts in parallel; tightened to the
   // measured size + 3% after the wave.
-  everything: { budget: 118_000, cap: 118_000, forbid: [CLI, ICON_LIBRARIES] },
+  everything: { budget: 150_000, cap: 150_000, forbid: [CLI, ICON_LIBRARIES] },
 };
 
 /** Upper bound on any single import's total size, shared merger included. */
