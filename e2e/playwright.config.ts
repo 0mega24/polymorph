@@ -51,6 +51,13 @@ const layoutProject = {
   use: { browserName: "chromium" as const },
 };
 
+// The terminal demo's keyboard test runs once.
+const terminalProject = {
+  name: "terminal · chromium",
+  testMatch: "terminal.spec.ts",
+  use: { browserName: "chromium" as const },
+};
+
 // The width sweep is slow, so it runs alone and only with SWEEP=1.
 const sweepProject = {
   name: "width sweep · chromium",
@@ -67,7 +74,7 @@ const screenshotsProject = {
 };
 
 // The sweep and the screenshots each run alone.
-let projects = [...deviceProjects, layoutProject, presetsProject];
+let projects = [...deviceProjects, layoutProject, terminalProject, presetsProject];
 if (sweep) {
   projects = [sweepProject];
 } else if (screenshots) {

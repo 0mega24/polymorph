@@ -8,7 +8,7 @@ layout geometry (centring, gaps, containment) at 320, 768, 1440 and 3840 px in C
 ## Inputs
 
 - Working (this change): `stories.spec.ts`, `presets.spec.ts`, `layout.spec.ts`, `visual.spec.ts`, `sweep.spec.ts`,
-  `screenshots.spec.ts`, `checks.ts`.
+  `screenshots.spec.ts`, `terminal.spec.ts` (the terminal demo keyboard, its own project), `checks.ts`.
 - Reference (every change): `devices.ts` (profiles, single source), `presets.ts`, `playwright.config.ts`,
   `../docs/known-issues.md` (Playwright pin, run time).
 
