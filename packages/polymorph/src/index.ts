@@ -61,6 +61,8 @@ export type { LabelProps } from "./components/label/label.tsx";
 export { NativeSelect, NativeSelectOption } from "./components/native-select/native-select.tsx";
 export type { NativeSelectOptionProps, NativeSelectProps } from "./components/native-select/native-select.tsx";
 export { nativeSelectVariants } from "./components/native-select/native-select.styles.ts";
+export { PasswordInput } from "./components/password-input/password-input.tsx";
+export type { PasswordInputProps } from "./components/password-input/password-input.tsx";
 export { RadioGroup, RadioGroupItem } from "./components/radio-group/radio-group.tsx";
 export type { RadioGroupItemProps, RadioGroupProps } from "./components/radio-group/radio-group.tsx";
 export { Slider } from "./components/slider/slider.tsx";

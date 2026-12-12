@@ -24,6 +24,8 @@ import {
   ViewColumnsIcon,
   XCircleIcon,
   XMarkIcon,
+  EyeIcon,
+  EyeSlashIcon,
 } from "@heroicons/react/24/outline";
 
 import { createIconSet } from "../names.ts";
@@ -53,4 +55,6 @@ export const heroicons = createIconSet({
   error: XCircleIcon,
   success: CheckCircleIcon,
   menu: Bars3Icon,
+  eye: EyeIcon,
+  "eye-off": EyeSlashIcon,
 });

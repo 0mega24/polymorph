@@ -36,7 +36,7 @@ const ICON_MAP = /polymorph\/dist\/icons\/icon\.js$/u;
 const RULES: Readonly<Record<string, Rule>> = {
   "app-shell": { budget: 2600, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   button: { budget: 2180, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
-  icon: { budget: 1450, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX] },
+  icon: { budget: 1630, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX] },
   provider: { budget: 540, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX_EXCEPT_SLOT] },
   // Preset b: the type and shape tables (variables and per-shape rules) add about 2.1 KB.
   "theme-scope": { budget: 9940, forbid: [ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS] },
@@ -54,6 +54,7 @@ const RULES: Readonly<Record<string, Rule>> = {
     forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS, TAILWIND_VARIANTS],
   },
   "input-group": { budget: 3470, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
+  "password-input": { budget: 4180, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   checkbox: { budget: 7730, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   "radio-group": { budget: 14_100, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   switch: { budget: 7100, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },

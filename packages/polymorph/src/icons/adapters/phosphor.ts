@@ -18,6 +18,8 @@ import { CopyIcon } from "@phosphor-icons/react/Copy";
 import { DotsSixVerticalIcon } from "@phosphor-icons/react/DotsSixVertical";
 import { DotsThreeIcon } from "@phosphor-icons/react/DotsThree";
 import { DotsThreeVerticalIcon } from "@phosphor-icons/react/DotsThreeVertical";
+import { EyeIcon } from "@phosphor-icons/react/Eye";
+import { EyeSlashIcon } from "@phosphor-icons/react/EyeSlash";
 import { InfoIcon } from "@phosphor-icons/react/Info";
 import { ListIcon } from "@phosphor-icons/react/List";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/MagnifyingGlass";
@@ -56,4 +58,6 @@ export const phosphor = createIconSet({
   error: XCircleIcon,
   success: CheckCircleIcon,
   menu: ListIcon,
+  eye: EyeIcon,
+  "eye-off": EyeSlashIcon,
 });

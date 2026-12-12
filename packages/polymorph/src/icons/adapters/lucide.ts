@@ -26,6 +26,8 @@ import {
   Search,
   TriangleAlert,
   X,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 
 import { createIconSet } from "../names.ts";
@@ -56,4 +58,6 @@ export const lucide = createIconSet({
   error: CircleX,
   success: CircleCheck,
   menu: Menu,
+  eye: Eye,
+  "eye-off": EyeOff,
 });

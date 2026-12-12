@@ -27,6 +27,8 @@ export const ICON_NAMES = [
   "error",
   "success",
   "menu",
+  "eye",
+  "eye-off",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

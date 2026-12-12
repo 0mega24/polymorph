@@ -26,6 +26,8 @@ import {
   RiMoreLine,
   RiSearchLine,
   RiSubtractLine,
+  RiEyeLine,
+  RiEyeOffLine,
 } from "@remixicon/react";
 
 import { createIconSet } from "../names.ts";
@@ -56,4 +58,6 @@ export const remix = createIconSet({
   error: RiCloseCircleLine,
   success: RiCheckboxCircleLine,
   menu: RiMenuLine,
+  eye: RiEyeLine,
+  "eye-off": RiEyeOffLine,
 });

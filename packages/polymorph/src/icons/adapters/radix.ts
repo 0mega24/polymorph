@@ -26,6 +26,8 @@ import {
   PlusIcon,
   ReloadIcon,
   ViewVerticalIcon,
+  EyeOpenIcon,
+  EyeClosedIcon,
 } from "@radix-ui/react-icons";
 
 import { createIconSet } from "../names.ts";
@@ -56,4 +58,6 @@ export const radix = createIconSet({
   error: CrossCircledIcon,
   success: CheckCircledIcon,
   menu: HamburgerMenuIcon,
+  eye: EyeOpenIcon,
+  "eye-off": EyeClosedIcon,
 });

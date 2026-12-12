@@ -16,6 +16,8 @@ import { closeGlyph } from "./builtin/close.tsx";
 import { copyGlyph } from "./builtin/copy.tsx";
 import { errorGlyph } from "./builtin/error.tsx";
 import { externalLinkGlyph } from "./builtin/external-link.tsx";
+import { eyeOffGlyph } from "./builtin/eye-off.tsx";
+import { eyeGlyph } from "./builtin/eye.tsx";
 import { gripVerticalGlyph } from "./builtin/grip-vertical.tsx";
 import { infoGlyph } from "./builtin/info.tsx";
 import { loaderGlyph } from "./builtin/loader.tsx";
@@ -59,6 +61,8 @@ const BUILTIN: Record<IconName, ReactNode> = {
   error: errorGlyph,
   success: successGlyph,
   menu: menuGlyph,
+  eye: eyeGlyph,
+  "eye-off": eyeOffGlyph,
 };
 
 export function IconProvider({ icons, children }: { icons: IconSet; children: ReactNode }): ReactElement {
