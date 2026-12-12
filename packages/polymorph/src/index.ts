@@ -73,6 +73,8 @@ export { RadioGroup, RadioGroupItem } from "./components/radio-group/radio-group
 export type { RadioGroupItemProps, RadioGroupProps } from "./components/radio-group/radio-group.tsx";
 export { Slider } from "./components/slider/slider.tsx";
 export type { SliderProps } from "./components/slider/slider.tsx";
+export { Splitter } from "./components/splitter/splitter.tsx";
+export type { SplitterProps } from "./components/splitter/splitter.tsx";
 export { Switch } from "./components/switch/switch.tsx";
 export type { SwitchProps } from "./components/switch/switch.tsx";
 export { Textarea } from "./components/textarea/textarea.tsx";
