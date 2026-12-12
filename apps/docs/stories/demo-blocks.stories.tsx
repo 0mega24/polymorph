@@ -7,7 +7,14 @@ import { ActivityBlock, ContentBlock } from "./blocks/content.tsx";
 import { CalendarBlock } from "./blocks/dates.tsx";
 import { FilesBlock } from "./blocks/files.tsx";
 import { BuyBlock, PayoutBlock, SignInBlock } from "./blocks/forms.tsx";
-import { CommandBlock, NotificationsBlock, OrdersBlock } from "./blocks/lists.tsx";
+import {
+  AppFrameScreen,
+  AssignBlock,
+  CommandBlock,
+  InviteBlock,
+  NotificationsBlock,
+  OrdersBlock,
+} from "./blocks/lists.tsx";
 import { ClaimableBlock, SavingsBlock, TransactionsBlock } from "./blocks/money.tsx";
 import { OverlaysBlock } from "./blocks/overlays.tsx";
 import { EmptyBlock, PreferencesBlock, TeamBlock } from "./blocks/people.tsx";
@@ -63,6 +70,8 @@ export const Files: Story = {
     </main>
   ),
 };
+export const TeamInvite: Story = solo(<InviteBlock />);
+export const AssignOrder: Story = solo(<AssignBlock />);
 
 /** Every block in a CSS-columns masonry: one column on a phone, up to four on a wide screen. */
 export const All: Story = {
@@ -81,6 +90,8 @@ export const All: Story = {
       <TwoFactorBlock />
       <NotificationsBlock />
       <CommandBlock />
+      <InviteBlock />
+      <AssignBlock />
       <OrdersBlock />
       <CalendarBlock />
       <OverlaysBlock />
@@ -105,6 +116,9 @@ export const SettingsAndBilling: Story = {
     </main>
   ),
 };
+
+/** The app frame: a header with the command button over the invite, assign and orders blocks. */
+export const AppFrame: Story = { render: () => <AppFrameScreen /> };
 
 /** Five blocks in three columns, 1024px wide: the README image. Not a full-width page, so it drops the `page` tag. */
 export const Hero: Story = {
