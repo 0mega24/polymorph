@@ -67,6 +67,8 @@ export { OtpInput } from "./components/otp-input/otp-input.tsx";
 export type { OtpInputProps } from "./components/otp-input/otp-input.tsx";
 export { PasswordInput } from "./components/password-input/password-input.tsx";
 export type { PasswordInputProps } from "./components/password-input/password-input.tsx";
+export { NumberInput } from "./components/number-input/number-input.tsx";
+export type { NumberInputProps } from "./components/number-input/number-input.tsx";
 export { PasswordStrength } from "./components/password-strength/password-strength.tsx";
 export type { PasswordStrengthProps } from "./components/password-strength/password-strength.tsx";
 export { RadioGroup, RadioGroupItem } from "./components/radio-group/radio-group.tsx";

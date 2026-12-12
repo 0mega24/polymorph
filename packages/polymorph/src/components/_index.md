@@ -26,7 +26,6 @@ starts with `"use client"`.
 | container | none | server-safe | 447 | [story](../../../../apps/docs/stories/container.stories.tsx) |
 | cover | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cover.stories.tsx) |
 | date-picker | none | client | 32794 | [story](../../../../apps/docs/stories/date-picker.stories.tsx) |
-| date-range-picker | none | client | 32835 | [story](../../../../apps/docs/stories/date-range-picker.stories.tsx) |
 | dated-list | none | server-safe | 1753 | [story](../../../../apps/docs/stories/dated-list.stories.tsx) |
 | dialog | Dialog | client | 17882 | [story](../../../../apps/docs/stories/dialog.stories.tsx) |
 | drag-handle | Dialog | client | 4898 | [story](../../../../apps/docs/stories/drag-handle.stories.tsx) |
@@ -45,6 +44,7 @@ starts with `"use client"`.
 | kbd | none | server-safe | 710 | [story](../../../../apps/docs/stories/kbd.stories.tsx) |
 | label | none | server-safe | 595 | [story](../../../../apps/docs/stories/label.stories.tsx) |
 | native-select | none | server-safe | 1717 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
+| number-input | none | client | 4121 | [story](../../../../apps/docs/stories/number-input.stories.tsx) |
 | ordered-list | none | client | 3417 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
 | otp-input | none | server-safe | 1210 | [story](../../../../apps/docs/stories/otp-input.stories.tsx) |
 | overlay | none | server-safe | — | — |
