@@ -1,6 +1,6 @@
 // A server component rendering the client Checkbox, server-safe components (Card, Badge, Button, Breadcrumb,
 // Spinner, NativeSelect, SiteHeader, Separator, AspectRatio, Label, Progress,
-// Field: no client JS) and using the server-safe preset module.
+// Field, Pane, HeatmapCalendar, StatusBar: no client JS) and using the server-safe preset module.
 import {
   AspectRatio,
   Badge,
@@ -15,12 +15,18 @@ import {
   FieldDescription,
   FieldLabel,
   fieldProps,
+  HeatmapCalendar,
   Label,
   NativeSelect,
+  Pane,
   Progress,
   Separator,
   SiteHeader,
   Spinner,
+  StatusBar,
+  StatusBarChip,
+  StatusBarTab,
+  StatusBarTabs,
   ThemeScope,
 } from "@omega24/polymorph";
 import { decode } from "@omega24/polymorph/preset";
@@ -43,6 +49,17 @@ export default function Page() {
           </BreadcrumbList>
         </Breadcrumb>
         <Spinner />
+        <Pane title="Pane" active>
+          <HeatmapCalendar label="Activity" weeks={[[{ level: 2, label: "2 on Mon" }, null]]} total="2 in total" />
+        </Pane>
+        <StatusBar>
+          <StatusBarChip>smoke</StatusBarChip>
+          <StatusBarTabs aria-label="Sections">
+            <StatusBarTab href="/" current>
+              home
+            </StatusBarTab>
+          </StatusBarTabs>
+        </StatusBar>
         <NativeSelect aria-label="Size">
           <option>S</option>
         </NativeSelect>

@@ -33,6 +33,7 @@ starts with `"use client"`.
 | frame | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/frame.stories.tsx) |
 | grid | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/grid.stories.tsx) |
 | heading | none | server-safe | 1849 | [story](../../../../apps/docs/stories/heading.stories.tsx) |
+| heatmap-calendar | none | server-safe | 905 | [story](../../../../apps/docs/stories/heatmap-calendar.stories.tsx) |
 | input | none | server-safe | 814 | [story](../../../../apps/docs/stories/input.stories.tsx) |
 | input-group | none | client | 3425 | [story](../../../../apps/docs/stories/input-group.stories.tsx) |
 | item | none | server-safe | 2651 | [story](../../../../apps/docs/stories/item.stories.tsx) |
@@ -41,6 +42,7 @@ starts with `"use client"`.
 | native-select | none | server-safe | 1717 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
 | ordered-list | none | client | 3437 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
 | pagination | none | client | 3388 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
+| pane | none | server-safe | 673 | [story](../../../../apps/docs/stories/pane.stories.tsx) |
 | popover | Popover | client | 27473 | [story](../../../../apps/docs/stories/popover.stories.tsx) |
 | price | none | server-safe | 637 | [story](../../../../apps/docs/stories/price.stories.tsx) |
 | progress | none | server-safe | 870 | [story](../../../../apps/docs/stories/progress.stories.tsx) |
@@ -61,6 +63,7 @@ starts with `"use client"`.
 | spinner | none | server-safe | 857 | [story](../../../../apps/docs/stories/spinner.stories.tsx) |
 | stack | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/stack.stories.tsx) |
 | stat | none | server-safe | 833 | [story](../../../../apps/docs/stories/stat.stories.tsx) |
+| status-bar | none | server-safe | 1676 | [story](../../../../apps/docs/stories/status-bar.stories.tsx) |
 | switch | Switch | client | 6220 | [story](../../../../apps/docs/stories/switch.stories.tsx) |
 | switcher | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/switcher.stories.tsx) |
 | table | none | server-safe | 1258 | [story](../../../../apps/docs/stories/table.stories.tsx) |
