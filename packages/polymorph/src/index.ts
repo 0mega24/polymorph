@@ -173,6 +173,8 @@ export { dropdownMenuVariants } from "./components/dropdown-menu/dropdown-menu.s
 export { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "./components/popover/popover.tsx";
 export type { PopoverContentProps, PopoverProps } from "./components/popover/popover.tsx";
 export { popoverVariants } from "./components/popover/popover.styles.ts";
+export { DragHandle } from "./components/drag-handle/drag-handle.tsx";
+export type { DragHandleProps } from "./components/drag-handle/drag-handle.tsx";
 export { Sheet, SheetClose, SheetContent, SheetOverlay, SheetPortal, SheetTrigger } from "./components/sheet/sheet.tsx";
 export type { SheetContentProps, SheetProps } from "./components/sheet/sheet.tsx";
 export { SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "./components/sheet/sheet-parts.tsx";

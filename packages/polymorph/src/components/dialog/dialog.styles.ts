@@ -1,5 +1,10 @@
 import { variants } from "../../lib/variants.ts";
 
+// DragHandle sets --pm-drag-y on the content and `data-dragging` while a pointer drags; without a handle the
+// variable is unset and nothing moves. Shared with the bottom sheet.
+export const DRAG_OFFSET =
+  "translate-y-[var(--pm-drag-y,0px)] transition-[translate] duration-200 motion-reduce:transition-none data-dragging:transition-none";
+
 /**
  * Dialog and AlertDialog. `sheet` is the compact form (bottom sheet, full-screen on short viewports);
  * `modal` is the expanded form (centred). Header and footer follow the form through `data-presentation`.
@@ -42,6 +47,7 @@ export const dialogVariants = variants({
       sheet: {
         content: [
           "inset-x-0 bottom-0 max-h-[90dvh] rounded-t-xl border-t pt-6 px-safe-6 pb-safe-6",
+          DRAG_OFFSET,
           "short:top-0 short:max-h-none short:rounded-none short:border-t-0 short:pt-safe-6",
         ],
       },
