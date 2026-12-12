@@ -42,3 +42,11 @@ test("null and missing days are empty cells", () => {
   expect(rows()[0]?.[0]?.dataset["level"]).toBeUndefined();
   expect(rows()[6]?.map((cell) => cell.textContent)).toStrictEqual(["", "w2d7"]);
 });
+
+test("cells follow the radius and the theme's heatmap colours", () => {
+  render(<HeatmapCalendar label="c" weeks={weeks} />);
+  const className = document.querySelector("td")?.className;
+
+  expect(className).toContain("rounded-[min(2px,var(--radius))]");
+  expect(className).toMatch(/data-\[level=0\]:bg-heatmap-0.*data-\[level=4\]:bg-heatmap-4/u);
+});

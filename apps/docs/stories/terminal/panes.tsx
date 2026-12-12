@@ -16,7 +16,7 @@ import { useRovingRows } from "./use-roving-rows.ts";
 /** What every pane gets from the page: its number, whether it is active, and the focus handler. */
 export type PaneState = { index: number; active: boolean; onActivate: (index: number) => void };
 
-type Shared = Pick<ComponentProps<typeof Pane>, "id" | "title" | "active" | "tabIndex" | "onFocus" | "className">;
+type Shared = Pick<ComponentProps<typeof Pane>, "id" | "title" | "active" | "tabIndex" | "onFocus">;
 
 const shared = ({ index, active, onActivate }: PaneState): Shared => ({
   id: `pane-${index + 1}`,
@@ -26,7 +26,6 @@ const shared = ({ index, active, onActivate }: PaneState): Shared => ({
   onFocus: () => {
     onActivate(index);
   },
-  className: "min-w-0 outline-none focus-visible:ring-1 focus-visible:ring-ring",
 });
 
 export function SessionsPane(state: PaneState): ReactElement {
@@ -35,7 +34,7 @@ export function SessionsPane(state: PaneState): ReactElement {
     <Pane {...shared(state)}>
       <ItemGroup>
         {SESSIONS.map((session, index) => (
-          <Item key={session.name} size="sm" className="px-2 py-1 focus-visible:bg-accent" {...row(index)}>
+          <Item key={session.name} size="xs" {...row(index)}>
             <ItemContent>
               <ItemTitle>{session.name}</ItemTitle>
               <ItemDescription>{session.note}</ItemDescription>

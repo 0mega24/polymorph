@@ -44,7 +44,7 @@ pnpm exec polymorph preset encode '{"brandHue": 30}'
 pnpm exec polymorph preset random
 ```
 
-Version `b` codes (start with `b`) add a `type` and a `shape` paradigm (`swiss`, `metro`, `tufte`, `rams`, `wabi`, `calm`), tinted or dark-only backgrounds (`scheme`, `bgTone`, `bgChroma`), tinted text (`inkHue`, `inkChroma`, `inkTone`), `primaryTone`, an inverted `band` and a `signalHue`. `LOOK_PALETTES` has 14 ready palettes and `LOOK_TYPE_FONTS` the fonts each type was drawn with. `a` codes keep decoding and keep their CSS; a config without these fields still encodes as an `a` code.
+Version `b` codes (start with `b`) add a `type` and a `shape` paradigm (`swiss`, `metro`, `tufte`, `rams`, `wabi`, `calm`, `mono`), tinted or dark-only backgrounds (`scheme`, `bgTone`, `bgChroma`), tinted text (`inkHue`, `inkChroma`, `inkTone`), `primaryTone`, an inverted `band` and a `signalHue`. `LOOK_PALETTES` has 14 ready palettes and `LOOK_TYPE_FONTS` the fonts each type was drawn with. `a` codes keep decoding and keep their CSS; a config without these fields still encodes as an `a` code.
 
 How the type, shape and colour axes work, what exists, what is missing and how to build a custom theme: [docs/design-system.md](../../docs/design-system.md). Layout and colour guidance: [docs/layout-and-colour.md](../../docs/layout-and-colour.md).
 

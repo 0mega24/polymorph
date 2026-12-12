@@ -20,7 +20,10 @@ export function Pane(ownProps: PaneProps): ReactElement {
       data-slot="pane"
       data-active={active ? "true" : undefined}
       aria-labelledby={title === undefined ? undefined : titleId}
-      className={cn("rounded-md border border-border p-3 data-[active=true]:border-primary", className)}
+      className={cn(
+        "min-w-0 rounded-md border border-border p-pane outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[active=true]:border-primary",
+        className,
+      )}
       {...props}
     >
       {title === undefined ? null : (

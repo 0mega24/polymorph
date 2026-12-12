@@ -76,11 +76,13 @@ export async function expectHitTargets(page: Page, touch: boolean): Promise<void
           height: Math.max(rect.height, pseudo ? Number.parseFloat(after.height) : 0),
         };
       };
-      // Exempt: links inside running text (WCAG exception), explicit opt-outs, and hidden elements.
+      // Exempt: links inside running text (WCAG exception), explicit opt-outs, and hidden elements. An
+      // aria-hidden element that cannot take focus (Radix's bubble input in a form) has pointer-events: none.
       // oxlint-disable-next-line unicorn/consistent-function-scoping -- page.evaluate code can't reference outer scope
       const exempt = (el: HTMLElement): boolean =>
         el.closest("[data-hit-exempt]") !== null ||
         (el.tagName === "A" && el.closest("p") !== null) ||
+        (el.getAttribute("aria-hidden") === "true" && el.tabIndex < 0) ||
         el.getClientRects().length === 0;
       return [...document.querySelectorAll<HTMLElement>(`#storybook-root :is(${selector})`)]
         .filter((el) => !exempt(el))

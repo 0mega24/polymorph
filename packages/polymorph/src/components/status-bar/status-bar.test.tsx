@@ -52,6 +52,14 @@ test("asChild renders on a router-link child", () => {
   expect(link.getAttribute("aria-current")).toBe("page");
 });
 
+test("a tab is 44px tall on touch", () => {
+  render(<StatusBarTab href="/">home</StatusBarTab>);
+  const { className } = screen.getByRole("link", { name: "home" });
+
+  expect(className).toContain("pointer-coarse:min-h-11");
+  expect(className).toContain("inline-flex items-center");
+});
+
 test("renders on the server", () => {
   expect(renderToString(<Bar />)).toContain('data-slot="status-bar-tab"');
 });

@@ -1,5 +1,5 @@
 // Version "b" additions (re-exported by fields.ts). The first value of every list is the default and emits no CSS.
-export const TYPES = ["default", "swiss", "metro", "tufte", "rams", "wabi", "calm"] as const;
+export const TYPES = ["default", "swiss", "metro", "tufte", "rams", "wabi", "calm", "mono"] as const;
 export const SHAPES = ["default", "swiss", "metro", "tufte", "rams", "wabi", "calm"] as const;
 export const SCHEMES = ["both", "light", "dark"] as const;
 export const BANDS = ["ink", "accent"] as const;

@@ -16,14 +16,14 @@ import { PANES } from "./terminal/data.ts";
 import { ActivityPane, KeysPane, LogPane, SessionsPane } from "./terminal/panes.tsx";
 import { focusPane, useTerminalKeys } from "./terminal/use-terminal-keys.ts";
 
-// This story ignores the toolbar preset on purpose: the terminal look is the point. The preset has no field for
-// a monospace body font, so `font-mono` is set on the root (a gap).
+// This story ignores the toolbar preset on purpose: the terminal look is the point.
 const TERMINAL = encode({
   ...DEFAULT_CONFIG,
   radius: 0,
   scheme: "dark",
   density: "compact",
   shadow: "none",
+  type: "mono",
   fontMono: "jetbrains-mono",
 });
 
@@ -44,7 +44,7 @@ function Terminal(): ReactElement {
 
   const state = (index: number) => ({ index, active: active === index, onActivate: setActive });
   return (
-    <div className="flex min-h-dvh flex-col font-mono">
+    <div className="flex min-h-dvh flex-col">
       {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the keys belong to the whole terminal */}
       <main
         ref={main}
@@ -65,8 +65,6 @@ function Terminal(): ReactElement {
               key={name}
               href={`#pane-${index + 1}`}
               current={active === index}
-              // gap: the tab has no 44px touch height of its own
-              className="flex items-center pointer-coarse:min-h-11"
               onClick={(event) => {
                 event.preventDefault();
                 select(index);

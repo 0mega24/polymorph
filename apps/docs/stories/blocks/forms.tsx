@@ -114,22 +114,27 @@ export function BuyBlock(): ReactElement {
 export function SignInBlock(): ReactElement {
   return (
     <BlockCard title="Sign in" description="Use the email you signed up with.">
-      {/* No <form>: Radix then adds a hidden input for the checkbox, which the tap-target check counts. */}
-      <FieldGroup>
-        <Field>
-          <FieldLabel htmlFor="sign-in-email">Email</FieldLabel>
-          <Input id="sign-in-email" type="email" autoComplete="email" defaultValue="ada@example.com" />
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="sign-in-password">Password</FieldLabel>
-          <Input id="sign-in-password" type="password" autoComplete="current-password" defaultValue="correct horse" />
-        </Field>
-        <Field orientation="horizontal">
-          <Checkbox id="sign-in-remember" defaultChecked />
-          <FieldLabel htmlFor="sign-in-remember">Keep me signed in</FieldLabel>
-        </Field>
-        <Button>Sign in</Button>
-      </FieldGroup>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+        }}
+      >
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="sign-in-email">Email</FieldLabel>
+            <Input id="sign-in-email" type="email" autoComplete="email" defaultValue="ada@example.com" />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="sign-in-password">Password</FieldLabel>
+            <Input id="sign-in-password" type="password" autoComplete="current-password" defaultValue="correct horse" />
+          </Field>
+          <Field orientation="horizontal">
+            <Checkbox id="sign-in-remember" defaultChecked />
+            <FieldLabel htmlFor="sign-in-remember">Keep me signed in</FieldLabel>
+          </Field>
+          <Button>Sign in</Button>
+        </FieldGroup>
+      </form>
     </BlockCard>
   );
 }

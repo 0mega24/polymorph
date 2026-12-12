@@ -86,7 +86,7 @@ function MemberRow({ member, container }: { member: Member; container: HTMLEleme
         <ItemTitle>{member.name}</ItemTitle>
         <ItemDescription>{member.team}</ItemDescription>
       </ItemContent>
-      <ItemActions className="basis-auto">
+      <ItemActions>
         <RoleMenu name={member.name} first={member.role} container={container} />
       </ItemActions>
     </Item>

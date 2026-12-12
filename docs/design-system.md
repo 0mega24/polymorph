@@ -42,6 +42,7 @@ Fonts: `ThemeScope` and `applyPreset` do not load fonts. Use the CLI, or import 
 | `rams`  | medium 500, tight                     | mono caps                     | mono         |
 | `wabi`  | display serif 400                     | lowercase, very wide tracking | heading font |
 | `calm`  | medium 500, small                     | mono, lowercase               | mono         |
+| `mono`  | bold 700, mono page font              | mono, lowercase               | mono         |
 
 Type sets the treatment; the font families stay separate fields (`fontSans`, `fontHeading`, `fontMono`). `LOOK_TYPE_FONTS` gives the families each type was designed with.
 

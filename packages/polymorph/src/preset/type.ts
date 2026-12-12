@@ -20,6 +20,8 @@ type Spec = {
   numeral: string;
   /** Body text size; only Tufte differs (19px). */
   bodySize?: string;
+  /** Text family of the whole page (body and headings); only mono sets it. Other types keep the font fields. */
+  family?: string;
 };
 
 const SPECS: Record<TypeName, Spec> = {
@@ -90,6 +92,18 @@ const SPECS: Record<TypeName, Spec> = {
     eyebrow: { family: MONO, size: "0.75rem", weight: "400", case: "lowercase", tracking: "0em", style: "normal" },
     numeral: MONO,
   },
+  mono: {
+    weight: "700",
+    tracking: "0em",
+    case: "none",
+    style: "normal",
+    leading: "1.1",
+    h3Weight: "700",
+    h3Scale: "1",
+    eyebrow: { family: MONO, size: "0.75rem", weight: "400", case: "lowercase", tracking: "0em", style: "normal" },
+    numeral: MONO,
+    family: MONO,
+  },
 };
 
 /** `--pm-*` variables of a type paradigm (names without the leading `--`). Empty for `default`. */
@@ -99,6 +113,7 @@ export function typeVars(type: PresetConfig["type"]): [string, string][] {
   }
   const spec = SPECS[type];
   const body: [string, string][] = spec.bodySize === undefined ? [] : [["pm-body-size", spec.bodySize]];
+  const family: [string, string][] = spec.family === undefined ? [] : [["pm-type-family", spec.family]];
   return [
     ["pm-heading-weight", spec.weight],
     ["pm-heading-tracking", spec.tracking],
@@ -115,5 +130,6 @@ export function typeVars(type: PresetConfig["type"]): [string, string][] {
     ["pm-eyebrow-style", spec.eyebrow.style],
     ["pm-numeral-family", spec.numeral],
     ...body,
+    ...family,
   ];
 }

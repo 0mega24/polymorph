@@ -44,7 +44,7 @@ test("renders all parts with data-slot, variant and size", () => {
   expect(item.dataset["variant"]).toBe("outline");
   expect(item.dataset["size"]).toBe("sm");
   expect(item.className).toContain("border-border");
-  expect(item.className).toContain("@container/item");
+  expect(item.className).not.toContain("@container/item");
   expect(screen.getByText("Second").parentElement?.dataset["variant"]).toBe("default");
   expect(screen.getByText("M").className).toContain("bg-muted");
   expect(screen.getByText("Avatar").dataset["variant"]).toBe("default");
@@ -55,9 +55,10 @@ test("renders all parts with data-slot, variant and size", () => {
   expect(slots.size).toBe(10);
 });
 
-test("actions take their own row in narrow items and sit beside the content in wider ones", () => {
+test("actions keep their size and wrap below only when the content would get narrower than its minimum", () => {
   render(
     <Item>
+      <ItemContent>Name</ItemContent>
       <ItemActions>
         <button type="button">Open</button>
       </ItemActions>
@@ -65,8 +66,9 @@ test("actions take their own row in narrow items and sit beside the content in w
   );
   const actions = screen.getByRole("button", { name: "Open" }).parentElement;
 
-  expect(actions?.className).toContain("basis-full");
-  expect(actions?.className).toContain("@sm/item:basis-auto");
+  expect(screen.getByText("Name").className).toContain("basis-32");
+  expect(actions?.className).not.toContain("basis-full");
+  expect(actions?.className).not.toContain("basis-auto");
 });
 
 test("asChild renders the link as the item", () => {
@@ -79,4 +81,12 @@ test("asChild renders the link as the item", () => {
 
   expect(link.dataset["slot"]).toBe("item");
   expect(link.className).toContain("bg-muted/50");
+});
+
+test("xs is a tight row", () => {
+  render(<Item size="xs" aria-label="Row" />);
+  const item = screen.getByLabelText("Row");
+
+  expect(item.dataset["size"]).toBe("xs");
+  expect(item.className).toContain("gap-2 px-2 py-1");
 });

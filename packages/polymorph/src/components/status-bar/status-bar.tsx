@@ -51,7 +51,7 @@ export function StatusBarTab(ownProps: StatusBarTabProps): ReactElement {
       data-slot="status-bar-tab"
       aria-current={current ? "page" : undefined}
       className={cn(
-        "px-2 py-1 text-muted-foreground no-underline transition-colors hover:text-foreground aria-[current=page]:bg-background aria-[current=page]:text-foreground",
+        "inline-flex items-center px-2 py-1 text-muted-foreground no-underline transition-colors hover:text-foreground aria-[current=page]:bg-background aria-[current=page]:text-foreground pointer-coarse:min-h-11",
         className,
       )}
       {...props}
