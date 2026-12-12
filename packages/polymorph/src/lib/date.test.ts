@@ -5,6 +5,7 @@ import {
   addMonths,
   addYears,
   endOfWeek,
+  formatMediumDate,
   isIsoDate,
   monthGrid,
   parseIso,
@@ -77,4 +78,9 @@ test("weekdayNames follow weekStartsOn", () => {
     "Sunday",
   ]);
   expect(names[0]?.short).toBe("Mon");
+});
+
+test("formatMediumDate gives the medium date of the locale", () => {
+  expect(formatMediumDate("2025-03-12", "en-US")).toBe("Mar 12, 2025");
+  expect(formatMediumDate("2025-03-12", "de-DE")).toBe("12.03.2025");
 });
