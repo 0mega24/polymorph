@@ -69,6 +69,10 @@ export function dateFormats(locale: string | undefined): Record<"caption" | "day
 export const formatMediumDate = (iso: string, locale: string | undefined): string =>
   new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(parseIso(iso));
 
+/** A range as the locale writes it in a trigger, for example `Mar 3 – 9, 2025`. */
+export const formatMediumRange = (range: DateRange, locale: string | undefined): string =>
+  new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).formatRange(parseIso(range.start), parseIso(range.end));
+
 /** Short and long weekday names, first day of the week first. */
 export function weekdayNames(locale: string | undefined, weekStartsOn: WeekStart): { short: string; long: string }[] {
   const short = new Intl.DateTimeFormat(locale, { weekday: "short" });

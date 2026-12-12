@@ -6,6 +6,7 @@ import {
   addYears,
   endOfWeek,
   formatMediumDate,
+  formatMediumRange,
   isIsoDate,
   monthGrid,
   parseIso,
@@ -83,4 +84,8 @@ test("weekdayNames follow weekStartsOn", () => {
 test("formatMediumDate gives the medium date of the locale", () => {
   expect(formatMediumDate("2025-03-12", "en-US")).toBe("Mar 12, 2025");
   expect(formatMediumDate("2025-03-12", "de-DE")).toBe("12.03.2025");
+});
+
+test("formatMediumRange joins the two days the way the locale does", () => {
+  expect(formatMediumRange({ start: "2025-03-03", end: "2025-03-09" }, "en-US")).toBe("Mar 3\u2009–\u20099, 2025");
 });
