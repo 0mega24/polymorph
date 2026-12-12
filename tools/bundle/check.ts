@@ -69,6 +69,10 @@ const RULES: Readonly<Record<string, Rule>> = {
     budget: 2870,
     forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, PROVIDER, TAILWIND_VARIANTS],
   },
+  "description-list": {
+    budget: 640,
+    forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS],
+  },
   "aspect-ratio": {
     budget: 640,
     forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS, CONTEXTS],
