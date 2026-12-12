@@ -24,6 +24,22 @@ test("data-active is set only when active", () => {
   expect(screen.getByTestId("p").dataset["active"]).toBe("true");
 });
 
+test("a focusable pane takes focus and shows a focus ring", () => {
+  render(<Pane data-testid="p" tabIndex={-1} />);
+  const pane = screen.getByTestId("p");
+  pane.focus();
+
+  expect(document.activeElement).toBe(pane);
+  expect(pane.className).toContain("focus-visible:ring-[3px]");
+  expect(pane.className).toContain("outline-none");
+});
+
+test("a pane may shrink in a grid", () => {
+  render(<Pane data-testid="p" />);
+
+  expect(screen.getByTestId("p").className).toContain("min-w-0");
+});
+
 test("renders on the server", () => {
   expect(renderToString(<Pane title="t" />)).toContain('data-slot="pane-title"');
 });
