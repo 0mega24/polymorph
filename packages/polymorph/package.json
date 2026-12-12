@@ -61,6 +61,7 @@
     "gen:css": "node scripts/write-default-css.ts"
   },
   "dependencies": {
+    "date-fns": "^4.4.0",
     "radix-ui": "^1.8.1",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.1"

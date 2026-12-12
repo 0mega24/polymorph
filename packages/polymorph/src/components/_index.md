@@ -16,6 +16,7 @@ starts with `"use client"`.
 | breadcrumb | none | server-safe | 2158 | [story](../../../../apps/docs/stories/breadcrumb.stories.tsx) |
 | button | none | server-safe | 2160 | [story](../../../../apps/docs/stories/button.stories.tsx) |
 | button-group | Separator | client | 4102 | [story](../../../../apps/docs/stories/button-group.stories.tsx) |
+| calendar | none | client | 4255 | [story](../../../../apps/docs/stories/calendar.stories.tsx) |
 | card | none | server-safe | 1095 | [story](../../../../apps/docs/stories/card.stories.tsx) |
 | center | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/center.stories.tsx) |
 | checkbox | Checkbox | client | 7591 | [story](../../../../apps/docs/stories/checkbox.stories.tsx) |

@@ -193,6 +193,9 @@ export { Pane } from "./components/pane/pane.tsx";
 export type { PaneProps } from "./components/pane/pane.tsx";
 export { HeatmapCalendar } from "./components/heatmap-calendar/heatmap-calendar.tsx";
 export type { HeatmapCalendarProps, HeatmapDay } from "./components/heatmap-calendar/heatmap-calendar.tsx";
+export { Calendar } from "./components/calendar/calendar.tsx";
+export type { CalendarOptions, CalendarProps, CalendarSelection } from "./components/calendar/calendar.types.ts";
+export type { DateRange, WeekStart } from "./lib/date.ts";
 export {
   StatusBar,
   StatusBarChip,
