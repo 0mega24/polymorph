@@ -1,9 +1,17 @@
+import { Toaster } from "@omega24/polymorph";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactElement, ReactNode } from "react";
 
+import {
+  ActivityBlock,
+  ApiKeyBlock,
+  ContentBlock,
+  ContentEditorBlock,
+  InvoiceBlock,
+  OnboardingBlock,
+  PlanBlock,
+} from "./blocks/admin.tsx";
 import { SignUpBlock, TwoFactorBlock } from "./blocks/auth.tsx";
-import { ApiKeyBlock, InvoiceBlock, OnboardingBlock, PlanBlock } from "./blocks/billing.tsx";
-import { ActivityBlock, ContentBlock } from "./blocks/content.tsx";
 import { CalendarBlock } from "./blocks/dates.tsx";
 import { FilesBlock } from "./blocks/files.tsx";
 import { BuyBlock, PayoutBlock, SignInBlock } from "./blocks/forms.tsx";
@@ -54,6 +62,12 @@ export const LatestInvoice: Story = solo(<InvoiceBlock />);
 export const GetStarted: Story = solo(<OnboardingBlock />);
 export const Content: Story = solo(<ContentBlock />);
 export const Activity: Story = solo(<ActivityBlock />);
+export const ContentEditor: Story = solo(
+  <>
+    <ContentEditorBlock />
+    <Toaster />
+  </>,
+);
 
 /** The two-pane file explorer is too wide for a masonry column, so it is a full-width screen of its own. */
 export const Files: Story = {
@@ -90,6 +104,8 @@ export const All: Story = {
       <OnboardingBlock />
       <ContentBlock />
       <ActivityBlock />
+      <ContentEditorBlock />
+      <Toaster />
     </main>
   ),
 };
