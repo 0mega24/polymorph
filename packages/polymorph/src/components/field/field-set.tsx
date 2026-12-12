@@ -1,14 +1,12 @@
-"use client";
-
 import type { ComponentProps, ReactElement } from "react";
 
 import { cn } from "../../lib/cn.ts";
-import { useDefaults } from "../../provider/defaults.ts";
+import { getDefaults } from "../../provider/component-defaults.ts";
 
 export type FieldSetProps = ComponentProps<"fieldset">;
 
 export function FieldSet(ownProps: FieldSetProps): ReactElement {
-  const { className, ...props } = useDefaults("FieldSet", ownProps);
+  const { className, ...props } = getDefaults("FieldSet", ownProps);
   return (
     <fieldset
       data-slot="field-set"
@@ -27,7 +25,7 @@ export type FieldLegendProps = ComponentProps<"legend"> & {
 };
 
 export function FieldLegend(ownProps: FieldLegendProps): ReactElement {
-  const { className, variant = "legend", ...props } = useDefaults("FieldLegend", ownProps);
+  const { className, variant = "legend", ...props } = getDefaults("FieldLegend", ownProps);
   return (
     <legend
       data-slot="field-legend"
@@ -42,7 +40,7 @@ export type FieldGroupProps = ComponentProps<"div">;
 
 /** Stacks fields. It is the container that `Field orientation="responsive"` measures. */
 export function FieldGroup(ownProps: FieldGroupProps): ReactElement {
-  const { className, ...props } = useDefaults("FieldGroup", ownProps);
+  const { className, ...props } = getDefaults("FieldGroup", ownProps);
   return (
     <div
       data-slot="field-group"
