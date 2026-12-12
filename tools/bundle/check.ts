@@ -46,6 +46,7 @@ const RULES: Readonly<Record<string, Rule>> = {
   "lucide-adapter": { budget: 4000, forbid: [ANY_PRESET, CLI, RADIX, TAILWIND_VARIANTS] },
   label: { budget: 620, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   input: { budget: 840, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  "otp-input": { budget: 1210, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX] },
   textarea: { budget: 810, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   "native-select": { budget: 1760, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, CONTEXTS] },
   field: { budget: 2090, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
