@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactElement, ReactNode } from "react";
 
 import { SignUpBlock, TwoFactorBlock } from "./blocks/auth.tsx";
+import { FilesBlock } from "./blocks/files.tsx";
 import { BuyBlock, PayoutBlock, SignInBlock } from "./blocks/forms.tsx";
 import { CommandBlock, NotificationsBlock, OrdersBlock } from "./blocks/lists.tsx";
 import { ClaimableBlock, SavingsBlock, TransactionsBlock } from "./blocks/money.tsx";
@@ -43,6 +44,15 @@ export const Notifications: Story = solo(<NotificationsBlock />);
 export const CommandBar: Story = solo(<CommandBlock />);
 export const Orders: Story = solo(<OrdersBlock />);
 export const Overlays: Story = solo(<OverlaysBlock />);
+
+/** The two-pane file explorer is too wide for a masonry column, so it is a full-width screen of its own. */
+export const Files: Story = {
+  render: () => (
+    <main>
+      <FilesBlock />
+    </main>
+  ),
+};
 
 /** Every block in a CSS-columns masonry: one column on a phone, up to four on a wide screen. */
 export const All: Story = {
