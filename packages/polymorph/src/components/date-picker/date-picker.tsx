@@ -1,17 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import type { ComponentProps, ReactElement } from "react";
 
-import { calendarGlyph } from "../../icons/builtin/calendar.tsx";
-import { ContextGlyph } from "../../icons/context-glyph.tsx";
-import { cn } from "../../lib/cn.ts";
 import { formatMediumDate, isIsoDate } from "../../lib/date.ts";
 import { useDefaults } from "../../provider/defaults.ts";
-import { Button } from "../button/button.tsx";
 import { Calendar } from "../calendar/calendar.tsx";
 import type { CalendarOptions } from "../calendar/calendar.types.ts";
-import { Popover, PopoverContent, PopoverTrigger } from "../popover/popover.tsx";
+import { PickerPopover } from "./picker-popover.tsx";
 
 export type DatePickerProps = Omit<ComponentProps<"button">, "children" | "defaultValue" | "value" | "name"> &
   CalendarOptions & {
@@ -40,36 +36,19 @@ export function DatePicker(ownProps: DatePickerProps): ReactElement {
   const options = { min, max, disabled, locale, weekStartsOn, labels };
   const [own, setOwn] = useState(defaultValue ?? "");
   const [open, setOpen] = useState(false);
-  const content = useRef<HTMLDivElement>(null);
   // An invalid ISO string from the app counts as no value, as in Calendar.
   const given = value ?? own;
   const current = isIsoDate(given) ? given : "";
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          data-slot="date-picker"
-          className={cn(
-            "w-full justify-start text-start font-normal",
-            current === "" && "text-muted-foreground",
-            className,
-          )}
-          {...trigger}
-        >
-          <ContextGlyph name="calendar">{calendarGlyph}</ContextGlyph>
-          {current === "" ? placeholder : formatMediumDate(current, locale)}
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent
-        ref={content}
-        data-slot="date-picker-content"
-        className="w-auto p-2"
-        // The APG date picker dialog starts on the day, not on the previous-month button.
-        onOpenAutoFocus={(event) => {
-          event.preventDefault();
-          content.current?.querySelector<HTMLElement>('[data-slot="calendar-day"][tabindex="0"]')?.focus();
-        }}
+    <>
+      <PickerPopover
+        kind="date-picker"
+        open={open}
+        onOpenChange={setOpen}
+        text={current === "" ? placeholder : formatMediumDate(current, locale)}
+        empty={current === ""}
+        className={className}
+        {...trigger}
       >
         <Calendar
           {...options}
@@ -81,8 +60,8 @@ export function DatePicker(ownProps: DatePickerProps): ReactElement {
             setOpen(false);
           }}
         />
-      </PopoverContent>
+      </PickerPopover>
       {name === undefined ? null : <input type="hidden" name={name} value={current} />}
-    </Popover>
+    </>
   );
 }

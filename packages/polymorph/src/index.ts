@@ -203,6 +203,8 @@ export { Calendar } from "./components/calendar/calendar.tsx";
 export type { CalendarOptions, CalendarProps, CalendarSelection } from "./components/calendar/calendar.types.ts";
 export { DatePicker } from "./components/date-picker/date-picker.tsx";
 export type { DatePickerProps } from "./components/date-picker/date-picker.tsx";
+export { DateRangePicker } from "./components/date-picker/date-range-picker.tsx";
+export type { DateRangePickerProps } from "./components/date-picker/date-range-picker.tsx";
 export type { DateRange, WeekStart } from "./lib/date.ts";
 export {
   StatusBar,
