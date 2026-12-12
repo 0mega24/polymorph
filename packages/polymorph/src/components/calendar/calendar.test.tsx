@@ -107,6 +107,20 @@ test("an invalid value counts as no value: the month of today", () => {
   expect(container.querySelector("[data-selected]")).toBeNull();
 });
 
+test("without a value it opens on the nearest day inside min and max, not on today", () => {
+  const { container, unmount } = render(
+    <Calendar mode="single" locale="en-US" min="2025-03-01" max="2025-03-31" labels={labels} />,
+  );
+
+  expect(caption(container)).toBe("March 2025");
+  expect(focusedDay()).toBe(day("2025-03-31"));
+
+  unmount();
+  render(<Calendar mode="single" locale="en-US" min="2026-05-10" labels={labels} />);
+
+  expect(focusedDay()).toBe(day("2026-05-10"));
+});
+
 test("the value sets the shown month", () => {
   const { container } = render(<Calendar mode="single" locale="en-US" defaultValue="2025-03-10" labels={labels} />);
 

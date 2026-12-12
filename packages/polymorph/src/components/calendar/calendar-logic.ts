@@ -17,6 +17,14 @@ export function isOutside(
   return (min !== undefined && iso < min) || (max !== undefined && iso > max) || disabled?.(iso) === true;
 }
 
+/** The day inside `min` and `max` nearest to `iso`: a calendar must not open on a month where nothing can be picked. */
+export function clampDay(iso: string, { min, max }: Pick<CalendarOptions, "min" | "max">): string {
+  if (min !== undefined && iso < min) {
+    return min;
+  }
+  return max !== undefined && iso > max ? max : iso;
+}
+
 export type Picks = {
   mode: "single" | "range";
   selection: DateRange | undefined;

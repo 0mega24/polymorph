@@ -5,7 +5,7 @@ import type { KeyboardEvent, RefObject } from "react";
 
 import { addDays, addMonths, startOfMonth, todayIso } from "../../lib/date.ts";
 import type { DateRange, WeekStart } from "../../lib/date.ts";
-import { dayMarks, isOutside, moveTarget, toRange } from "./calendar-logic.ts";
+import { clampDay, dayMarks, isOutside, moveTarget, toRange } from "./calendar-logic.ts";
 import type { Marks } from "./calendar-logic.ts";
 import type { CalendarProps } from "./calendar.types.ts";
 
@@ -64,7 +64,7 @@ export function useCalendar(props: CalendarProps): {
   const weekStartsOn = props.weekStartsOn ?? 0;
   const isDisabled = (iso: string): boolean => isOutside(iso, props);
   const { selection, pick, marks, showPreview } = useSelection(props, isDisabled);
-  const [focused, setFocused] = useState(() => selection?.start ?? todayIso());
+  const [focused, setFocused] = useState(() => selection?.start ?? clampDay(todayIso(), props));
   const gridRef = useRef<HTMLTableElement>(null);
   // The day a key moved to; it takes DOM focus once the grid shows it.
   const keyTarget = useRef<string | null>(null);
