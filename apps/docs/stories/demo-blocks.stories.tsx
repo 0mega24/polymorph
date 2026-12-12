@@ -4,6 +4,7 @@ import type { ReactElement, ReactNode } from "react";
 import { BuyBlock, PayoutBlock, SignInBlock } from "./blocks/forms.tsx";
 import { CommandBlock, NotificationsBlock, OrdersBlock } from "./blocks/lists.tsx";
 import { ClaimableBlock, SavingsBlock, TransactionsBlock } from "./blocks/money.tsx";
+import { OverlaysBlock } from "./blocks/overlays.tsx";
 import { EmptyBlock, PreferencesBlock, TeamBlock } from "./blocks/people.tsx";
 
 // Real-world blocks built only from library parts and theme tokens, so the toolbar's preset and theme change them all.
@@ -38,6 +39,7 @@ export const SignInCard: Story = solo(<SignInBlock />);
 export const Notifications: Story = solo(<NotificationsBlock />);
 export const CommandBar: Story = solo(<CommandBlock />);
 export const Orders: Story = solo(<OrdersBlock />);
+export const Overlays: Story = solo(<OverlaysBlock />);
 
 /** Every block in a CSS-columns masonry: one column on a phone, up to four on a wide screen. */
 export const All: Story = {
@@ -55,6 +57,7 @@ export const All: Story = {
       <NotificationsBlock />
       <CommandBlock />
       <OrdersBlock />
+      <OverlaysBlock />
     </main>
   ),
 };
