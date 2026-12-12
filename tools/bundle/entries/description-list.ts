@@ -1,1 +1,1 @@
-export { DescriptionList } from "@omega24/polymorph";
+export { DescriptionDetails, DescriptionList, DescriptionTerm } from "@omega24/polymorph";
