@@ -49,7 +49,7 @@ work too). Clearer names: `make check format`, `make check types`, `make check u
 Factory (stable rules, read before a change, change rarely): [CONTRIBUTING.md](CONTRIBUTING.md),
 [docs/design-system.md](docs/design-system.md), [docs/layout-and-colour.md](docs/layout-and-colour.md),
 [docs/known-issues.md](docs/known-issues.md), `.oxlintrc.json`, `.oxfmtrc.json`, `tsconfig.base.json`,
-the budgets in `tools/bundle/check.ts`, the profiles in `e2e/devices.ts`.
+the budgets in `tools/bundle/rules.ts`, the profiles in `e2e/devices.ts`.
 
 Product (generated each run, never edited, git-ignored): `packages/polymorph/dist`, `apps/docs/storybook-static`,
 `tools/bundle/report`, `packages/polymorph/coverage`, `e2e/test-results`, `e2e/playwright-report`.

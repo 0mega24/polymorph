@@ -515,7 +515,7 @@ The toolbar picks the preset and light or dark mode. The parity board shows one 
 
 </details>
 
-The budgets live in `tools/bundle/check.ts`. `make bundle` fails when an entry goes over its budget.
+The budgets live in `tools/bundle/rules.ts`. `make bundle` fails when an entry goes over its budget.
 
 ### CI
 

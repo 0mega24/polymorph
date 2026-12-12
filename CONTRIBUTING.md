@@ -45,5 +45,5 @@ Start from a copy of `packages/polymorph/_templates/component/` (replace `name`/
 2. `src/components/<name>/<name>.tsx`: the component(s), `"use client"` if interactive, `data-slot` on every part, `useDefaults("<Name>", props)` (interactive) or `getDefaults("<Name>", props)` (display, server-safe).
 3. `src/components/<name>/<name>.test.tsx`: behaviour tests.
 4. `apps/docs/stories/<name>.stories.tsx`: every variant, long content, and RTL.
-5. Export from `src/index.ts`; add a bundle entry in `tools/bundle/entries/` with a budget in `tools/bundle/check.ts`.
+5. Export from `src/index.ts`; add a bundle entry in `tools/bundle/entries/` with a budget in `tools/bundle/rules.ts`.
 6. Check it on the Storybook parity board (Pixel 8, iPhone 15, 1440p).
