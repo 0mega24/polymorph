@@ -128,7 +128,7 @@ const RULES: Readonly<Record<string, Rule>> = {
   pagination: { budget: 3500, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX, CONTEXTS] },
   "site-footer": { budget: 610, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   "site-header": { budget: 3100, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX, CONTEXTS] },
-  "site-header-sheet": { budget: 19_100, cap: 38_300, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
+  "site-header-sheet": { budget: 19_110, cap: 38_300, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   // Accordion and Collapsible share Radix's collapsible primitive, so they are measured together.
   accordion: { budget: 11_480, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   // cn, variants and Slot: the public helpers to write your own part.

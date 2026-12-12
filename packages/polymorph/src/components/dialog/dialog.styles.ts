@@ -6,7 +6,11 @@ import { variants } from "../../lib/variants.ts";
  */
 export const dialogVariants = variants({
   slots: {
-    overlay: "fixed inset-0 z-50",
+    // A later sibling overlay is a nested one: it must not dim twice. Same portal container only.
+    overlay: [
+      "peer/overlay fixed inset-0 z-50",
+      "peer-data-[state=open]/overlay:bg-transparent peer-data-[state=open]/overlay:backdrop-blur-none",
+    ],
     content: [
       "group/dialog fixed z-50 grid w-full gap-4 overflow-y-auto overscroll-contain bg-background text-foreground shadow-lg outline-none",
     ],

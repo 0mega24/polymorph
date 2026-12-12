@@ -1,7 +1,7 @@
 import type { Dialog as DialogPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 
-/** How a modal overlay covers the page. `none` still blocks clicks (a transparent layer). */
+/** How a modal overlay covers the page. `none` still blocks clicks (a transparent layer). A nested overlay never dims twice. */
 export type Backdrop = "dim" | "blur" | "none";
 
 export type OverlayOptions = {

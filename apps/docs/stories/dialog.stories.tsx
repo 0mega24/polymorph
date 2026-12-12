@@ -1,4 +1,13 @@
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
   Button,
   Dialog,
   DialogClose,
@@ -78,6 +87,26 @@ function Example({
   );
 }
 
+function DeleteConfirm({ container }: { container: HTMLElement }) {
+  return (
+    <AlertDialog defaultOpen>
+      <AlertDialogTrigger asChild>
+        <Button variant="destructive">Delete</Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent presentation="modal" container={container}>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+          <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Keep project</AlertDialogCancel>
+          <AlertDialogAction>Delete</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
 const meta = {
   title: "Overlays/Dialog",
   component: Example,
@@ -98,6 +127,27 @@ export const SizeLarge: Story = { args: { presentation: "modal", size: "lg" } };
 export const FullScreen: Story = { args: { fullScreen: true, long: true } };
 /** Outside click and Escape do not close it; the footer button does. */
 export const NoOutsideClose: Story = { args: { locked: true } };
+
+/** The inner AlertDialog adds no second dim layer. Escape closes only the inner one. */
+export const Nested: Story = {
+  render: () => (
+    <InStory>
+      {(container) => (
+        <Dialog defaultOpen>
+          <DialogContent presentation="modal" container={container}>
+            <DialogHeader>
+              <DialogTitle>Project settings</DialogTitle>
+              <DialogDescription>Rename the project or delete it.</DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <DeleteConfirm container={container} />
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+    </InStory>
+  ),
+};
 
 export const RightToLeft: Story = {
   render: () => (
