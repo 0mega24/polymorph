@@ -27,7 +27,6 @@ starts with `"use client"`.
 | context-menu | ContextMenu | client | 34817 | [story](../../../../apps/docs/stories/context-menu.stories.tsx) |
 | cover | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cover.stories.tsx) |
 | date-picker | none | client | 32794 | [story](../../../../apps/docs/stories/date-picker.stories.tsx) |
-| date-range-picker | none | client | 32835 | [story](../../../../apps/docs/stories/date-range-picker.stories.tsx) |
 | dated-list | none | server-safe | 1753 | [story](../../../../apps/docs/stories/dated-list.stories.tsx) |
 | dialog | Dialog | client | 17882 | [story](../../../../apps/docs/stories/dialog.stories.tsx) |
 | drag-handle | Dialog | client | 4898 | [story](../../../../apps/docs/stories/drag-handle.stories.tsx) |
@@ -49,7 +48,7 @@ starts with `"use client"`.
 | ordered-list | none | client | 3417 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
 | otp-input | none | server-safe | 1210 | [story](../../../../apps/docs/stories/otp-input.stories.tsx) |
 | overlay | none | server-safe | — | — |
-| pagination | none | client | 3387 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
+| pagination | none | client | 3384 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
 | pane | none | server-safe | 714 | [story](../../../../apps/docs/stories/pane.stories.tsx) |
 | password-input | none | client | 4179 | [story](../../../../apps/docs/stories/password-input.stories.tsx) |
 | password-strength | none | server-safe | 759 | [story](../../../../apps/docs/stories/password-strength.stories.tsx) |
@@ -72,6 +71,7 @@ starts with `"use client"`.
 | sonner | Direction | client | 11573 (toaster entry) | [story](../../../../apps/docs/stories/sonner.stories.tsx) |
 | sparkline | none | server-safe | 908 | [story](../../../../apps/docs/stories/sparkline.stories.tsx) |
 | spinner | none | server-safe | 857 | [story](../../../../apps/docs/stories/spinner.stories.tsx) |
+| splitter | none | client | 1894 | [story](../../../../apps/docs/stories/splitter.stories.tsx) |
 | stack | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/stack.stories.tsx) |
 | stat | none | server-safe | 833 | [story](../../../../apps/docs/stories/stat.stories.tsx) |
 | status-bar | none | server-safe | 1698 | [story](../../../../apps/docs/stories/status-bar.stories.tsx) |
