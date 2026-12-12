@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>bench</title>
+  </head>
+  <body>
+    <!-- Production React never calls Profiler onRender. It does call this hook (React DevTools' entry) on each commit, so the page counts commits here. -->
+    <script>
+      window.commitCounter = { commits: 0 };
+      window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
+        supportsFiber: true,
+        inject: () => 1,
+        onCommitFiberRoot() {
+          window.commitCounter.commits += 1;
+        },
+        onCommitFiberUnmount() {},
+        onPostCommitFiberRoot() {},
+        checkDCE() {},
+      };
+    </script>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>
