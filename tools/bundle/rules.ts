@@ -105,6 +105,7 @@ export const RULES: Readonly<Record<string, Rule>> = {
   alert: { budget: 1330, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   empty: { budget: 1420, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   "password-strength": { budget: 760, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
+  meter: { budget: 730, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS, TAILWIND_VARIANTS] },
   progress: { budget: 900, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   "relative-time": {
     budget: 860,
