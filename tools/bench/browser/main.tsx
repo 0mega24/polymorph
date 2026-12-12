@@ -12,13 +12,15 @@ import type { Case } from "../cases.tsx";
 import { Mark } from "./mark.tsx";
 import { sample } from "./sample.ts";
 import type { Stats } from "./sample.ts";
+import { staticTree } from "./static.ts";
 
-export type Variant = "polymorph" | "floor" | "html";
-type Updated = Stats & { readonly commits: number };
+export type Variant = "polymorph" | "floor" | "html" | "static";
+type Timings = { readonly scriptMs: Stats; readonly layoutMs: Stats };
+type Updated = Timings & { readonly commits: number };
 
 export type Bench = {
   list: () => { name: string; interactive: boolean; html: boolean }[];
-  mount: (name: string, variant: Variant, count: number) => Promise<Stats>;
+  mount: (name: string, variant: Variant, count: number) => Promise<Timings>;
   update: (name: string, variant: Variant) => Promise<Updated>;
   hydrate: () => Promise<Stats>;
   /** Mounts `count` instances and keeps them alive, for the memory numbers. */
@@ -37,6 +39,7 @@ declare global {
 const quick = new URLSearchParams(location.search).has("quick");
 const WARMUP = quick ? 3 : 10;
 const SAMPLES = quick ? 5 : 30;
+const EMPTY: Stats = { samples: 0, medianMs: 0, p25Ms: 0, p75Ms: 0, minMs: 0 };
 const PROFILE_MOUNTS = quick ? 20 : 200;
 const PROFILE_INSTANCES = 100;
 const counter = globalThis.commitCounter;
@@ -49,8 +52,15 @@ function find(name: string): Case {
   return found;
 }
 
+const trees = new Map<string, ReactElement>();
+
 function component(name: string, variant: Variant): () => ReactElement {
   const found = find(name);
+  if (variant === "static") {
+    const tree = trees.get(name) ?? staticTree(found.Polymorph);
+    trees.set(name, tree);
+    return () => tree;
+  }
   return variant === "polymorph" ? found.Polymorph : found.Floor;
 }
 
@@ -84,22 +94,30 @@ function show(host: HTMLElement, element: ReactElement): () => void {
   };
 }
 
-function timeMount(name: string, variant: Variant, count: number): number {
+/** Forces style and layout of the whole page, top layer included, and returns the time since `start`. */
+function layoutSince(start: number): number {
+  document.body.getBoundingClientRect();
+  return performance.now() - start;
+}
+
+/** Script time (render and commit), then script + style + layout. */
+function timeMount(name: string, variant: Variant, count: number): number[] {
   const host = container();
-  if (variant === "html") {
-    const markup = renderToString(createElement(find(name).Floor)).repeat(count);
-    const start = performance.now();
-    host.innerHTML = markup;
-    const ms = performance.now() - start;
-    host.remove();
-    return ms;
-  }
-  const element = many(component(name, variant), count);
+  const element = variant === "html" ? null : many(component(name, variant), count);
+  const markup = variant === "html" ? renderToString(createElement(find(name).Floor)).repeat(count) : "";
   const start = performance.now();
-  const unmount = show(host, element);
-  const ms = performance.now() - start;
-  unmount();
-  return ms;
+  const unmount = element === null ? undefined : show(host, element);
+  if (element === null) {
+    host.innerHTML = markup;
+  }
+  const script = performance.now() - start;
+  const layout = layoutSince(start);
+  if (unmount === undefined) {
+    host.remove();
+  } else {
+    unmount();
+  }
+  return [script, layout];
 }
 
 // An open popover is browser state, not markup, so it is counted too.
@@ -110,7 +128,7 @@ function snapshot(): string {
 
 // React flushes the update of a discrete event in a microtask. A real click ends its call stack first, so the timing
 // ends after one microtask turn, not after a frame (no paint or rAF wait). The check proves that the page changed.
-async function timeUpdate(name: string, variant: Variant): Promise<{ ms: number; commits: number }> {
+async function timeUpdate(name: string, variant: Variant): Promise<{ times: number[]; commits: number }> {
   const { interact } = find(name);
   const host = container();
   const unmount = show(host, createElement(component(name, variant)));
@@ -119,42 +137,43 @@ async function timeUpdate(name: string, variant: Variant): Promise<{ ms: number;
   const start = performance.now();
   await interact?.(host);
   await Promise.resolve();
-  const ms = performance.now() - start;
+  const script = performance.now() - start;
+  const layout = layoutSince(start);
   const { commits } = counter;
   if (snapshot() === before) {
     throw new Error(`${name} ${variant}: the action changed nothing`);
   }
   unmount();
-  return { ms, commits };
+  return { times: [script, layout], commits };
 }
 
-async function mount(name: string, variant: Variant, count: number): Promise<Stats> {
+async function mount(name: string, variant: Variant, count: number): Promise<Timings> {
   if (variant === "html" && needsJs.has(name)) {
     throw new Error(`${name} has no html variant`);
   }
-  const stats = await sample(() => timeMount(name, variant, count), WARMUP, SAMPLES);
-  return stats;
+  const [scriptMs = EMPTY, layoutMs = EMPTY] = await sample(() => timeMount(name, variant, count), WARMUP, SAMPLES);
+  return { scriptMs, layoutMs };
 }
 
 async function update(name: string, variant: Variant): Promise<Updated> {
   let commits = 0;
-  const stats = await sample(
+  const [scriptMs = EMPTY, layoutMs = EMPTY] = await sample(
     async () => {
       const result = await timeUpdate(name, variant);
       ({ commits } = result);
-      return result.ms;
+      return result.times;
     },
     WARMUP,
     SAMPLES,
   );
-  return { ...stats, commits };
+  return { scriptMs, layoutMs, commits };
 }
 
 const markup = renderToString(<BlocksPage />);
 
 // Hydration is async. The layout effect of Mark runs in the first commit and ends the timing; the clean-up waits until
 // the commit is out (the await resumes in a microtask after the task that committed).
-async function timeHydrate(): Promise<number> {
+async function timeHydrate(): Promise<number[]> {
   const host = container();
   host.innerHTML = markup;
   const start = performance.now();
@@ -168,7 +187,7 @@ async function timeHydrate(): Promise<number> {
   });
   roots[0]?.unmount();
   host.remove();
-  return ms;
+  return [ms];
 }
 
 function describe({ name, interact }: Case): { name: string; interactive: boolean; html: boolean } {
@@ -182,7 +201,7 @@ globalThis.bench = {
   mount,
   update,
   hydrate: async () => {
-    const stats = await sample(timeHydrate, WARMUP, SAMPLES);
+    const [stats = EMPTY] = await sample(timeHydrate, WARMUP, SAMPLES);
     return stats;
   },
   keep: (name, variant, count) => {

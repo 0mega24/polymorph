@@ -20,20 +20,29 @@ export function quantile(sorted: readonly number[], fraction: number): number {
   return (sorted[low] ?? 0) + ((sorted[high] ?? 0) - (sorted[low] ?? 0)) * (at - low);
 }
 
-export async function sample(run: () => Promise<number> | number, warmup: number, samples: number): Promise<Stats> {
+function stats(times: number[]): Stats {
+  const sorted = times.toSorted((a, b) => a - b);
+  return {
+    samples: sorted.length,
+    medianMs: quantile(sorted, HALF),
+    p25Ms: quantile(sorted, QUARTER),
+    p75Ms: quantile(sorted, THREE_QUARTERS),
+    minMs: sorted[0] ?? 0,
+  };
+}
+
+/** `run` returns one or more timings of the same run (for example script, then script + layout); each gets its Stats. */
+export async function sample(
+  run: () => Promise<readonly number[]> | readonly number[],
+  warmup: number,
+  samples: number,
+): Promise<Stats[]> {
   for (let i = 0; i < warmup; i += 1) {
     await run();
   }
-  const times: number[] = [];
+  const runs: (readonly number[])[] = [];
   for (let i = 0; i < samples; i += 1) {
-    times.push(await run());
+    runs.push(await run());
   }
-  times.sort((a, b) => a - b);
-  return {
-    samples,
-    medianMs: quantile(times, HALF),
-    p25Ms: quantile(times, QUARTER),
-    p75Ms: quantile(times, THREE_QUARTERS),
-    minMs: times[0] ?? 0,
-  };
+  return (runs[0] ?? []).map((_, index) => stats(runs.map((times) => times[index] ?? 0)));
 }

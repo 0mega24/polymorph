@@ -10,9 +10,10 @@ import type { CDPSession, Page } from "@playwright/test";
 import { build } from "vite";
 
 import { QUICK } from "./common.ts";
+import { pageCss } from "./measure.ts";
 
 const here = import.meta.dirname;
-const TYPES: Readonly<Record<string, string>> = { ".html": "text/html", ".js": "text/javascript" };
+const TYPES: Readonly<Record<string, string>> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
 
 export type Host = {
   readonly page: Page;
@@ -35,6 +36,8 @@ async function buildPage(minify: boolean): Promise<string> {
       rolldownOptions: minify ? {} : { output: { preserveModules: true, preserveModulesRoot: "/" } },
     },
   });
+  // The page links /bench.css (not built by Vite): theme.css for every case, then the floor CSS.
+  fs.writeFileSync(path.join(outDir, "bench.css"), await pageCss());
   return outDir;
 }
 

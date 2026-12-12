@@ -11,7 +11,7 @@ const COUNTS = [1, 100];
 async function mountRows({ page }: Host, cases: { name: string; html: boolean }[]): Promise<unknown[]> {
   const rows = [];
   for (const { name, html } of cases) {
-    const variants: Variant[] = html ? ["polymorph", "floor", "html"] : ["polymorph", "floor"];
+    const variants: Variant[] = html ? ["polymorph", "floor", "html", "static"] : ["polymorph", "floor", "static"];
     for (const variant of variants) {
       for (const count of COUNTS) {
         const stats = await page.evaluate(
@@ -46,6 +46,8 @@ async function updateRows({ page }: Host, cases: { name: string; interactive: bo
 }
 
 async function heap({ cdp }: Host): Promise<{ usedBytes: number; nodes: number }> {
+  // Twice: the DOM node counter lags one collection behind the removal of the earlier instances.
+  await cdp.send("HeapProfiler.collectGarbage");
   await cdp.send("HeapProfiler.collectGarbage");
   const { usedSize } = await cdp.send("Runtime.getHeapUsage");
   const { nodes } = await cdp.send("Memory.getDOMCounters");
@@ -56,7 +58,7 @@ async function heap({ cdp }: Host): Promise<{ usedBytes: number; nodes: number }
 async function memoryRows(host: Host): Promise<unknown[]> {
   const rows = [];
   for (const name of MEMORY_CASES) {
-    for (const variant of ["polymorph", "floor"] as const) {
+    for (const variant of ["polymorph", "floor", "static"] as const) {
       const before = await heap(host);
       await host.page.evaluate(
         (args) => {
