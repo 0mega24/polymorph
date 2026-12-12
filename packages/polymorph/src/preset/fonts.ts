@@ -89,4 +89,5 @@ export const LOOK_TYPE_FONTS: Record<
   rams: { fontSans: "inter", fontHeading: "inherit", fontMono: "jetbrains-mono" },
   wabi: { fontSans: "lato", fontHeading: "noto-serif-display", fontMono: "jetbrains-mono" },
   calm: { fontSans: "ubuntu-sans", fontHeading: "inherit", fontMono: "jetbrains-mono" },
+  mono: { fontSans: "system", fontHeading: "inherit", fontMono: "jetbrains-mono" },
 };

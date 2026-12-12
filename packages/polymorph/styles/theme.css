@@ -144,7 +144,7 @@
 
 /* Heading type: family, weight, tracking, case and style of the preset's type paradigm. Heading sizes build on it. */
 @utility heading-type {
-  font-family: var(--pm-font-heading);
+  font-family: var(--pm-type-family, var(--pm-font-heading));
   font-weight: var(--pm-heading-weight);
   letter-spacing: var(--pm-heading-tracking);
   text-transform: var(--pm-heading-case, none);
@@ -257,6 +257,8 @@
   /* The type paradigm's body size (Tufte: 19px). Without it the text keeps the inherited size. */
   body,
   [data-pm-preset] {
+    /* Read at the element so a ThemeScope changes the font. Mono sets the family; others inherit as before. */
+    font-family: var(--pm-type-family, inherit);
     font-size: var(--pm-body-size, inherit);
   }
   h1,
@@ -266,7 +268,7 @@
   h5,
   h6 {
     /* Read at the element, not at :root, so a ThemeScope can change the heading font. */
-    font-family: var(--pm-font-heading, var(--font-heading));
+    font-family: var(--pm-type-family, var(--pm-font-heading, var(--font-heading)));
     font-weight: var(--pm-heading-weight);
     letter-spacing: var(--pm-heading-tracking);
     text-transform: var(--pm-heading-case, none);

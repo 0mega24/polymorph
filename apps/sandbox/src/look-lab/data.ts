@@ -20,6 +20,7 @@ export const TYPES = {
   rams: ["Rams", "neutral sans, mono labels and figures"],
   wabi: ["Wabi-sabi", "display serif with wide-spaced labels"],
   calm: ["Calm", "quiet sans, small heads, mono data"],
+  mono: ["Mono", "monospace page, bold heads, mono labels"],
 } as const;
 type TypeKey = keyof typeof TYPES;
 

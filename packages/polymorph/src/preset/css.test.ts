@@ -129,6 +129,18 @@ describe("toCss", () => {
     expect(toCss({ ...DEFAULT_CONFIG, type: "swiss" })).not.toContain("--pm-body-size");
   });
 
+  test("mono sets the page font family and the others leave it alone", () => {
+    expect(toCss({ ...DEFAULT_CONFIG, type: "mono" })).toContain("--pm-type-family: var(--pm-font-mono);");
+    expect(toCss({ ...DEFAULT_CONFIG, type: "swiss" })).not.toContain("--pm-type-family");
+  });
+
+  test("theme.css reads the type family at the element, for the body and the headings", () => {
+    const css = fs.readFileSync(new URL("../../styles/theme.css", import.meta.url), "utf8");
+
+    expect(css).toContain("font-family: var(--pm-type-family, inherit);");
+    expect(css).toContain("font-family: var(--pm-type-family, var(--pm-font-heading, var(--font-heading)));");
+  });
+
   test("styles/default-preset.css is up to date (run `pnpm gen:css`)", () => {
     const file = fs.readFileSync(new URL("../../styles/default-preset.css", import.meta.url), "utf8");
 
