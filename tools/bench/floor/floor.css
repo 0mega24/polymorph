@@ -1,0 +1,273 @@
+/* Floor CSS for the bench fixtures. Parts are split by the `@case` markers; size.ts measures each part alone. */
+
+/* @case shared */
+:root {
+  --pf-bg: #fff;
+  --pf-fg: #18181b;
+  --pf-muted: #71717a;
+  --pf-border: #e4e4e7;
+  --pf-primary: #18181b;
+  --pf-primary-fg: #fafafa;
+  --pf-accent: #f4f4f5;
+  --pf-ring: #a1a1aa;
+  --pf-radius: 0.5rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pf-bg: #09090b;
+    --pf-fg: #fafafa;
+    --pf-muted: #a1a1aa;
+    --pf-border: #27272a;
+    --pf-primary: #fafafa;
+    --pf-primary-fg: #18181b;
+    --pf-accent: #27272a;
+  }
+}
+:where([class^="pf-"]) {
+  box-sizing: border-box;
+  color: var(--pf-fg);
+  font: inherit;
+}
+:where([class^="pf-"]):focus-visible,
+:where([class^="pf-"]) :focus-visible {
+  outline: 2px solid var(--pf-ring);
+  outline-offset: 2px;
+}
+
+/* @case button */
+.pf-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: var(--pf-radius);
+  background: var(--pf-primary);
+  color: var(--pf-primary-fg);
+  font-weight: 500;
+  cursor: pointer;
+}
+.pf-button:hover {
+  opacity: 0.9;
+}
+.pf-button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* @case badge */
+.pf-badge {
+  display: inline-flex;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--pf-primary);
+  color: var(--pf-primary-fg);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* @case card */
+.pf-card {
+  border: 1px solid var(--pf-border);
+  border-radius: calc(var(--pf-radius) * 1.5);
+  background: var(--pf-bg);
+}
+.pf-card-header,
+.pf-card-content {
+  padding: 1.5rem;
+}
+.pf-card-header {
+  display: grid;
+  gap: 0.25rem;
+  padding-bottom: 0;
+}
+.pf-card-header h3 {
+  margin: 0;
+  font-weight: 600;
+}
+.pf-card-header p {
+  margin: 0;
+  color: var(--pf-muted);
+  font-size: 0.875rem;
+}
+
+/* @case item */
+.pf-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+}
+.pf-item-media {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--pf-accent);
+}
+.pf-item-content {
+  flex: 1;
+}
+.pf-item-content p {
+  margin: 0;
+}
+.pf-item-title {
+  font-weight: 500;
+}
+.pf-item-description {
+  color: var(--pf-muted);
+  font-size: 0.875rem;
+}
+
+/* @case field */
+.pf-field {
+  display: grid;
+  gap: 0.5rem;
+}
+.pf-field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.pf-input {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: transparent;
+}
+.pf-input:disabled {
+  opacity: 0.5;
+}
+.pf-description {
+  margin: 0;
+  color: var(--pf-muted);
+  font-size: 0.875rem;
+}
+
+/* @case checkbox */
+.pf-checkbox {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  border: 1px solid var(--pf-border);
+  border-radius: 0.25rem;
+}
+.pf-checkbox:checked {
+  border-color: var(--pf-primary);
+  background: var(--pf-primary);
+}
+.pf-checkbox:disabled {
+  opacity: 0.5;
+}
+
+/* @case switch */
+.pf-switch {
+  appearance: none;
+  position: relative;
+  width: 2rem;
+  height: 1.15rem;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--pf-border);
+}
+.pf-switch::after {
+  content: "";
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: var(--pf-bg);
+  transition: translate 0.15s;
+}
+.pf-switch:checked {
+  background: var(--pf-primary);
+}
+.pf-switch:checked::after {
+  translate: 0.85rem;
+}
+.pf-switch:disabled {
+  opacity: 0.5;
+}
+
+/* @case accordion */
+.pf-accordion details {
+  border-bottom: 1px solid var(--pf-border);
+}
+.pf-accordion summary {
+  padding: 1rem 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+.pf-accordion summary:hover {
+  text-decoration: underline;
+}
+.pf-accordion p {
+  margin: 0 0 1rem;
+}
+
+/* @case dialog */
+.pf-dialog {
+  max-width: 28rem;
+  padding: 1.5rem;
+  border: 1px solid var(--pf-border);
+  border-radius: calc(var(--pf-radius) * 1.5);
+  background: var(--pf-bg);
+}
+.pf-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+/* @case tabs */
+.pf-tabs [role="tablist"] {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: var(--pf-radius);
+  background: var(--pf-accent);
+}
+.pf-tabs [role="tab"] {
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  border-radius: calc(var(--pf-radius) - 2px);
+  background: transparent;
+  cursor: pointer;
+}
+.pf-tabs [role="tab"][aria-selected="true"] {
+  background: var(--pf-bg);
+}
+.pf-tabs [role="tabpanel"] {
+  padding-top: 0.75rem;
+}
+
+/* @case dropdown-menu */
+.pf-menu {
+  min-width: 10rem;
+  padding: 0.25rem;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-bg);
+}
+.pf-menu:popover-open {
+  display: grid;
+}
+.pf-menu [role="menuitem"] {
+  padding: 0.375rem 0.5rem;
+  border: 0;
+  border-radius: calc(var(--pf-radius) - 2px);
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+.pf-menu [role="menuitem"]:hover,
+.pf-menu [role="menuitem"]:focus-visible {
+  background: var(--pf-accent);
+  outline: 0;
+}
+.pf-menu [role="menuitem"]:disabled {
+  opacity: 0.5;
+}
