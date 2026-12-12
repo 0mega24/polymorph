@@ -11,9 +11,9 @@ primitives, a preset theme engine, and Tailwind CSS v4. Phones and large screens
 
 Stat cards, an alert and a table. The left half is light mode and the right half is dark mode. [Story source](apps/docs/stories/demo-app.stories.tsx).
 
-<img src="docs/images/atlas-dashboard-desktop.png" alt="Atlas dashboard on desktop: alert, stat cards and a task table, light on the left half and dark on the right half">
+<img src="docs/images/atlas-dashboard-desktop.png" alt="Atlas dashboard on desktop: alert and stat cards, light on the left half and dark on the right half">
 
-<img src="docs/images/atlas-dashboard-phone.png" width="390" alt="Atlas dashboard on a phone: alert and stat cards in two columns">
+<img src="docs/images/atlas-dashboard-phone.png" alt="Atlas dashboard on a phone: alert and stat cards in two columns" width="358">
 
 ### Settings
 
@@ -21,7 +21,7 @@ Forms and toggles that stack on a phone and sit side by side on a wide screen. [
 
 <img src="docs/images/atlas-settings-desktop.png" alt="Atlas settings on desktop: Profile and Notifications cards with fields, checkboxes and radios">
 
-<img src="docs/images/atlas-settings-phone.png" width="390" alt="Atlas settings on a phone: the Profile card with its fields">
+<img src="docs/images/atlas-settings-phone.png" alt="Atlas settings on a phone: the Profile card with its fields" width="358">
 
 ### Landing page
 
@@ -29,7 +29,7 @@ A hero with a badge, heading, text, buttons and an image. [Story source](apps/do
 
 <img src="docs/images/atlas-landing-desktop.png" alt="Atlas landing page hero on desktop: text and buttons beside an image">
 
-<img src="docs/images/atlas-landing-phone.png" width="390" alt="Atlas landing page hero on a phone: text and buttons above an image">
+<img src="docs/images/atlas-landing-phone.png" alt="Atlas landing page hero on a phone: text and buttons above an image" width="390">
 
 ### Dialog
 
@@ -37,9 +37,9 @@ A modal on desktop and a bottom sheet on a phone, both in dark mode. [Story sour
 
 <img src="docs/images/dialog-desktop.png" alt="Dialog in dark mode on desktop: a centred box with a title, text and two buttons">
 
-<img src="docs/images/dialog-phone.png" width="390" alt="Dialog in dark mode on a phone: a bottom sheet with a title, text and two buttons">
+<img src="docs/images/dialog-phone.png" alt="Dialog in dark mode on a phone: a bottom sheet with a title, text and two buttons" width="390">
 
-The images come from `make screenshots` (Chromium, scale 2, PNG; the crop of each image is in [e2e/screenshots.spec.ts](e2e/screenshots.spec.ts)). `make run` opens every story.
+The images come from `make screenshots` (Chromium, scale 2, PNG; the frame of each image is in [e2e/screenshots.spec.ts](e2e/screenshots.spec.ts)). `make run` opens every story.
 
 ## At a glance
 
@@ -94,7 +94,7 @@ components does under other settings. In the code, `Sample` stands for a compone
 
 `ThemeScope` themes one part of the page with a code. Here six presets style the same card.
 
-<img src="docs/images/theming-presets.png" alt="One card in six presets: Default, Warm red, Sharp compact, Round comfortable, Vivid green and Cool triadic" width="900">
+<img src="docs/images/theming-presets.png" alt="One card in six presets: Default, Warm red, Sharp compact, Round comfortable, Vivid green and Cool triadic" width="948">
 
 <!-- generated:code-presets -->
 
@@ -139,7 +139,7 @@ function Themes({ code }: { code: string }) {
 
 A `ThemeScope` inside another one changes only its own part. The page keeps its theme.
 
-<img src="docs/images/theming-nested.png" alt="A card in the page theme, and below it a card in a nested theme" width="400">
+<img src="docs/images/theming-nested.png" alt="A card in the page theme, and below it a card in a nested theme" width="448">
 
 <!-- generated:code-nested -->
 
@@ -163,7 +163,7 @@ function Page({ inner }: { inner: string }) {
 `setComponentDefaults` gives every instance of a component the same props. Before and after, with the same
 buttons:
 
-<img src="docs/images/theming-defaults-before.png" alt="Four buttons with the default size and shape" width="410"> <img src="docs/images/theming-defaults-after.png" alt="The same four buttons, large, round and in capitals" width="410">
+<img src="docs/images/theming-defaults.png" alt="Left: four buttons with the default size and shape. Right: the same four buttons, large, round and in capitals" width="992">
 
 <!-- generated:code-defaults -->
 
@@ -180,7 +180,7 @@ function setupDefaults() {
 
 `variants` makes a class recipe. Put it in the `className` of a component to add a look of your own.
 
-<img src="docs/images/theming-variant.png" alt="Two buttons before and after a pill recipe" width="260">
+<img src="docs/images/theming-variant.png" alt="Two buttons before and after a pill recipe" width="488">
 
 <!-- generated:code-variant -->
 

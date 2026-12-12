@@ -30,9 +30,12 @@ Do NOT load: `test-results/`, `playwright-report/`, `../apps/docs/storybook-stat
    --project='1440p · chromium' --update-snapshots"`, then look at every changed image in the diff before you
    commit it.
 6. README images: `make screenshots` writes the PNG files in `../docs/images/` (`screenshots.spec.ts`,
-   Chromium, scale 2). It first deletes the old files there. Each shot in `SHOTS` sets its own crop (`clip`, in CSS
-   px), so GitHub shows the text at a readable size. The images are PNG because Chromium's lossless WebP was larger.
-   A second run must give the same bytes. Look at each changed image before you commit it.
+   Chromium, scale 2). It first deletes the old files there. Each image is a frame: one element of the story page
+   (`frame` selector; the story's decorator root by default) with `PAD` on each side and its own background, so the
+   padding is the same everywhere. An overlay (dialog) is its box grown by `PAD`, on the backdrop. Two panels make
+   a pair: both frames get the larger size (the extra space has the panel's own background), the content stays at
+   the top left, and `GAP` of transparent space separates them. The images are PNG because Chromium's lossless
+   WebP was larger. A second run must give the same bytes. Look at each changed image before you commit it.
 
 ## Outputs
 
