@@ -85,7 +85,8 @@ const RULES: Readonly<Record<string, Rule>> = {
   },
   dialog: { budget: 17_920, cap: 38_400, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   "alert-dialog": { budget: 18_400, cap: 38_000, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
-  sheet: { budget: 17_830, cap: 38_300, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
+  sheet: { budget: 17_900, cap: 38_300, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
+  "drag-handle": { budget: 4900, cap: 38_300, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   popover: { budget: 28_260, cap: 49_100, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   tooltip: { budget: 24_490, cap: 45_000, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   "dropdown-menu": { budget: 35_770, cap: 57_500, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
@@ -130,7 +131,7 @@ const RULES: Readonly<Record<string, Rule>> = {
   pagination: { budget: 3500, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX, CONTEXTS] },
   "site-footer": { budget: 610, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   "site-header": { budget: 3100, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX, CONTEXTS] },
-  "site-header-sheet": { budget: 19_110, cap: 38_300, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
+  "site-header-sheet": { budget: 19_190, cap: 38_300, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   // Accordion and Collapsible share Radix's collapsible primitive, so they are measured together.
   accordion: { budget: 11_480, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP] },
   // cn, variants and Slot: the public helpers to write your own part.
