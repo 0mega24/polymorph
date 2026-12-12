@@ -1,5 +1,3 @@
-"use client";
-
 import type { ComponentProps, ReactElement } from "react";
 
 import { chevronDownGlyph } from "../../icons/builtin/chevron-down.tsx";

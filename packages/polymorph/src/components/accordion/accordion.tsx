@@ -4,7 +4,7 @@ import { Accordion as AccordionPrimitive } from "radix-ui";
 import type { ComponentProps, ReactElement } from "react";
 
 import { chevronDownGlyph } from "../../icons/builtin/chevron-down.tsx";
-import { Glyph } from "../../icons/glyph.tsx";
+import { ContextGlyph } from "../../icons/context-glyph.tsx";
 import { cn } from "../../lib/cn.ts";
 import { useDefaults } from "../../provider/defaults.ts";
 
@@ -39,12 +39,12 @@ export function AccordionTrigger(ownProps: ComponentProps<typeof AccordionPrimit
         {...props}
       >
         {children}
-        <Glyph
+        <ContextGlyph
           name="chevron-down"
           className="pointer-events-none size-4 translate-y-0.5 text-muted-foreground transition-transform duration-200 group-data-[state=open]/accordion-trigger:rotate-180"
         >
           {chevronDownGlyph}
-        </Glyph>
+        </ContextGlyph>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

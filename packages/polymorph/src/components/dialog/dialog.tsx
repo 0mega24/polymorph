@@ -6,7 +6,7 @@ import type { ComponentProps, ReactElement } from "react";
 import { usePresentation } from "../../hooks/use-presentation.ts";
 import type { Presentation } from "../../hooks/use-presentation.ts";
 import { closeGlyph } from "../../icons/builtin/close.tsx";
-import { Glyph } from "../../icons/glyph.tsx";
+import { ContextGlyph } from "../../icons/context-glyph.tsx";
 import { useDefaults } from "../../provider/defaults.ts";
 import { dialogVariants } from "./dialog.styles.ts";
 
@@ -79,9 +79,9 @@ export function DialogContent(ownProps: DialogContentProps): ReactElement {
         {children}
         {showCloseButton ? (
           <DialogPrimitive.Close data-slot="dialog-close" className={styles.close()}>
-            <Glyph name="close" className="size-4">
+            <ContextGlyph name="close" className="size-4">
               {closeGlyph}
-            </Glyph>
+            </ContextGlyph>
             <span className="sr-only">{closeLabel}</span>
           </DialogPrimitive.Close>
         ) : null}

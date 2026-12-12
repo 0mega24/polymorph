@@ -1,26 +1,23 @@
-"use client";
-
-import { useContext } from "react";
 import type { ReactElement, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
-import { IconContext } from "./context.ts";
-import type { IconName } from "./names.ts";
+import { getIcons } from "./app-icons.ts";
+import type { IconName, IconSet } from "./names.ts";
 
-/**
- * One icon: the provider's icon for `name` when the set has one, else the built-in glyph in `children`
- * (24×24, 2px stroke). Components pass one `builtin/<name>.tsx` glyph each, so they bundle only the icons they use.
- */
-export function Glyph({
-  name,
-  className,
-  children,
-}: {
+export type GlyphProps = {
   name: IconName;
   className?: string | undefined;
   children: ReactNode;
-}): ReactElement {
-  const Component = useContext(IconContext)[name];
+  icons?: IconSet | undefined;
+};
+
+/**
+ * One icon: the set's icon for `name` when the set has one, else the built-in glyph in `children`
+ * (24×24, 2px stroke). Components pass one `builtin/<name>.tsx` glyph each, so they bundle only the icons they use.
+ * `icons` defaults to the app-wide set from `setIcons`, so it is server-safe (client parts use ContextGlyph).
+ */
+export function Glyph({ name, className, children, icons = getIcons() }: GlyphProps): ReactElement {
+  const Component = icons[name];
   const classes = cn("size-[1em] shrink-0", className);
   return Component ? (
     <Component aria-hidden="true" className={classes} />

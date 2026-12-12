@@ -1,6 +1,18 @@
-// A server component rendering the client Checkbox, server-safe components (Card, Badge, Button: no client JS)
-// and using the server-safe preset module.
-import { Badge, Button, Card, Checkbox, ThemeScope } from "@omega24/polymorph";
+// A server component rendering the client Checkbox, server-safe components (Card, Badge, Button, Breadcrumb,
+// Spinner, NativeSelect: no client JS) and using the server-safe preset module.
+import {
+  Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbList,
+  BreadcrumbSeparator,
+  Button,
+  Card,
+  Checkbox,
+  NativeSelect,
+  Spinner,
+  ThemeScope,
+} from "@omega24/polymorph";
 import { decode } from "@omega24/polymorph/preset";
 
 export default function Page() {
@@ -10,6 +22,17 @@ export default function Page() {
         <Badge>New</Badge>
         <Checkbox aria-label="Agree" />
         <Button>Style: {decode("aOtf7KZr2Cdk")?.style}</Button>
+        <Breadcrumb aria-label="Breadcrumb">
+          <BreadcrumbList>
+            <BreadcrumbItem>Home</BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>Docs</BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+        <Spinner />
+        <NativeSelect aria-label="Size">
+          <option>S</option>
+        </NativeSelect>
       </Card>
     </ThemeScope>
   );

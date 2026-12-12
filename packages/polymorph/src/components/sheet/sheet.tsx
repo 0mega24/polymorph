@@ -4,7 +4,7 @@ import { Dialog as SheetPrimitive } from "radix-ui";
 import type { ComponentProps, ReactElement } from "react";
 
 import { closeGlyph } from "../../icons/builtin/close.tsx";
-import { Glyph } from "../../icons/glyph.tsx";
+import { ContextGlyph } from "../../icons/context-glyph.tsx";
 import type { VariantProps } from "../../lib/variants.ts";
 import { useDefaults } from "../../provider/defaults.ts";
 import { dialogVariants } from "../dialog/dialog.styles.ts";
@@ -73,9 +73,9 @@ export function SheetContent(ownProps: SheetContentProps): ReactElement {
         {children}
         {showCloseButton ? (
           <SheetPrimitive.Close data-slot="sheet-close" className={dialogVariants().close()}>
-            <Glyph name="close" className="size-4">
+            <ContextGlyph name="close" className="size-4">
               {closeGlyph}
-            </Glyph>
+            </ContextGlyph>
             <span className="sr-only">{closeLabel}</span>
           </SheetPrimitive.Close>
         ) : null}

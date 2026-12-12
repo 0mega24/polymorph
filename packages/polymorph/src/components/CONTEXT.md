@@ -24,11 +24,14 @@ Do NOT load: other component folders you do not change, `../preset/` internals, 
    `tone` is the surface colour of a region (Section). Do not add synonyms (`intent`, `color`, `kind`); other
    axes take the name of the layout idea (`orientation`, `side`, `align`).
    Icons: `<Glyph name="x">{xGlyph}</Glyph>` with `../icons/builtin/x.tsx`, not `<Icon name>` (it bundles every glyph).
+   `Glyph` reads the app-wide set (`setIcons`) and is server-safe; a client part uses `ContextGlyph` (same props),
+   so a nested provider's icons reach it.
    Server-safe layout groups: static class maps in `<name>.styles.ts` joined with `cn`; the exported recipe is
    built from the maps and marked `/* @__PURE__ */`, so the components never bundle it.
 3. `"use client"` only for state, effects, context (`useDefaults`) or Radix; layout primitives stay server-safe.
    A display component without state uses `getDefaults` (app-wide defaults, no context) and no `"use client"`.
-   Limit: a nested `PolymorphProvider components` reaches only the components that use `useDefaults`.
+   Defaults and icons never make a part a client part.
+   Limit: a nested `PolymorphProvider components` or `icons` reaches only the components that read context.
 4. Every part gets `data-slot`. Tests cover behaviour and each variant.
 5. Export from `../index.ts`; add the bundle entry and budget (see `../../../../tools/bundle/CONTEXT.md`).
 6. Stories: every variant, long content, RTL.

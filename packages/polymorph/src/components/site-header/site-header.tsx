@@ -3,7 +3,7 @@
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 
 import { menuGlyph } from "../../icons/builtin/menu.tsx";
-import { Glyph } from "../../icons/glyph.tsx";
+import { ContextGlyph } from "../../icons/context-glyph.tsx";
 import { cn } from "../../lib/cn.ts";
 import { useDefaults } from "../../provider/defaults.ts";
 import { Button } from "../button/button.tsx";
@@ -62,9 +62,9 @@ export function SiteHeader(ownProps: SiteHeaderProps): ReactElement {
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" aria-label={menuLabel} className="@expanded/header:hidden">
-                <Glyph name="menu" className="size-5">
+                <ContextGlyph name="menu" className="size-5">
                   {menuGlyph}
-                </Glyph>
+                </ContextGlyph>
               </Button>
             </SheetTrigger>
             <SheetContent side="start">

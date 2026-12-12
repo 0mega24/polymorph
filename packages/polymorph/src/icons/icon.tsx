@@ -1,5 +1,6 @@
 "use client";
 
+import { useContext } from "react";
 import type { ReactElement, ReactNode } from "react";
 
 import { arrowLeftGlyph } from "./builtin/arrow-left.tsx";
@@ -67,7 +68,8 @@ export function IconProvider({ icons, children }: { icons: IconSet; children: Re
 /** A decorative icon sized to the surrounding text (1em). Give it a label in the parent if it carries meaning. */
 export function Icon({ name, className }: { name: IconName; className?: string }): ReactElement {
   return (
-    <Glyph name={name} className={className}>
+    // Not ContextGlyph: one module less keeps this entry in its budget. Outside a provider, Glyph uses `setIcons`.
+    <Glyph name={name} className={className} icons={useContext(IconContext)}>
       {BUILTIN[name]}
     </Glyph>
   );

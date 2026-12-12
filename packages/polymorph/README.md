@@ -103,12 +103,14 @@ client JavaScript, so they read app-wide defaults that are not React context:
 
 ```ts
 // polymorph.config.ts: import it in the root layout and in one client component
-import { setComponentDefaults } from "@omega24/polymorph";
+import { setComponentDefaults, setIcons } from "@omega24/polymorph";
+import { lucide } from "@omega24/polymorph/icons/lucide";
 
 setComponentDefaults({ Card: { variant: "featured" } });
+setIcons(lucide);
 ```
 
-The root `PolymorphProvider` with `components` calls `setComponentDefaults` too, which is enough for a client-only
-(Vite) app. Limit: a nested `PolymorphProvider components` changes only interactive components (Dialog, Select, …);
-the display components (and Spinner and NativeSelect, client components only for the icon) keep the app-wide
-defaults. Set the defaults once at start-up, never per request.
+The root `PolymorphProvider` with `components` or `icons` calls `setComponentDefaults` or `setIcons` too, which is
+enough for a client-only (Vite) app. Limit: a nested `PolymorphProvider components` or `icons` changes only
+interactive components (Dialog, Checkbox, …); the display components (and Breadcrumb, Spinner and NativeSelect)
+keep the app-wide defaults and icons. Set them once at start-up, never per request.

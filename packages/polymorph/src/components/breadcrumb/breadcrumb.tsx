@@ -1,5 +1,3 @@
-"use client";
-
 import type { ComponentProps, ReactElement } from "react";
 
 import { chevronRightGlyph } from "../../icons/builtin/chevron-right.tsx";
@@ -7,16 +5,16 @@ import { moreHorizontalGlyph } from "../../icons/builtin/more-horizontal.tsx";
 import { Glyph } from "../../icons/glyph.tsx";
 import { cn } from "../../lib/cn.ts";
 import { Slot } from "../../lib/slot.tsx";
-import { useDefaults } from "../../provider/defaults.ts";
+import { getDefaults } from "../../provider/component-defaults.ts";
 
 /** Pass `aria-label` (e.g. "Breadcrumb") so the landmark has a name. */
 export function Breadcrumb(ownProps: ComponentProps<"nav">): ReactElement {
-  const props = useDefaults("Breadcrumb", ownProps);
+  const props = getDefaults("Breadcrumb", ownProps);
   return <nav data-slot="breadcrumb" {...props} />;
 }
 
 export function BreadcrumbList(ownProps: ComponentProps<"ol">): ReactElement {
-  const { className, ...props } = useDefaults("BreadcrumbList", ownProps);
+  const { className, ...props } = getDefaults("BreadcrumbList", ownProps);
   return (
     <ol
       data-slot="breadcrumb-list"
@@ -27,14 +25,14 @@ export function BreadcrumbList(ownProps: ComponentProps<"ol">): ReactElement {
 }
 
 export function BreadcrumbItem(ownProps: ComponentProps<"li">): ReactElement {
-  const { className, ...props } = useDefaults("BreadcrumbItem", ownProps);
+  const { className, ...props } = getDefaults("BreadcrumbItem", ownProps);
   return <li data-slot="breadcrumb-item" className={cn("inline-flex items-center gap-1.5", className)} {...props} />;
 }
 
 export type BreadcrumbLinkProps = ComponentProps<"a"> & { asChild?: boolean };
 
 export function BreadcrumbLink(ownProps: BreadcrumbLinkProps): ReactElement {
-  const { className, asChild = false, ...props } = useDefaults("BreadcrumbLink", ownProps);
+  const { className, asChild = false, ...props } = getDefaults("BreadcrumbLink", ownProps);
   const Comp = asChild ? Slot : "a";
   return (
     <Comp
@@ -46,14 +44,14 @@ export function BreadcrumbLink(ownProps: BreadcrumbLinkProps): ReactElement {
 }
 
 export function BreadcrumbPage(ownProps: ComponentProps<"span">): ReactElement {
-  const { className, ...props } = useDefaults("BreadcrumbPage", ownProps);
+  const { className, ...props } = getDefaults("BreadcrumbPage", ownProps);
   return (
     <span data-slot="breadcrumb-page" aria-current="page" className={cn("text-foreground", className)} {...props} />
   );
 }
 
 export function BreadcrumbSeparator(ownProps: ComponentProps<"li">): ReactElement {
-  const { className, children, ...props } = useDefaults("BreadcrumbSeparator", ownProps);
+  const { className, children, ...props } = getDefaults("BreadcrumbSeparator", ownProps);
   return (
     <li
       data-slot="breadcrumb-separator"
@@ -73,7 +71,7 @@ export type BreadcrumbEllipsisProps = ComponentProps<"span"> & {
 };
 
 export function BreadcrumbEllipsis(ownProps: BreadcrumbEllipsisProps): ReactElement {
-  const { className, label, ...props } = useDefaults("BreadcrumbEllipsis", ownProps);
+  const { className, label, ...props } = getDefaults("BreadcrumbEllipsis", ownProps);
   return (
     <span
       data-slot="breadcrumb-ellipsis"

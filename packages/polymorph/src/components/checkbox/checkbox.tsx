@@ -5,7 +5,7 @@ import type { ComponentProps, ReactElement } from "react";
 
 import { checkGlyph } from "../../icons/builtin/check.tsx";
 import { minusGlyph } from "../../icons/builtin/minus.tsx";
-import { Glyph } from "../../icons/glyph.tsx";
+import { ContextGlyph } from "../../icons/context-glyph.tsx";
 import { cn } from "../../lib/cn.ts";
 import { useDefaults } from "../../provider/defaults.ts";
 
@@ -32,12 +32,12 @@ export function Checkbox(ownProps: CheckboxProps): ReactElement {
         data-slot="checkbox-indicator"
         className="grid place-content-center text-current transition-none"
       >
-        <Glyph name="check" className="size-3.5 group-data-[state=indeterminate]/checkbox:hidden">
+        <ContextGlyph name="check" className="size-3.5 group-data-[state=indeterminate]/checkbox:hidden">
           {checkGlyph}
-        </Glyph>
-        <Glyph name="minus" className="hidden size-3.5 group-data-[state=indeterminate]/checkbox:block">
+        </ContextGlyph>
+        <ContextGlyph name="minus" className="hidden size-3.5 group-data-[state=indeterminate]/checkbox:block">
           {minusGlyph}
-        </Glyph>
+        </ContextGlyph>
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );
