@@ -206,6 +206,14 @@ export type { PopoverContentProps, PopoverProps } from "./components/popover/pop
 export { popoverVariants } from "./components/popover/popover.styles.ts";
 export { DragHandle } from "./components/drag-handle/drag-handle.tsx";
 export type { DragHandleProps } from "./components/drag-handle/drag-handle.tsx";
+export { Combobox } from "./components/combobox/combobox.tsx";
+export type { ComboboxProps } from "./components/combobox/combobox.tsx";
+export { ComboboxContent } from "./components/combobox/combobox-content.tsx";
+export type { ComboboxContentProps } from "./components/combobox/combobox-content.tsx";
+export { ComboboxInput } from "./components/combobox/combobox-input.tsx";
+export type { ComboboxInputProps } from "./components/combobox/combobox-input.tsx";
+export { ComboboxGroup, ComboboxItem } from "./components/combobox/combobox-item.tsx";
+export type { ComboboxGroupProps, ComboboxItemProps } from "./components/combobox/combobox-item.tsx";
 export { Sheet, SheetClose, SheetContent, SheetOverlay, SheetPortal, SheetTrigger } from "./components/sheet/sheet.tsx";
 export type { SheetContentProps, SheetProps } from "./components/sheet/sheet.tsx";
 export { SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "./components/sheet/sheet-parts.tsx";
