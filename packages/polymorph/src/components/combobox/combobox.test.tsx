@@ -272,3 +272,10 @@ test("a keydown handler can stop the keys, and an item runs its own onClick", ()
 
   expect(onItemClick).toHaveBeenCalledWith(expect.anything());
 });
+
+test("the single listbox is not multiselectable", () => {
+  render(<Example />);
+  type("n");
+
+  expect(screen.getByRole("listbox").hasAttribute("aria-multiselectable")).toBe(false);
+});

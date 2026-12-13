@@ -12,11 +12,13 @@ import { listboxVariants } from "./combobox.styles.ts";
 function ComboboxList(props: ComponentProps<"div">): ReactElement {
   // oxlint-disable-next-line node/no-sync -- a React hook, not a blocking call
   const listProps = useListboxSync();
+  const { multiple } = useComboboxContext();
   return (
     <div
       data-slot="combobox-list"
       // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a div popup, positioned and styled by us
       role="listbox"
+      aria-multiselectable={multiple || undefined}
       {...listProps}
       className={listboxVariants().list()}
       {...props}

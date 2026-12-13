@@ -24,7 +24,7 @@ starts with `"use client"`.
 | code-block | none | server-safe | 642 | [story](../../../../apps/docs/stories/code-block.stories.tsx) |
 | collapsible | Collapsible | client | — | [story](../../../../apps/docs/stories/collapsible.stories.tsx) |
 | color-input | none | client | 2750 | [story](../../../../apps/docs/stories/color-input.stories.tsx) |
-| combobox | none | client | 30814 | [story](../../../../apps/docs/stories/combobox.stories.tsx) |
+| combobox | none | client | 31080 | [story](../../../../apps/docs/stories/combobox.stories.tsx) |
 | container | none | server-safe | 447 | [story](../../../../apps/docs/stories/container.stories.tsx) |
 | context-menu | ContextMenu | client | 34817 | [story](../../../../apps/docs/stories/context-menu.stories.tsx) |
 | copy-button | none | client | 2940 | [story](../../../../apps/docs/stories/copy-button.stories.tsx) |
@@ -50,6 +50,7 @@ starts with `"use client"`.
 | label | none | server-safe | 595 | [story](../../../../apps/docs/stories/label.stories.tsx) |
 | meter | none | server-safe | 726 | [story](../../../../apps/docs/stories/meter.stories.tsx) |
 | month-view | none | server-safe | 3793 | [story](../../../../apps/docs/stories/month-view.stories.tsx) |
+| multi-select | none | client | 32282 | [story](../../../../apps/docs/stories/multi-select.stories.tsx) |
 | native-select | none | server-safe | 1717 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
 | number-input | none | client | 4121 | [story](../../../../apps/docs/stories/number-input.stories.tsx) |
 | ordered-list | none | client | 3417 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
