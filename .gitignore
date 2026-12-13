@@ -5,6 +5,9 @@ test-results/
 playwright-report/
 *.tsbuildinfo
 tools/bundle/report/
+tools/bench/results/
+tools/bench/report/
+tools/bench/dist*/
 coverage/
 .claude/
 reports/mutation/

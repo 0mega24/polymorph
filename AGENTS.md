@@ -19,6 +19,7 @@ Folder map, make verbs, factory vs product: [CONTEXT.md](CONTEXT.md).
 | Write or fix a story                               | [apps/docs/CONTEXT.md](apps/docs/CONTEXT.md)                                                 | `make e2e`        |
 | Work on the demo app or look lab                   | [apps/sandbox/CONTEXT.md](apps/sandbox/CONTEXT.md)                                           | `make typecheck`  |
 | Bundle size or tree-shaking                        | [tools/bundle/CONTEXT.md](tools/bundle/CONTEXT.md)                                           | `make bundle`     |
+| Benchmarks, floor fixtures                         | [tools/bench/CONTEXT.md](tools/bench/CONTEXT.md)                                             | `make bench`      |
 | Install test in fresh apps                         | [tools/smoke/CONTEXT.md](tools/smoke/CONTEXT.md)                                             | `make smoke`      |
 | Browser tests (device matrix, sweep)               | [e2e/CONTEXT.md](e2e/CONTEXT.md)                                                             | `make e2e`        |
 | Code rules, limits, checks                         | [CONTRIBUTING.md](CONTRIBUTING.md)                                                           | —                 |

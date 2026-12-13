@@ -4,6 +4,7 @@ import zlib from "node:zlib";
 
 import { visualizer } from "rollup-plugin-visualizer";
 import { build } from "vite";
+import type { PluginOption, Rolldown } from "vite";
 
 export type Result = {
   readonly name: string;
@@ -14,32 +15,42 @@ export type Result = {
   readonly modules: readonly string[];
 };
 
-const SHARED = /^tailwind-merge(?:$|\/)/u;
-const REACT = [/^react(?:$|\/)/u, /^react-dom(?:$|\/)/u];
+export const SHARED = /^tailwind-merge(?:$|\/)/u;
+export const REACT = [/^react(?:$|\/)/u, /^react-dom(?:$|\/)/u];
 
 const here = import.meta.dirname;
 
 type Built = { readonly gzip: number; readonly modules: readonly string[] };
 
-async function bundleOnce(name: string, external: readonly RegExp[], reportDir?: string): Promise<Built> {
+/** The output chunks of one entry file, bundled as an app bundler would. tools/bench measures sizes from them too. */
+export async function bundleChunks(
+  entry: string,
+  external: readonly RegExp[],
+  plugins: PluginOption[] = [],
+): Promise<Rolldown.OutputChunk[]> {
   const output = await build({
     configFile: false,
     logLevel: "silent",
     root: here,
-    plugins:
-      reportDir === undefined
-        ? []
-        : [visualizer({ filename: path.join(reportDir, `${name}.html`), template: "treemap", gzipSize: true })],
+    plugins,
     build: {
       write: false,
       minify: true,
-      lib: { entry: path.join(here, "entries", `${name}.ts`), formats: ["es"], fileName: name },
+      lib: { entry, formats: ["es"], fileName: "entry" },
       rolldownOptions: { external: [...external] },
     },
   });
-  const chunks = (Array.isArray(output) ? output : [output]).flatMap((result) =>
+  return (Array.isArray(output) ? output : [output]).flatMap((result) =>
     "output" in result ? result.output.filter((item) => item.type === "chunk") : [],
   );
+}
+
+async function bundleOnce(name: string, external: readonly RegExp[], reportDir?: string): Promise<Built> {
+  const plugins =
+    reportDir === undefined
+      ? []
+      : [visualizer({ filename: path.join(reportDir, `${name}.html`), template: "treemap", gzipSize: true })];
+  const chunks = await bundleChunks(path.join(here, "entries", `${name}.ts`), external, plugins);
   return {
     gzip: zlib.gzipSync(chunks.map((chunk) => chunk.code).join("\n")).length,
     modules: chunks.flatMap((chunk) => Object.keys(chunk.modules)),

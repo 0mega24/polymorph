@@ -18,6 +18,8 @@
     "**/storybook-static/**",
     "**/__snapshots__/**",
     "tools/bundle/report/**",
+    "tools/bench/{results,report}/**",
+    "tools/bench/dist*/**",
     "**/coverage/**",
     // Stand-ins for user apps; checked by the smoke test with their own installs, not by this config.
     "tools/smoke/templates/**",
@@ -219,6 +221,11 @@
         "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
         "import/no-nodejs-modules": "off"
       }
+    },
+    {
+      // Benchmark steps run one after another on purpose: parallel runs would disturb each other's timings.
+      "files": ["tools/bench/**"],
+      "rules": { "eslint/no-await-in-loop": "off" }
     },
     {
       // The look lab is eight full demo pages written as one JSX tree each; the nesting and length are the content.

@@ -8,8 +8,8 @@ SHELL := bash
 MAKEFLAGS += --warn-undefined-variables --no-builtin-rules --no-print-directory
 
 # Every build and test runs at low CPU and IO priority, so the desktop stays usable while
-# worktrees build. LOWPRIO=0 turns it off (benchmarks).
-LOWPRIO ?= 1
+# worktrees build. LOWPRIO=0 turns it off; it is off by default when the goal is `bench`.
+LOWPRIO ?= $(if $(filter bench,$(MAKECMDGOALS)),0,1)
 ifeq ($(LOWPRIO),1)
 $(shell renice -n 19 -p $$PPID >/dev/null 2>&1; ionice -c 3 -p $$PPID >/dev/null 2>&1)
 endif
@@ -64,6 +64,7 @@ run: node_modules/.modules.yaml ## Start Storybook (dev mode)
 
 clean: ## Remove build and test output
 	rm -rf packages/polymorph/dist apps/docs/storybook-static tools/bundle/report \
+	  tools/bench/results tools/bench/report tools/bench/dist-bench tools/bench/dist-profile tools/bench/dist-profile-ssr \
 	  packages/polymorph/coverage e2e/test-results e2e/playwright-report
 
 ##@ Quality
@@ -82,7 +83,7 @@ typecheck: node_modules/.modules.yaml ## tsc in every workspace package
 	$(DEV) pnpm typecheck
 
 ##@ Tests
-.PHONY: test fuzz sandbox bundle package knip smoke storybook e2e e2e-run sweep test-make mutants
+.PHONY: test fuzz sandbox bundle bench package knip smoke storybook e2e e2e-run sweep test-make mutants
 test: node_modules/.modules.yaml ## Unit tests with coverage (vitest)
 	$(DEV) pnpm test
 
@@ -99,6 +100,10 @@ sandbox: node_modules/.modules.yaml ## Build the sandbox app (it imports the pac
 
 bundle: build ## Tree-shaking and size budget per entry
 	$(DEV) pnpm bundle
+
+# taskset pins the CPUs: the user systemd on dev-02 has no cpuset controller, so AllowedCPUs alone does nothing.
+bench: build ## Benchmarks (size, SSR, browser, memory, profiles) in a capped CPU scope; report in tools/bench/report
+	systemd-run --user --scope -q -p CPUQuota=400% taskset -c 28-31 $(DEV) pnpm --filter bench bench
 
 # Packing runs the prepare script (tsc into dist/), also in `attw --pack`. check:package packs with scripts off,
 # so build stays the one writer of dist/ while bundle reads it in parallel.

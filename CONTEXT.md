@@ -13,6 +13,7 @@ bundle, install, browsers) before it ships as `@omega24/polymorph`.
 | `apps/docs`                         | Storybook: every story, the e2e test subject    | [CONTEXT.md](apps/docs/CONTEXT.md)                         |
 | `apps/sandbox`                      | demo app (Atlas) and the look lab               | [CONTEXT.md](apps/sandbox/CONTEXT.md)                      |
 | `tools/bundle`                      | tree-shaking and gzip budget per entry          | [CONTEXT.md](tools/bundle/CONTEXT.md)                      |
+| `tools/bench`                       | size, speed and memory against a floor          | [CONTEXT.md](tools/bench/CONTEXT.md)                       |
 | `tools/smoke`                       | install the packed package into fresh apps      | [CONTEXT.md](tools/smoke/CONTEXT.md)                       |
 | `e2e`                               | Playwright: device matrix, presets, width sweep | [CONTEXT.md](e2e/CONTEXT.md)                               |
 | `docs`                              | user guides, design docs, known issues          | —                                                          |
@@ -30,6 +31,7 @@ work too). Clearer names: `make check format`, `make check types`, `make check u
 | `make test`                    | unit tests with coverage                                                        |
 | `make fuzz`                    | property tests (fast-check) with 20000 runs and a random seed                   |
 | `make lint` / `make typecheck` | oxfmt check, oxlint, class lint, typos / tsc in every workspace package         |
+| `make bench`                   | benchmarks vs a floor: size, SSR, browser, memory, profiles (not in `check`)    |
 | `make mutants`                 | mutation testing (StrykerJS), incremental; report in `reports/mutation/`        |
 | `make fmt` / `make fmt-check`  | format / check format                                                           |
 | `make quick`                   | format check only, seconds                                                      |
@@ -52,6 +54,6 @@ Factory (stable rules, read before a change, change rarely): [CONTRIBUTING.md](C
 the budgets in `tools/bundle/rules.ts`, the profiles in `e2e/devices.ts`.
 
 Product (generated each run, never edited, git-ignored): `packages/polymorph/dist`, `apps/docs/storybook-static`,
-`tools/bundle/report`, `packages/polymorph/coverage`, `e2e/test-results`, `e2e/playwright-report`.
+`tools/bundle/report`, `tools/bench/{results,report}`, `packages/polymorph/coverage`, `e2e/test-results`, `e2e/playwright-report`.
 
 Status is what exists: a change is done when its folder's check passes on the current tree.
