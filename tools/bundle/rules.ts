@@ -164,7 +164,6 @@ export const RULES: Readonly<Record<string, Rule>> = {
   // cn, variants and Slot: the public helpers to write your own part.
   helpers: { budget: 1640, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, PROVIDER] },
   // The full barrel grows with every component, so it has its own total cap instead of TOTAL_CAP.
-  // SaaS wave (polymorph-0023): budget at the cap while seven groups add parts in parallel; tightened to the
-  // measured size + 3% after the wave.
-  everything: { budget: 150_000, cap: 150_000, forbid: [CLI, ICON_LIBRARIES] },
+  // Measured size + 3% after the SaaS wave (polymorph-0023).
+  everything: { budget: 120_120, cap: 131_010, forbid: [CLI, ICON_LIBRARIES] },
 };
