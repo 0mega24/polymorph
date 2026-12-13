@@ -214,6 +214,15 @@ export { ComboboxInput } from "./components/combobox/combobox-input.tsx";
 export type { ComboboxInputProps } from "./components/combobox/combobox-input.tsx";
 export { ComboboxGroup, ComboboxItem } from "./components/combobox/combobox-item.tsx";
 export type { ComboboxGroupProps, ComboboxItemProps } from "./components/combobox/combobox-item.tsx";
+export { Command } from "./components/command/command.tsx";
+export type { CommandProps } from "./components/command/command.tsx";
+export { CommandGroup, CommandInput, CommandItem, CommandList } from "./components/command/command-parts.tsx";
+export type {
+  CommandGroupProps,
+  CommandInputProps,
+  CommandItemProps,
+  CommandListProps,
+} from "./components/command/command-parts.tsx";
 export { MultiSelect } from "./components/multi-select/multi-select.tsx";
 export type { MultiSelectProps } from "./components/multi-select/multi-select.tsx";
 export { Sheet, SheetClose, SheetContent, SheetOverlay, SheetPortal, SheetTrigger } from "./components/sheet/sheet.tsx";

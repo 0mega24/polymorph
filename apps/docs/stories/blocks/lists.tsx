@@ -1,18 +1,12 @@
 import {
   Badge,
   Icon,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
   Item,
-  ItemActions,
   ItemContent,
   ItemDescription,
   ItemGroup,
   ItemMedia,
   ItemTitle,
-  Kbd,
-  KbdGroup,
   PaginationControl,
   Table,
   TableBody,
@@ -24,11 +18,18 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  AppShell,
+  AppShellHeader,
+  AppShellMain,
 } from "@omega24/polymorph";
 import { useState } from "react";
 import type { ReactElement } from "react";
 
+import { AssignBlock, CommandButton, InviteBlock } from "./frame.tsx";
 import { BlockCard } from "./shared.tsx";
+
+// The Blocks page is at its import limit, so the App frame blocks reach it through this file.
+export { AssignBlock, CommandBlock, InviteBlock } from "./frame.tsx";
 
 const NOTES = [
   { id: "n1", title: "Grace commented on Q3 plan", detail: "10 minutes ago", mention: false },
@@ -70,59 +71,6 @@ export function NotificationsBlock(): ReactElement {
           <NoteList mentionsOnly />
         </TabsContent>
       </Tabs>
-    </BlockCard>
-  );
-}
-
-const COMMANDS = [
-  { label: "New project", keys: ["N"] },
-  { label: "Open settings", keys: [",", "S"] },
-  { label: "Invite a teammate", keys: ["I"] },
-  { label: "Switch theme", keys: ["T"] },
-  { label: "Sign out", keys: ["Q"] },
-] as const;
-
-export function CommandBlock(): ReactElement {
-  const [query, setQuery] = useState("");
-  const shown = COMMANDS.filter((command) => command.label.toLowerCase().includes(query.trim().toLowerCase()));
-  return (
-    <BlockCard title="Command bar" description="Type to filter the commands.">
-      <InputGroup>
-        <InputGroupInput
-          aria-label="Search commands"
-          placeholder="Search commands"
-          value={query}
-          onChange={(event) => {
-            setQuery(event.target.value);
-          }}
-        />
-        <InputGroupAddon>
-          <Icon name="search" className="size-4" />
-        </InputGroupAddon>
-        <InputGroupAddon align="inline-end">
-          <KbdGroup>
-            <Kbd>Ctrl</Kbd>
-            <Kbd>K</Kbd>
-          </KbdGroup>
-        </InputGroupAddon>
-      </InputGroup>
-      <ItemGroup aria-live="polite">
-        {shown.length === 0 && <p className="text-sm text-muted-foreground">No command matches.</p>}
-        {shown.map((command) => (
-          <Item key={command.label} size="sm">
-            <ItemContent>
-              <ItemTitle>{command.label}</ItemTitle>
-            </ItemContent>
-            <ItemActions>
-              <KbdGroup>
-                {command.keys.map((key) => (
-                  <Kbd key={key}>{key}</Kbd>
-                ))}
-              </KbdGroup>
-            </ItemActions>
-          </Item>
-        ))}
-      </ItemGroup>
     </BlockCard>
   );
 }
@@ -177,5 +125,22 @@ export function OrdersBlock(): ReactElement {
         labels={{ previous: "Back", next: "Next", more: "More pages" }}
       />
     </BlockCard>
+  );
+}
+
+/** The App frame screen: a header with the command button, then the team invite, assign and orders blocks. */
+export function AppFrameScreen(): ReactElement {
+  return (
+    <AppShell>
+      <AppShellHeader className="items-center justify-between">
+        <b>Acme</b>
+        <CommandButton />
+      </AppShellHeader>
+      <AppShellMain className="grid gap-4">
+        <InviteBlock />
+        <AssignBlock />
+        <OrdersBlock />
+      </AppShellMain>
+    </AppShell>
   );
 }
