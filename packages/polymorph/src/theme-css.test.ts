@@ -5,14 +5,19 @@ function ignoreDependency(): void {
   // Tailwind reports imported files here for watch mode; a one-off test build doesn't need them.
 }
 
-// Compiles styles/theme.css with Tailwind itself, the way a consumer's build does.
-async function build(candidates: readonly string[]): Promise<string> {
+// Compiles styles/theme.css (or another file there) with Tailwind itself, the way a consumer's build does.
+async function compiler(file = "theme.css"): ReturnType<typeof compile> {
   const base = new URL("../styles", import.meta.url).pathname;
-  const compiler = await compile('@import "tailwindcss";\n@import "./theme.css";', {
+  const compiled = await compile(`@import "tailwindcss";\n@import "./${file}";`, {
     base,
     onDependency: ignoreDependency,
   });
-  return compiler.build([...candidates]);
+  return compiled;
+}
+
+async function build(candidates: readonly string[], file = "theme.css"): Promise<string> {
+  const built = await compiler(file);
+  return built.build([...candidates]);
 }
 
 // [utility candidate, CSS it must produce]
@@ -46,4 +51,14 @@ test.each([
   "--primary: oklch(0.55 0.16 255)",
 ])("base CSS contains %s", async (expected) => {
   await expect(build([])).resolves.toContain(expected);
+});
+
+test("theme-core.css is theme.css without its @source of the whole package", async () => {
+  const candidates = ["bg-primary", "hit-area", "dark:bg-primary"];
+  const full = await compiler();
+  const core = await compiler("theme-core.css");
+
+  await expect(build(candidates, "theme-core.css")).resolves.toBe(full.build(candidates));
+  expect(full.sources.map((source) => source.pattern)).toStrictEqual(["../dist"]);
+  expect(core.sources).toStrictEqual([]);
 });

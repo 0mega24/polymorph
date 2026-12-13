@@ -13,7 +13,7 @@
     "build-storybook": "pnpm --filter docs build",
     "e2e": "pnpm build-storybook && pnpm --filter e2e test",
     "changeset": "changeset",
-    "check:package": "publint packages/polymorph && d=$(mktemp -d) && pnpm -C packages/polymorph pack --config.ignore-scripts=true --pack-destination \"$d\" > /dev/null && attw \"$d\"/*.tgz --profile esm-only --exclude-entrypoints theme.css --include-entrypoints icons/lucide icons/tabler icons/phosphor icons/heroicons icons/radix icons/hugeicons icons/remix; s=$?; rm -rf \"$d\"; exit $s",
+    "check:package": "publint packages/polymorph && d=$(mktemp -d) && pnpm -C packages/polymorph pack --config.ignore-scripts=true --pack-destination \"$d\" > /dev/null && attw \"$d\"/*.tgz --profile esm-only --exclude-entrypoints theme.css theme-core.css --include-entrypoints icons/lucide icons/tabler icons/phosphor icons/heroicons icons/radix icons/hugeicons icons/remix; s=$?; rm -rf \"$d\"; exit $s",
     "knip": "knip",
     "bundle": "pnpm --filter bundle check",
     "inventory": "pnpm --filter bundle inventory",

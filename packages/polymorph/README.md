@@ -33,6 +33,24 @@ import { Button } from "@omega24/polymorph";
 <Button variant="outline">Save</Button>;
 ```
 
+### Smaller CSS: scan only the parts you use
+
+`theme.css` makes Tailwind scan every part of the package, so your CSS has the classes of all parts. To keep only
+the parts you use, import `theme-core.css` in place of `theme.css` and add `@source` lines for the `icons` folder
+and the folders of your parts (the path goes from your CSS file to `node_modules`):
+
+```css
+@import "tailwindcss";
+@import "@omega24/polymorph/theme-core.css";
+@source "../node_modules/@omega24/polymorph/dist/icons";
+@source "../node_modules/@omega24/polymorph/dist/components/{button,card,item}";
+@import "./polymorph.css";
+```
+
+Add the parts that your parts use too: for example `table` uses `button` and `checkbox`, and `site-header` uses
+`button`, `sheet`, `dialog` and `overlay` (see the imports in `dist/components/<part>/`). A part that is not in the
+list renders without its styles, with no error. `polymorph init` writes the `theme.css` import; change it by hand.
+
 ## Themes are preset codes
 
 A preset code (e.g. `aOtf7KZr2Cdk`) holds the whole look: colours, radius, density, fonts, icon library. The same code always produces the same CSS.
