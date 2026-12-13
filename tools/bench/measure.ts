@@ -110,12 +110,17 @@ export async function pageCss(): Promise<string> {
   return `${await themeCss([...words])}\n${fs.readFileSync(path.join(here, "floor/floor.css"), "utf8")}`;
 }
 
-/** What an app gets from `@import "theme.css"`: its `@source "../dist"` scans every file of the built package. */
-export async function appCss(): Promise<string> {
+/**
+ * What an app gets from `@import "theme.css"`: its `@source "../dist"` scans every file of the built package. With
+ * `folders` (paths in dist), what it gets from theme-core.css and `@source` lines for those folders only.
+ */
+export async function appCss(folders?: readonly string[]): Promise<string> {
   const dist = path.join(here, "../../packages/polymorph/dist");
-  const files = fs.readdirSync(dist, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".js"));
+  const files = fs
+    .readdirSync(dist, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".js"))
+    .filter((file) => folders === undefined || folders.some((folder) => file.startsWith(`${folder}/`)));
   const all = files.map((file) => fs.readFileSync(path.join(dist, file), "utf8")).join("\n");
-  const words = candidates(all);
-  const css = await themeCss(words);
+  const css = await themeCss(candidates(all));
   return css;
 }

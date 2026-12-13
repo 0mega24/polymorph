@@ -39,6 +39,31 @@ for (const name of caseNames()) {
 const helpers = await polymorphJs("helpers");
 const provider = await polymorphJs("provider");
 const app = sizes(await appCss());
+// The parts the three sites in ~/projects/sites import (2026-12), the parts those use, and the icons.
+const SITE_PARTS = [
+  "alert",
+  "button",
+  "card",
+  "cluster",
+  "container",
+  "dated-list",
+  "heading",
+  "heatmap-calendar",
+  "kbd",
+  "pane",
+  "prose",
+  "section",
+  "site-footer",
+  "site-header",
+  "stack",
+  "status-bar",
+  "tile-grid",
+  "sheet",
+  "dialog",
+  "overlay",
+  "grid",
+];
+const siteApp = sizes(await appCss(["icons", ...SITE_PARTS.map((part) => `components/${part}`)]));
 const reactCode = await code(path.join(here, "react-entry.ts"), []);
 const floorShared = sizes(minifyCss(floorParts.get("shared") ?? ""));
 writeResult("size", {
@@ -51,6 +76,7 @@ writeResult("size", {
     providerRadix: provider.radix,
     css: baseCss,
     "app CSS (theme.css @source ../dist)": app,
+    "app CSS, the sites' parts (theme-core.css + @source per part)": siteApp,
     floorCss: floorShared,
   },
 });

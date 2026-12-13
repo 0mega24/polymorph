@@ -22,7 +22,13 @@ execFileSync("pnpm", ["add", "--prefer-offline", "react", "react-dom", spec], {
 });
 
 const pkg = path.join(app, "node_modules/@omega24/polymorph");
-const required = ["dist/index.js", "dist/index.d.ts", "dist/preset/index.js", "styles/theme.css"];
+const required = [
+  "dist/index.js",
+  "dist/index.d.ts",
+  "dist/preset/index.js",
+  "styles/theme.css",
+  "styles/theme-core.css",
+];
 const missing = required.filter((file) => !fs.existsSync(path.join(pkg, file)));
 if (missing.length > 0) {
   throw new Error(`git dependency install lacks ${missing.join(", ")} (${app})`);
