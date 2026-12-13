@@ -64,6 +64,49 @@ function classesFor(settings: Settings, choice: Readonly<Record<string, unknown>
   return out;
 }
 
+const given = (value: ClassValue): boolean => value !== undefined && value.length > 0;
+
+/** One slot's classes, merged once; class and className are merged on top only when the caller gives them. */
+function slotFn(classes: ClassValue[]): SlotFn {
+  const merged = cn(classes);
+  return (slotProps: ClassProps = {}) =>
+    given(slotProps.class) || given(slotProps.className) ? cn(classes, slotProps.class, slotProps.className) : merged;
+}
+
+type AxisKeys = { readonly axis: string; readonly keys: readonly string[] };
+
+const NOT_A_KEY = -1;
+const EXTRA_DIGITS = 3; // no value, true, false
+
+/** 0 no value, 1..n a key, n+1/n+2 true/false: compounds tell a boolean from its key string. */
+function digitOf(value: unknown, keys: readonly string[]): number {
+  if (value === undefined) {
+    return 0;
+  }
+  if (typeof value === "boolean") {
+    return keys.length + (value ? 1 : 2);
+  }
+  const index = typeof value === "string" ? keys.indexOf(value) : -1;
+  return index === -1 ? NOT_A_KEY : index + 1;
+}
+
+/** A number for the choice, one digit per axis; undefined when a value is not one of the recipe's keys. */
+function memoKey(
+  axes: readonly AxisKeys[],
+  defaults: Readonly<Record<string, unknown>>,
+  props: Readonly<Record<string, unknown>>,
+): number | undefined {
+  let key = 0;
+  for (const { axis, keys } of axes) {
+    const digit = digitOf(props[axis] ?? defaults[axis], keys);
+    if (digit === NOT_A_KEY) {
+      return undefined;
+    }
+    key = key * (keys.length + EXTRA_DIGITS) + digit;
+  }
+  return key;
+}
+
 export function variants<
   const Variants extends VariantMap = Record<string, never>,
   const Slots extends SlotClasses | undefined = undefined,
@@ -75,18 +118,39 @@ export function variants<
     compound: options.compoundVariants ?? [],
   };
   const { slots } = options;
-  const call = (props: Readonly<Record<string, unknown>> & ClassProps = {}): unknown => {
-    if (slots === undefined) {
-      return cn(settings.base, classesFor(settings, props, "base"), props.class, props.className);
-    }
-    const all: SlotClasses = { base: settings.base, ...slots };
-    return Object.fromEntries(
-      Object.entries(all).map(([slot, classes]) => [
-        slot,
-        (slotProps: ClassProps = {}) =>
-          cn(classes, classesFor(settings, props, slot), slotProps.class, slotProps.className),
-      ]),
+  const all: SlotClasses = { base: settings.base, ...slots };
+  const axes: AxisKeys[] = Object.entries(settings.variants).map(([axis, values]) => ({
+    axis,
+    keys: Object.keys(values),
+  }));
+  // A compound on a prop that is not an axis would make the result depend on a prop outside the memo key.
+  const memoize = settings.compound.every((when) =>
+    Object.keys(when).every((key) => key === "class" || key === "className" || key in settings.variants),
+  );
+  // The slot functions per choice: the same choice gives the same classes, so tailwind-merge runs once per choice
+  // and not on every render (it was the top SSR cost). Only choices of the recipe's own keys are kept: the memo
+  // cannot grow past the number of key combinations.
+  const memo = new Map<number, Readonly<Record<string, SlotFn>>>();
+
+  const build = (props: Readonly<Record<string, unknown>>): Readonly<Record<string, SlotFn>> =>
+    Object.fromEntries(
+      Object.entries(all).map(([slot, classes]) => [slot, slotFn([classes, ...classesFor(settings, props, slot)])]),
     );
+  const slotFns = (props: Readonly<Record<string, unknown>>): Readonly<Record<string, SlotFn>> => {
+    const key = memoize ? memoKey(axes, settings.defaults, props) : undefined;
+    const cached = key === undefined ? undefined : memo.get(key);
+    if (cached !== undefined) {
+      return cached;
+    }
+    const fns = build(props);
+    if (key !== undefined) {
+      memo.set(key, fns);
+    }
+    return fns;
+  };
+  const call = (props: Readonly<Record<string, unknown>> & ClassProps = {}): unknown => {
+    const fns = slotFns(props);
+    return slots === undefined ? fns["base"]?.(props) : fns;
   };
   // The typed signature cannot be checked against the untyped body; recipe-classes.test.ts pins every output.
   /* oxlint-disable typescript/no-unsafe-type-assertion */

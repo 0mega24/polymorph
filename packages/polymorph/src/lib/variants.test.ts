@@ -24,6 +24,15 @@ test("boolean axes take true and false; compound classes match chosen and defaul
   expect(button({ size: "sm", block: true })).toBe("inline-flex gap-2 h-8 w-full px-2");
 });
 
+test("a value that is not a key of its axis adds no class for that axis, on every call", () => {
+  // A caller outside TypeScript can pass any value; the recipe must not reuse another choice's classes for it.
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  const loose = button as unknown as (props: { size: string }) => string;
+
+  expect(loose({ size: "xl" })).toBe("inline-flex gap-2");
+  expect(loose({ size: "xl" })).toBe("inline-flex gap-2");
+});
+
 test("className wins conflicts through cn", () => {
   expect(button({ className: "h-12" })).toBe("inline-flex gap-2 h-12");
 });
