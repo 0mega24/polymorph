@@ -58,3 +58,35 @@ export const RightToLeft: Story = {
     </PolymorphProvider>
   ),
 };
+
+export const Trend: Story = {
+  render: () => (
+    <div className="grid gap-2">
+      <div className="flex justify-between gap-2 text-sm">
+        <span id="trend-label">Disk</span>
+        <span className="text-muted-foreground tabular-nums">full in ~5 weeks</span>
+      </div>
+      <Meter
+        {...limits}
+        value={64}
+        aria-label={undefined}
+        aria-labelledby="trend-label"
+        aria-valuetext="64%, full in ~5 weeks"
+      />
+    </div>
+  ),
+};
+
+// The percentage is text too: the fill colour is never the only signal.
+export const Thresholds: Story = {
+  render: () => (
+    <div className="grid gap-3">
+      {[40, 82, 97].map((value) => (
+        <div key={value} className="grid gap-1">
+          <span className="text-sm tabular-nums">Disk {value}%</span>
+          <Meter low={75} high={90} optimum={0} max={100} value={value} aria-label={`Disk ${value}%`} />
+        </div>
+      ))}
+    </div>
+  ),
+};

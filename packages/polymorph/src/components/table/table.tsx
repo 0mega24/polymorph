@@ -10,7 +10,12 @@ export type TableProps = ComponentProps<"table"> & {
   stickyFirstColumn?: boolean;
   /** Keep the header row in view while the rows scroll; the table is then at most 70% of the screen high. */
   stickyHeader?: boolean;
+  /** Row density: `sm` is a compact table for monitoring lists. */
+  size?: "sm" | "md";
 };
+
+// Descendant selectors beat the cells' own padding (also on touch), so TableHead and TableCell stay unchanged.
+const SIZE_SM = "[&_th]:h-8 [&_td]:py-1";
 
 // Sticky cells need an opaque background, so they repeat the row's hover, selected and footer colours themselves.
 const STICKY_FIRST_COLUMN = [
@@ -37,6 +42,7 @@ export function Table(ownProps: TableProps): ReactElement {
     scrollLabel,
     stickyFirstColumn = false,
     stickyHeader = false,
+    size = "md",
     ...props
   } = getDefaults("Table", ownProps);
   return (
@@ -53,7 +59,11 @@ export function Table(ownProps: TableProps): ReactElement {
         stickyHeader && STICKY_HEADER,
       )}
     >
-      <table data-slot="table" className={cn("w-full caption-bottom text-sm", className)} {...props} />
+      <table
+        data-slot="table"
+        className={cn("w-full caption-bottom text-sm", size === "sm" && SIZE_SM, className)}
+        {...props}
+      />
     </section>
   );
 }

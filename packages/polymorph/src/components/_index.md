@@ -89,7 +89,7 @@ starts with `"use client"`.
 | steps | none | server-safe | 2067 | [story](../../../../apps/docs/stories/steps.stories.tsx) |
 | switch | Switch | client | 6220 | [story](../../../../apps/docs/stories/switch.stories.tsx) |
 | switcher | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/switcher.stories.tsx) |
-| table | none | server-safe | 1258 | [story](../../../../apps/docs/stories/table.stories.tsx) |
+| table | none | server-safe | 1296 | [story](../../../../apps/docs/stories/table.stories.tsx) |
 | tabs | Tabs | client | 11331 | [story](../../../../apps/docs/stories/tabs.stories.tsx) |
 | tag | none | server-safe | 2055 | [story](../../../../apps/docs/stories/tag.stories.tsx) |
 | tags-input | none | client | 3645 | [story](../../../../apps/docs/stories/tags-input.stories.tsx) |
