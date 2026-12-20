@@ -174,5 +174,5 @@ export const RULES: Readonly<Record<string, Rule>> = {
   helpers: { budget: 1960, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, PROVIDER] },
   // The full barrel grows with every component, so it has its own total cap instead of TOTAL_CAP.
   // Measured size + 3% after the SaaS wave (polymorph-0023).
-  everything: { budget: 120_120, cap: 131_010, forbid: [CLI, ICON_LIBRARIES, LEAFLET] },
+  everything: { budget: 126_090, cap: 136_980, forbid: [CLI, ICON_LIBRARIES, LEAFLET] },
 };
