@@ -25,6 +25,12 @@ const config: StorybookConfig = {
             replacement: fileURLToPath(new URL("../../../packages/polymorph/src/icons/adapters/$1", import.meta.url)),
           },
           {
+            find: /^@omega24\/polymorph\/map-frame$/u,
+            replacement: fileURLToPath(
+              new URL("../../../packages/polymorph/src/components/map-frame/map-frame.tsx", import.meta.url),
+            ),
+          },
+          {
             find: /^@omega24\/polymorph\/preset$/u,
             replacement: fileURLToPath(new URL("../../../packages/polymorph/src/preset/index.ts", import.meta.url)),
           },

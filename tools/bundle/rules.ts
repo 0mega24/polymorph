@@ -17,6 +17,8 @@ const ICON_LIBRARIES = /node_modules\/(?:lucide-react|@tabler|@phosphor-icons|@h
 // Radix is one umbrella package; only these small utilities may come along with Button/Provider.
 const RADIX_EXCEPT_SLOT = /@radix-ui\/react-(?!slot|compose-refs|direction|primitive)/u;
 const RADIX = /@radix-ui\//u;
+// Only the map-frame entry may bundle Leaflet (the app's optional peer).
+const LEAFLET = /node_modules\/leaflet\//u;
 const TAILWIND_VARIANTS = /tailwind-variants/u;
 const PROVIDER = /polymorph\/dist\/provider\//u;
 // The defaults and icon contexts: server-safe parts read app-wide defaults and icons without them.
@@ -58,6 +60,8 @@ export const RULES: Readonly<Record<string, Rule>> = {
     budget: 3260,
     forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX],
   },
+  // includes Leaflet 1.9 (the app's optional peer), about 50 KB, measured 50 684 B + 3 %
+  "map-frame": { budget: 52_210, cap: 62_730, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX] },
   toggle: { budget: 5160, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   "toggle-group": { budget: 11_590, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
   "button-group": { budget: 4520, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES] },
@@ -166,5 +170,5 @@ export const RULES: Readonly<Record<string, Rule>> = {
   helpers: { budget: 1960, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, PROVIDER] },
   // The full barrel grows with every component, so it has its own total cap instead of TOTAL_CAP.
   // Measured size + 3% after the SaaS wave (polymorph-0023).
-  everything: { budget: 120_120, cap: 131_010, forbid: [CLI, ICON_LIBRARIES] },
+  everything: { budget: 120_120, cap: 131_010, forbid: [CLI, ICON_LIBRARIES, LEAFLET] },
 };
