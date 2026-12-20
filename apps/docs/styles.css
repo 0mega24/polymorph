@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "@omega24/polymorph/theme.css";
+/* The MapFrame stories need Leaflet's own layout CSS (an app imports it once). */
+@import "leaflet/dist/leaflet.css";
 
 /* In the workspace the package's classes live in src, not dist. */
 @source "../../packages/polymorph/src";

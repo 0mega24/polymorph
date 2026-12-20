@@ -98,6 +98,70 @@ export function StatCards() {
 Source: [stats.tsx](../apps/sandbox/src/screens/dashboard/stats.tsx). The source computes the numbers from the
 demo task list. Story: Atlas dashboard in [demo-app.stories.tsx](../apps/docs/stories/demo-app.stories.tsx).
 
+## Map with dark base tiles
+
+Use it to put a Leaflet map (`MapFrame`) on a dashboard. One rule fits every palette: the base tiles go grey and
+slightly see-through, so the `background` colour of the map shows through and the palette tints them. No setup for
+each tile provider.
+
+```tsx
+"use client";
+
+import { MapFrame, MapFrameOverlay } from "@omega24/polymorph/map-frame";
+import type { Layer } from "leaflet";
+
+import "leaflet/dist/leaflet.css";
+import { useEffect, useState } from "react";
+
+export function RadarMap() {
+  // Leaflet reads `window` when it loads, and a layer lives on one map only: so each map makes its own layers in an effect.
+  const [layers, setLayers] = useState<Layer[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    void import("leaflet").then(({ TileLayer }) => {
+      if (cancelled) {
+        return;
+      }
+      const base = new TileLayer("https://tile.example.com/{z}/{x}/{y}.png", {
+        attribution: "© the tile provider",
+        className: "grayscale dark:brightness-90 dark:contrast-75 dark:invert",
+        opacity: 0.8,
+      });
+      const radar = new TileLayer("https://radar.example.com/{z}/{x}/{y}.png", { opacity: 0.7 });
+      setLayers([base, radar]);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return (
+    <MapFrame
+      label="Rain radar"
+      center={[52.52, 13.4]}
+      zoom={7}
+      layers={layers}
+      unlockLabel="Unlock to pan"
+      lockLabel="Lock map"
+    >
+      <MapFrameOverlay corner="top-end">Data as of 21:40</MapFrameOverlay>
+    </MapFrame>
+  );
+}
+```
+
+- Leaflet is the app's own dependency (`leaflet ^1.9.4`, optional peer). TypeScript apps also need `@types/leaflet`.
+  Import `leaflet/dist/leaflet.css` once.
+- The filter makes the tiles grey; in dark mode it also lowers contrast and inverts them. `opacity: 0.8` lets the
+  `background` of the map show through, which tints the grey tiles with the palette. Radar and other data layers do
+  not get the `className`, so they keep their colours.
+- A blend mode on the tile pane does not work: Leaflet's panes are separate stacking groups, so the blend sees no
+  backdrop. Opacity does not depend on that.
+- The map is as light or dark as the palette's `background`, so a near-black palette gives a near-black map. Radar
+  colours need enough contrast against that grey map.
+- `MapFrame` themes the attribution, popups and the map background with tokens; the lock button and overlays are
+  Polymorph parts.
+
 ## Confirm a destructive action
 
 Use it before an action that cannot be undone. The dialog is a bottom sheet on phones and a modal on desktop.

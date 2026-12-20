@@ -2,7 +2,14 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     "packages/polymorph": {
-      "entry": ["src/index.ts", "src/preset/index.ts", "src/icons/adapters/*.ts", "src/cli/index.ts", "scripts/*.ts"],
+      "entry": [
+        "src/index.ts",
+        "src/preset/index.ts",
+        "src/components/map-frame/map-frame.tsx",
+        "src/icons/adapters/*.ts",
+        "src/cli/index.ts",
+        "scripts/*.ts"
+      ],
       "project": ["src/**/*.{ts,tsx}", "scripts/**/*.ts"],
       "ignoreDependencies": ["tailwindcss"]
     },
