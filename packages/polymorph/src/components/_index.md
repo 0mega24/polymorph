@@ -7,15 +7,15 @@ starts with `"use client"`.
 | Group | Radix primitive | Client or server | Gzip (B) | Story |
 | --- | --- | --- | --- | --- |
 | accordion | Accordion | client | 11237 | [story](../../../../apps/docs/stories/accordion.stories.tsx) |
-| alert | none | server-safe | 1288 | [story](../../../../apps/docs/stories/alert.stories.tsx) |
-| alert-dialog | AlertDialog | client | 18154 | [story](../../../../apps/docs/stories/alert-dialog.stories.tsx) |
-| app-shell | none | server-safe | 2525 | [story](../../../../apps/docs/stories/app-shell.stories.tsx) |
+| alert | none | server-safe | 1604 | [story](../../../../apps/docs/stories/alert.stories.tsx) |
+| alert-dialog | AlertDialog | client | 18431 | [story](../../../../apps/docs/stories/alert-dialog.stories.tsx) |
+| app-shell | none | server-safe | 2841 | [story](../../../../apps/docs/stories/app-shell.stories.tsx) |
 | aspect-ratio | none | server-safe | 613 | [story](../../../../apps/docs/stories/aspect-ratio.stories.tsx) |
 | avatar | Avatar | client | 4169 | [story](../../../../apps/docs/stories/avatar.stories.tsx) |
-| badge | none | server-safe | 2150 | [story](../../../../apps/docs/stories/badge.stories.tsx) |
+| badge | none | server-safe | 2458 | [story](../../../../apps/docs/stories/badge.stories.tsx) |
 | breadcrumb | none | server-safe | 2158 | [story](../../../../apps/docs/stories/breadcrumb.stories.tsx) |
-| button | none | server-safe | 2160 | [story](../../../../apps/docs/stories/button.stories.tsx) |
-| button-group | Separator | client | 4102 | [story](../../../../apps/docs/stories/button-group.stories.tsx) |
+| button | none | server-safe | 2467 | [story](../../../../apps/docs/stories/button.stories.tsx) |
+| button-group | Separator | client | 4401 | [story](../../../../apps/docs/stories/button-group.stories.tsx) |
 | calendar | none | client | 4274 | [story](../../../../apps/docs/stories/calendar.stories.tsx) |
 | card | none | server-safe | 1095 | [story](../../../../apps/docs/stories/card.stories.tsx) |
 | center | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/center.stories.tsx) |
@@ -23,45 +23,45 @@ starts with `"use client"`.
 | cluster | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cluster.stories.tsx) |
 | code-block | none | server-safe | 642 | [story](../../../../apps/docs/stories/code-block.stories.tsx) |
 | collapsible | Collapsible | client | — | [story](../../../../apps/docs/stories/collapsible.stories.tsx) |
-| color-input | none | client | 2750 | [story](../../../../apps/docs/stories/color-input.stories.tsx) |
-| combobox | none | client | 31080 | [story](../../../../apps/docs/stories/combobox.stories.tsx) |
-| command | none | client | 21102 | [story](../../../../apps/docs/stories/command.stories.tsx) |
+| color-input | none | client | 3065 | [story](../../../../apps/docs/stories/color-input.stories.tsx) |
+| combobox | none | client | 31351 | [story](../../../../apps/docs/stories/combobox.stories.tsx) |
+| command | none | client | 22028 | [story](../../../../apps/docs/stories/command.stories.tsx) |
 | container | none | server-safe | 447 | [story](../../../../apps/docs/stories/container.stories.tsx) |
-| context-menu | ContextMenu | client | 34817 | [story](../../../../apps/docs/stories/context-menu.stories.tsx) |
-| copy-button | none | client | 2940 | [story](../../../../apps/docs/stories/copy-button.stories.tsx) |
+| context-menu | ContextMenu | client | 35083 | [story](../../../../apps/docs/stories/context-menu.stories.tsx) |
+| copy-button | none | client | 3238 | [story](../../../../apps/docs/stories/copy-button.stories.tsx) |
 | cover | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cover.stories.tsx) |
-| date-picker | none | client | 32827 | [story](../../../../apps/docs/stories/date-picker.stories.tsx) |
+| date-picker | none | client | 33127 | [story](../../../../apps/docs/stories/date-picker.stories.tsx) |
 | dated-list | none | server-safe | 1753 | [story](../../../../apps/docs/stories/dated-list.stories.tsx) |
 | description-list | none | server-safe | 784 | [story](../../../../apps/docs/stories/description-list.stories.tsx) |
-| dialog | Dialog | client | 17882 | [story](../../../../apps/docs/stories/dialog.stories.tsx) |
+| dialog | Dialog | client | 18133 | [story](../../../../apps/docs/stories/dialog.stories.tsx) |
 | drag-handle | Dialog | client | 4898 | [story](../../../../apps/docs/stories/drag-handle.stories.tsx) |
-| dropdown-menu | DropdownMenu | client | 34755 | [story](../../../../apps/docs/stories/dropdown-menu.stories.tsx) |
-| empty | none | server-safe | 1378 | [story](../../../../apps/docs/stories/empty.stories.tsx) |
+| dropdown-menu | DropdownMenu | client | 35020 | [story](../../../../apps/docs/stories/dropdown-menu.stories.tsx) |
+| empty | none | server-safe | 1697 | [story](../../../../apps/docs/stories/empty.stories.tsx) |
 | eyebrow | none | server-safe | 1381 | [story](../../../../apps/docs/stories/eyebrow.stories.tsx) |
-| field | none | server-safe | 2040 | [story](../../../../apps/docs/stories/field.stories.tsx) |
+| field | none | server-safe | 2349 | [story](../../../../apps/docs/stories/field.stories.tsx) |
 | file-drop | none | client | 1235 | [story](../../../../apps/docs/stories/file-drop.stories.tsx) |
 | frame | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/frame.stories.tsx) |
 | grid | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/grid.stories.tsx) |
-| heading | none | server-safe | 1849 | [story](../../../../apps/docs/stories/heading.stories.tsx) |
+| heading | none | server-safe | 2158 | [story](../../../../apps/docs/stories/heading.stories.tsx) |
 | heatmap-calendar | none | server-safe | 911 | [story](../../../../apps/docs/stories/heatmap-calendar.stories.tsx) |
 | input | none | server-safe | 814 | [story](../../../../apps/docs/stories/input.stories.tsx) |
-| input-group | none | client | 3425 | [story](../../../../apps/docs/stories/input-group.stories.tsx) |
-| item | none | server-safe | 2647 | [story](../../../../apps/docs/stories/item.stories.tsx) |
+| input-group | none | client | 3732 | [story](../../../../apps/docs/stories/input-group.stories.tsx) |
+| item | none | server-safe | 2960 | [story](../../../../apps/docs/stories/item.stories.tsx) |
 | kbd | none | server-safe | 710 | [story](../../../../apps/docs/stories/kbd.stories.tsx) |
 | label | none | server-safe | 595 | [story](../../../../apps/docs/stories/label.stories.tsx) |
 | meter | none | server-safe | 726 | [story](../../../../apps/docs/stories/meter.stories.tsx) |
-| month-view | none | server-safe | 3793 | [story](../../../../apps/docs/stories/month-view.stories.tsx) |
-| multi-select | none | client | 32282 | [story](../../../../apps/docs/stories/multi-select.stories.tsx) |
-| native-select | none | server-safe | 1717 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
-| number-input | none | client | 4121 | [story](../../../../apps/docs/stories/number-input.stories.tsx) |
-| ordered-list | none | client | 3417 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
+| month-view | none | server-safe | 4078 | [story](../../../../apps/docs/stories/month-view.stories.tsx) |
+| multi-select | none | client | 32046 | [story](../../../../apps/docs/stories/multi-select.stories.tsx) |
+| native-select | none | server-safe | 2034 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
+| number-input | none | client | 4428 | [story](../../../../apps/docs/stories/number-input.stories.tsx) |
+| ordered-list | none | client | 3731 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
 | otp-input | none | server-safe | 1210 | [story](../../../../apps/docs/stories/otp-input.stories.tsx) |
 | overlay | none | server-safe | — | — |
-| pagination | none | client | 3384 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
+| pagination | none | client | 3683 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
 | pane | none | server-safe | 714 | [story](../../../../apps/docs/stories/pane.stories.tsx) |
-| password-input | none | client | 4179 | [story](../../../../apps/docs/stories/password-input.stories.tsx) |
+| password-input | none | client | 4477 | [story](../../../../apps/docs/stories/password-input.stories.tsx) |
 | password-strength | none | server-safe | 759 | [story](../../../../apps/docs/stories/password-strength.stories.tsx) |
-| popover | Popover | client | 27612 | [story](../../../../apps/docs/stories/popover.stories.tsx) |
+| popover | Popover | client | 27887 | [story](../../../../apps/docs/stories/popover.stories.tsx) |
 | price | none | server-safe | 637 | [story](../../../../apps/docs/stories/price.stories.tsx) |
 | progress | none | server-safe | 870 | [story](../../../../apps/docs/stories/progress.stories.tsx) |
 | prose | none | server-safe | 890 | [story](../../../../apps/docs/stories/prose.stories.tsx) |
@@ -70,15 +70,15 @@ starts with `"use client"`.
 | reel | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/reel.stories.tsx) |
 | relative-time | none | server-safe | 853 | [story](../../../../apps/docs/stories/relative-time.stories.tsx) |
 | scroll-area | none | server-safe | 702 | [story](../../../../apps/docs/stories/scroll-area.stories.tsx) |
-| section | none | server-safe | 1356 | [story](../../../../apps/docs/stories/section.stories.tsx) |
+| section | none | server-safe | 1673 | [story](../../../../apps/docs/stories/section.stories.tsx) |
 | separator | none | server-safe | 626 | [story](../../../../apps/docs/stories/separator.stories.tsx) |
-| sheet | Dialog | client | 17895 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
+| sheet | Dialog | client | 18123 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
 | sidebar-layout | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/sidebar-layout.stories.tsx) |
 | site-footer | none | server-safe | 589 | [story](../../../../apps/docs/stories/site-footer.stories.tsx) |
-| site-header | none | client | 3061 | [story](../../../../apps/docs/stories/site-header.stories.tsx) |
+| site-header | none | client | 3365 | [story](../../../../apps/docs/stories/site-header.stories.tsx) |
 | skeleton | none | server-safe | 517 | [story](../../../../apps/docs/stories/skeleton.stories.tsx) |
 | slider | Slider | client | 12178 | [story](../../../../apps/docs/stories/slider.stories.tsx) |
-| sonner | Direction | client | 11573 (toaster entry) | [story](../../../../apps/docs/stories/sonner.stories.tsx) |
+| sonner | Direction | client | 11865 (toaster entry) | [story](../../../../apps/docs/stories/sonner.stories.tsx) |
 | sparkline | none | server-safe | 908 | [story](../../../../apps/docs/stories/sparkline.stories.tsx) |
 | spinner | none | server-safe | 857 | [story](../../../../apps/docs/stories/spinner.stories.tsx) |
 | splitter | none | client | 1894 | [story](../../../../apps/docs/stories/splitter.stories.tsx) |
@@ -90,11 +90,11 @@ starts with `"use client"`.
 | switcher | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/switcher.stories.tsx) |
 | table | none | server-safe | 1258 | [story](../../../../apps/docs/stories/table.stories.tsx) |
 | tabs | Tabs | client | 11331 | [story](../../../../apps/docs/stories/tabs.stories.tsx) |
-| tag | none | server-safe | 1743 | [story](../../../../apps/docs/stories/tag.stories.tsx) |
-| tags-input | none | client | 3353 | [story](../../../../apps/docs/stories/tags-input.stories.tsx) |
+| tag | none | server-safe | 2055 | [story](../../../../apps/docs/stories/tag.stories.tsx) |
+| tags-input | none | client | 3645 | [story](../../../../apps/docs/stories/tags-input.stories.tsx) |
 | textarea | none | server-safe | 778 | [story](../../../../apps/docs/stories/textarea.stories.tsx) |
 | tile-grid | none | server-safe | 632 | [story](../../../../apps/docs/stories/tile-grid.stories.tsx) |
-| toggle | Toggle | client | 4721 | [story](../../../../apps/docs/stories/toggle.stories.tsx) |
-| toggle-group | ToggleGroup | client | 11305 | [story](../../../../apps/docs/stories/toggle-group.stories.tsx) |
-| tooltip | Tooltip | client | 23788 | [story](../../../../apps/docs/stories/tooltip.stories.tsx) |
+| toggle | Toggle | client | 5007 | [story](../../../../apps/docs/stories/toggle.stories.tsx) |
+| toggle-group | ToggleGroup | client | 11561 | [story](../../../../apps/docs/stories/toggle-group.stories.tsx) |
+| tooltip | Tooltip | client | 24070 | [story](../../../../apps/docs/stories/tooltip.stories.tsx) |
 | tree | none | client | 2271 | [story](../../../../apps/docs/stories/tree.stories.tsx) |

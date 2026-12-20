@@ -115,10 +115,11 @@ type ListboxItem = {
   };
 };
 
-export function useListboxItem(text: string, disabled: boolean): ListboxItem {
-  const { filter, query, activeId, setActiveId } = useListboxContext();
+/** `query` is the text to match; it defaults to the query of the listbox (a Command item strips its `>` mode). */
+export function useListboxItem(text: string, disabled: boolean, query?: string): ListboxItem {
+  const { filter, query: contextQuery, activeId, setActiveId } = useListboxContext();
   const id = useId();
-  const hidden = filter && !text.toLowerCase().includes(query.trim().toLowerCase());
+  const hidden = filter && !text.toLowerCase().includes((query ?? contextQuery).trim().toLowerCase());
   const optionProps = {
     id,
     role: "option" as const,

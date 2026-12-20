@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { useState } from "react";
 import type { ReactElement } from "react";
 import { afterEach, expect, test, vi } from "vitest";
 
@@ -185,4 +186,109 @@ test("the shortcut calls preventDefault", () => {
   render(<Example shortcut="mod+k" />);
 
   expect(fireEvent.keyDown(document, { key: "k", ctrlKey: true })).toBe(false);
+});
+
+function Launcher(
+  props: Partial<CommandProps> & { onCopy?: () => void; onOpenChange?: (open: boolean) => void },
+): ReactElement {
+  const { onCopy, ...rest } = props;
+  return (
+    <Command open onOpenChange={vi.fn<(open: boolean) => void>()} label="Launcher" {...rest}>
+      <CommandInput placeholder="Search" />
+      <CommandList emptyText="Nothing.">
+        <CommandItem onSecondarySelect={onCopy ?? vi.fn<() => void>()} secondaryLabel="Copy URL">
+          Orders
+        </CommandItem>
+        <CommandItem>Invoices</CommandItem>
+        <CommandItem action>Restart webdb</CommandItem>
+        <CommandItem action>Wake nas</CommandItem>
+      </CommandList>
+    </Command>
+  );
+}
+
+function TypeToOpenHost(): ReactElement {
+  const [open, setOpen] = useState(false);
+  return <Launcher open={open} typeToOpen onOpenChange={setOpen} />;
+}
+
+test("typeToOpen opens the dialog with the key as the query", () => {
+  const onOpenChange = vi.fn<(open: boolean) => void>();
+  render(<Launcher open={false} typeToOpen onOpenChange={onOpenChange} />);
+
+  expect(fireEvent.keyDown(document.body, { key: "o" })).toBe(false);
+  expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
+});
+
+test("typeToOpen keeps the key as the query after the dialog opens", () => {
+  render(<TypeToOpenHost />);
+  fireEvent.keyDown(document.body, { key: "o" });
+
+  expect(input().value).toBe("o");
+});
+
+test("typeToOpen ignores an input, Ctrl, Space, a long key and a missing prop", () => {
+  const onOpenChange = vi.fn<(open: boolean) => void>();
+  const { rerender } = render(
+    <div>
+      <textarea aria-label="Notes" />
+      <Launcher open={false} typeToOpen onOpenChange={onOpenChange} />
+    </div>,
+  );
+  fireEvent.keyDown(screen.getByLabelText("Notes"), { key: "o" });
+  fireEvent.keyDown(document.body, { key: "o", ctrlKey: true });
+  fireEvent.keyDown(document.body, { key: " " });
+  fireEvent.keyDown(document.body, { key: "Enter" });
+
+  expect(onOpenChange).not.toHaveBeenCalled();
+
+  rerender(<Launcher open={false} onOpenChange={onOpenChange} />);
+  fireEvent.keyDown(document.body, { key: "o" });
+
+  expect(onOpenChange).not.toHaveBeenCalled();
+});
+
+test("normal mode hides action items and > shows only them, matching after the >", () => {
+  render(<Launcher />);
+
+  expect(names()).toStrictEqual(["OrdersTabCopy URL", "Invoices"]);
+
+  type(">");
+
+  expect(names()).toStrictEqual(["Restart webdb", "Wake nas"]);
+
+  type("> wake");
+
+  expect(names()).toStrictEqual(["Wake nas"]);
+});
+
+test("filter false leaves the modes to the app", () => {
+  render(<Launcher filter={false} />);
+  type(">");
+
+  expect(names()).toStrictEqual(["OrdersTabCopy URL", "Invoices", "Restart webdb", "Wake nas"]);
+});
+
+test("tab runs the secondary action of the active item and the hint shows only there", () => {
+  const onCopy = vi.fn<() => void>();
+  render(<Launcher onCopy={onCopy} />);
+
+  expect(screen.getByRole("option", { name: /Orders/u }).textContent).toBe("OrdersTabCopy URL");
+  expect(screen.getByText("Copy URL").closest("[role=option]")?.textContent).toContain("Orders");
+  expect(screen.getAllByText("Tab")).toHaveLength(1);
+
+  expect(fireEvent.keyDown(input(), { key: "Tab" })).toBe(false);
+  expect(onCopy).toHaveBeenCalledExactlyOnceWith();
+
+  fireEvent.keyDown(input(), { key: "Tab", shiftKey: true });
+
+  expect(onCopy).toHaveBeenCalledExactlyOnceWith();
+
+  key("ArrowDown");
+
+  expect(screen.queryByText("Copy URL")).toBeNull();
+
+  fireEvent.keyDown(input(), { key: "Tab" });
+
+  expect(onCopy).toHaveBeenCalledExactlyOnceWith();
 });
