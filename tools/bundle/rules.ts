@@ -156,7 +156,8 @@ export const RULES: Readonly<Record<string, Rule>> = {
   "code-block": { budget: 660, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   stat: { budget: 860, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   // domain, threshold, gaps and band (issue #61): the geometry module is the growth.
-  sparkline: { budget: 1730, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
+  // 1750: the finite checks for NaN and Infinity (D2 review).
+  sparkline: { budget: 1750, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   status: { budget: 900, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   "time-series": { budget: 4420, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   "tile-grid": { budget: 660, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, TAILWIND_VARIANTS] },
