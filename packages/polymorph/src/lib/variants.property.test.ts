@@ -80,8 +80,8 @@ function actual(s: Spec): string {
   return recipe({ ...byAxis(s.choice), class: s.cls, className: s.className });
 }
 
-test("classes come in the order base, axes, compounds, class, className, with defaults filling gaps", () => {
-  assert(
+test("classes come in the order base, axes, compounds, class, className, with defaults filling gaps", async () => {
+  await assert(
     property(spec, (s) => {
       expect(actual(s)).toBe(expected(s));
     }),

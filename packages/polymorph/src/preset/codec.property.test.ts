@@ -67,8 +67,8 @@ function encodeOff([field, value]: [Field, string | number]): void {
   expect(() => encode({ ...DEFAULT_CONFIG, [field.key]: value })).toThrow(RangeError);
 }
 
-test("every valid config round-trips, and its code is canonical", () => {
-  assert(
+test("every valid config round-trips, and its code is canonical", async () => {
+  await assert(
     property(validConfig, (config) => {
       const code = encode(config);
 
@@ -78,34 +78,34 @@ test("every valid config round-trips, and its code is canonical", () => {
   );
 });
 
-test("any string decodes to undefined or to a config that encodes and decodes to itself", () => {
-  assert(property(anyCode, decodesStably));
+test("any string decodes to undefined or to a config that encodes and decodes to itself", async () => {
+  await assert(property(anyCode, decodesStably));
 });
 
-test("an unknown version letter is rejected", () => {
-  assert(
+test("an unknown version letter is rejected", async () => {
+  await assert(
     property(otherVersion, base62Head, (version, digits) => {
       expect(decode(version + digits)).toBeUndefined();
     }),
   );
 });
 
-test("a character outside base62 is rejected", () => {
-  assert(
+test("a character outside base62 is rejected", async () => {
+  await assert(
     property(badCharCode, (code) => {
       expect(decode(code)).toBeUndefined();
     }),
   );
 });
 
-test("a number wider than the version's bit layout is rejected", () => {
-  assert(
+test("a number wider than the version's bit layout is rejected", async () => {
+  await assert(
     property(tooWide, (packed) => {
       expect(decode(`b${toBase62(packed)}`)).toBeUndefined();
     }),
   );
 });
 
-test("encode rejects a value off a range field's grid or outside a list field", () => {
-  assert(property(offValue, encodeOff));
+test("encode rejects a value off a range field's grid or outside a list field", async () => {
+  await assert(property(offValue, encodeOff));
 });
