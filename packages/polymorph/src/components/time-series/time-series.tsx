@@ -4,13 +4,23 @@ import { cn } from "../../lib/cn.ts";
 import { getDefaults } from "../../provider/component-defaults.ts";
 import { TimeSeriesCursor } from "./time-series-cursor.tsx";
 import { TimeSeriesLines } from "./time-series-lines.tsx";
-import { autoDomain, formatAge, lastValue, spreadLabels, timeTicks, xPercent, yPercent } from "./time-series-scale.ts";
+import {
+  autoDomain,
+  extent,
+  formatAge,
+  lastValue,
+  spreadLabels,
+  timeTicks,
+  xPercent,
+  yPercent,
+} from "./time-series-scale.ts";
 import type { Domain } from "./time-series-scale.ts";
 import { place, seriesFill } from "./time-series.styles.ts";
 
 export type TimeSeriesSeries = {
+  /** The name at the line end, in the readout and in the summary. */
   label: string;
-  /** One value for each time; `null` is a gap in the line. */
+  /** One value for each time; `null` (or `NaN`) is a gap in the line. */
   values: readonly (number | null)[];
 };
 
@@ -27,7 +37,7 @@ export type TimeSeriesProps = Omit<ComponentProps<"figure">, "children"> & {
   threshold?: number;
   /** The unit, for example `{ style: "percent" }` or `{ style: "unit", unit: "celsius" }`. */
   format?: Intl.NumberFormatOptions;
-  /** BCP 47 locale for numbers and dates. Default: the runtime's locale. */
+  /** BCP 47 locale for numbers and dates. Default: the runtime's locale. Set it when server and browser differ. */
   locale?: string;
   /** IANA time zone of the dates in the text (for example "UTC"). Set it when server and browser differ. */
   timeZone?: string;
@@ -105,6 +115,15 @@ function TimeAxis({ props }: Parts): ReactElement {
   );
 }
 
+/** "10–50%", or "50%" for one value (`formatRange` of equal ends gives "~50%"). */
+function rangeText(numbers: Intl.NumberFormat, values: readonly (number | null)[]): string {
+  const found = extent(values);
+  if (found === undefined) {
+    return "";
+  }
+  return found[0] === found[1] ? numbers.format(found[0]) : numbers.formatRange(...found);
+}
+
 function Summary({ props, numbers }: Parts): ReactElement {
   const [first] = props.times;
   const last = props.times.at(-1);
@@ -118,11 +137,13 @@ function Summary({ props, numbers }: Parts): ReactElement {
       {first === undefined || last === undefined ? null : <p>{dates.formatRange(first, last)}</p>}
       <ul>
         {props.series.map(({ label, values }, index) => {
-          const known = values.filter((value) => value !== null);
           const latest = lastValue(values);
-          const range = known.length === 0 ? "" : numbers.formatRange(Math.min(...known), Math.max(...known));
-          // oxlint-disable-next-line react/no-array-index-key -- a series has no identity but its place (its colour)
-          return <li key={index}>{[label, range, latest === undefined ? "" : numbers.format(latest)].join(", ")}</li>;
+          return (
+            // oxlint-disable-next-line react/no-array-index-key -- a series has no identity but its place (its colour)
+            <li key={index}>
+              {[label, rangeText(numbers, values), latest === undefined ? "" : numbers.format(latest)].join(", ")}
+            </li>
+          );
         })}
       </ul>
     </div>
@@ -144,8 +165,10 @@ export function TimeSeries(ownProps: TimeSeriesProps): ReactElement {
       series.map(({ values }) => values),
       threshold,
     );
+  // A threshold outside a fixed domain would sit on the edge at a false place: leave it out.
+  const limit = threshold !== undefined && threshold >= scale[0] && threshold <= scale[1] ? threshold : undefined;
   const parts = {
-    props: { label, times, series, domain: scale, threshold, locale, timeZone },
+    props: { label, times, series, domain: scale, locale, timeZone },
     numbers: new Intl.NumberFormat(locale, format),
   };
   return (
@@ -164,15 +187,15 @@ export function TimeSeries(ownProps: TimeSeriesProps): ReactElement {
         <span>{parts.numbers.format(scale[0])}</span>
       </div>
       <div data-slot="time-series-plot" className={PLOT}>
-        <TimeSeriesLines times={times} series={series} domain={scale} threshold={threshold} />
-        {threshold === undefined ? null : (
+        <TimeSeriesLines times={times} series={series} domain={scale} threshold={limit} />
+        {limit === undefined ? null : (
           <span
             aria-hidden="true"
             data-slot="time-series-threshold"
             className="absolute -translate-y-full bg-background/80 px-1 text-muted-foreground tabular-nums"
-            style={place(0, yPercent(threshold, scale))}
+            style={place(0, yPercent(limit, scale))}
           >
-            {parts.numbers.format(threshold)}
+            {parts.numbers.format(limit)}
           </span>
         )}
         <TimeSeriesCursor

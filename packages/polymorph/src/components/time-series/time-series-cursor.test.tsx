@@ -155,3 +155,17 @@ test("in right-to-left the arrows and the pointer swap", () => {
 
   expect(readout()).toContain("Out: 10");
 });
+
+test("the pointer leaving keeps the point while the slider has focus", () => {
+  const area = renderCursor();
+  act(() => {
+    area.focus();
+  });
+  press(area, "Home");
+  const before = readout();
+  act(() => {
+    fireEvent.pointerLeave(area);
+  });
+
+  expect(readout()).toBe(before);
+});

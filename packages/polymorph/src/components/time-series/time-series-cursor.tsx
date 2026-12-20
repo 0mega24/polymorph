@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { KeyboardEvent, PointerEvent, ReactElement } from "react";
 
 import { cn } from "../../lib/cn.ts";
-import { nearestIndex, xPercent, yPercent } from "./time-series-scale.ts";
+import { isValue, nearestIndex, xPercent, yPercent } from "./time-series-scale.ts";
 import type { Domain } from "./time-series-scale.ts";
 import { place, seriesFill } from "./time-series.styles.ts";
 
@@ -62,6 +62,12 @@ function useCursor(times: readonly number[]) {
     hide: () => {
       setIndex(null);
     },
+    // The pointer leaving keeps the point while the keyboard holds focus, so the next arrow steps from it.
+    leave: (event: PointerEvent<HTMLElement>) => {
+      if (event.currentTarget.ownerDocument.activeElement !== event.currentTarget) {
+        setIndex(null);
+      }
+    },
   };
 }
 
@@ -80,8 +86,8 @@ function useReading(props: TimeSeriesCursorProps, index: number | null) {
     return null;
   }
   const rows = series.flatMap(({ label, values }, position): Row[] => {
-    const value = values[index] ?? null;
-    return value === null ? [] : [{ label, position, value, text: `${label}: ${numbers.format(value)}` }];
+    const value = values[index];
+    return isValue(value) ? [{ label, position, value, text: `${label}: ${numbers.format(value)}` }] : [];
   });
   const x = xPercent(time, times[0] ?? 0, times.at(-1) ?? 0);
   const when = dates.format(time);
@@ -90,7 +96,7 @@ function useReading(props: TimeSeriesCursorProps, index: number | null) {
 
 /** The hover and keyboard layer over the drawing: a crosshair, a dot on each line and a readout for one point. */
 export function TimeSeriesCursor(props: TimeSeriesCursorProps): ReactElement {
-  const { index, pointerMove, keyDown, focusLast, hide } = useCursor(props.times);
+  const { index, pointerMove, keyDown, focusLast, hide, leave } = useCursor(props.times);
   const reading = useReading(props, index);
   return (
     <div
@@ -107,7 +113,7 @@ export function TimeSeriesCursor(props: TimeSeriesCursorProps): ReactElement {
       aria-valuetext={reading?.text}
       className="absolute inset-0 touch-pan-y rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
       onPointerMove={pointerMove}
-      onPointerLeave={hide}
+      onPointerLeave={leave}
       onKeyDown={keyDown}
       onFocus={focusLast}
       onBlur={hide}

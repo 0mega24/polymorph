@@ -121,3 +121,44 @@ test("the last value skips trailing nulls", () => {
   expect(lastValue([null])).toBeUndefined();
   expect(lastValue([])).toBeUndefined();
 });
+
+test("the auto domain of many values does not overflow the call stack", () => {
+  const many = Array.from({ length: 300_000 }, (_, index) => index % 7);
+
+  expect(autoDomain([many])).toStrictEqual([0, 6]);
+});
+
+test("a NaN or an Infinity is a gap, like null", () => {
+  expect(autoDomain([[1, Number.NaN, 3, Infinity]])).toStrictEqual([1, 3]);
+  expect(linePath([0, 1, 2], [0, Number.NaN, 1], [0, 1])).toBe("M0 100h0M100 0h0");
+  expect(lastValue([1, Number.NaN])).toBe(1);
+});
+
+test("ranges over 5 days and under 2 minutes still get 3 to 5 ticks across the whole range", () => {
+  for (const range of [30 * 24 * HOUR, 90 * 24 * HOUR, 30_000, 60_000]) {
+    const ticks = timeTicks([0, range]);
+
+    expect(ticks.length).toBeGreaterThanOrEqual(3);
+    expect(ticks.length).toBeLessThanOrEqual(5);
+    expect(ticks[0]).toBeLessThanOrEqual(range / 2);
+  }
+});
+
+test("ages of seconds and weeks", () => {
+  expect(formatAge(30_000, "en")).toBe("30 sec. ago");
+  expect(formatAge(14 * 24 * HOUR, "en")).toBe("2 wk. ago");
+});
+
+test("a fixed flat domain puts values in the middle", () => {
+  expect(yPercent(5, [5, 5])).toBe(50);
+});
+
+test("many labels share the height and stay inside the plot", () => {
+  const tops = spreadLabels(
+    Array.from({ length: 10 }, () => 50),
+    12,
+  );
+
+  expect(Math.min(...tops)).toBeGreaterThanOrEqual(0);
+  expect(Math.max(...tops)).toBeLessThanOrEqual(100);
+});

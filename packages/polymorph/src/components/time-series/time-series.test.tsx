@@ -155,3 +155,37 @@ test("two series with the same label both draw and label, with no key warning", 
   expect(container.querySelectorAll('[data-slot="time-series-line"]')).toHaveLength(2);
   expect(container.querySelectorAll('[data-slot="time-series-end-label"]')).toHaveLength(2);
 });
+
+test("a threshold outside a fixed domain draws no hairline and no signal copy", () => {
+  const { container } = chart({ threshold: 1.5 });
+
+  expect(container.querySelector('[data-slot="time-series-threshold"]')).toBeNull();
+  expect(container.querySelector('[data-slot="time-series-line-signal"]')).toBeNull();
+});
+
+test("a NaN value renders as a gap and the summary still reads", () => {
+  const { container } = chart({ series: [{ label: "CPU", values: [0.1, Number.NaN, 0.3, 0.4, 0.5] }] });
+
+  expect(container.querySelector('[data-slot="time-series-line"]')?.getAttribute("d")).not.toContain("NaN");
+  expect(container.querySelector('[data-slot="time-series-summary"] li')?.textContent).toMatch(
+    /^CPU, 10%\s?–\s?50%, 50%$/u,
+  );
+});
+
+test("a series with one value reads that value, not an approximate range", () => {
+  const { container } = chart({ series: [{ label: "CPU", values: [null, null, null, null, 0.5] }] });
+
+  expect(container.querySelector('[data-slot="time-series-summary"] li')?.textContent).toBe("CPU, 50%, 50%");
+});
+
+test("two charts on one page each clip with their own id", () => {
+  const { container } = render(
+    <>
+      <TimeSeries label="A" times={times} series={[cpu]} domain={[0, 1]} threshold={0.5} locale="en" timeZone="UTC" />
+      <TimeSeries label="B" times={times} series={[cpu]} domain={[0, 1]} threshold={0.5} locale="en" timeZone="UTC" />
+    </>,
+  );
+  const ids = [...container.querySelectorAll("clipPath")].map((clip) => clip.id);
+
+  expect(new Set(ids).size).toBe(2);
+});
