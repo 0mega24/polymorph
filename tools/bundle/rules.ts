@@ -126,6 +126,8 @@ export const RULES: Readonly<Record<string, Rule>> = {
     budget: 860,
     forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS, TAILWIND_VARIANTS],
   },
+  // Client part: holds a clock and reads the defaults context.
+  freshness: { budget: 1580, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, TAILWIND_VARIANTS] },
   // Sticky header (P34); named scroll region (P30).
   table: { budget: 1300, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   // Destructive variant from P31 (buttonVariants).

@@ -1,7 +1,8 @@
 # Recipes
 
-Four screens built from Polymorph parts. Each one comes from code in this repo. Imports come from
-`@omega24/polymorph`. The sources use small helpers of the demo app, so the code here is trimmed.
+Five recipes built from Polymorph parts. The first four screens come from code in this repo. Imports come from
+`@omega24/polymorph`. The sources use small helpers of the demo app, so the code here is trimmed. The last recipe has
+no source app in this repo: the Freshness stories show its UI part.
 
 ## Settings form
 
@@ -259,3 +260,100 @@ export function Shell() {
   make its content reachable another way on smaller screens.
 
 Source and story: [app-shell.stories.tsx](../apps/docs/stories/app-shell.stories.tsx).
+
+## Live data over server-sent events
+
+Use it for a widget that shows a value that a server pushes, and says how fresh the value is.
+
+```tsx
+// live.ts: one EventSource for the page.
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+type Listener = (delta: unknown) => void;
+type Connection = "open" | "reconnecting";
+
+const listeners = new Map<string, Set<Listener>>();
+const watchers = new Set<() => void>();
+let connection: Connection = "open"; // the first frame is fresh server data
+let source: EventSource | undefined;
+
+function setConnection(next: Connection) {
+  connection = next;
+  watchers.forEach((notify) => notify());
+}
+
+function connect() {
+  source = new EventSource("/events");
+  source.onopen = () => setConnection("open");
+  source.onerror = () => setConnection("reconnecting"); // EventSource reconnects by itself
+  source.onmessage = (event) => {
+    const { channel, delta } = JSON.parse(event.data);
+    listeners.get(channel)?.forEach((fn) => fn(delta));
+  };
+}
+
+export function subscribe(channel: string, fn: Listener) {
+  if (!source) {
+    connect();
+  }
+  const set = listeners.get(channel) ?? new Set();
+  listeners.set(channel, set.add(fn));
+  return () => void set.delete(fn);
+}
+
+function watch(notify: () => void) {
+  watchers.add(notify);
+  return () => void watchers.delete(notify);
+}
+
+export function useConnection(): Connection {
+  return useSyncExternalStore(
+    watch,
+    () => connection,
+    () => "open",
+  );
+}
+
+// The first frame comes from the page's server data, so nothing flashes.
+type Frame<T> = { value: T; updatedAt: string };
+
+export function useChannel<T>(channel: string, initial: Frame<T> | undefined, apply: (value: T, delta: any) => T) {
+  const [frame, setFrame] = useState(initial);
+  useEffect(
+    () =>
+      subscribe(channel, (delta) =>
+        setFrame((f) => f && { value: apply(f.value, delta), updatedAt: new Date().toISOString() }),
+      ),
+    [channel, apply],
+  );
+  return frame;
+}
+
+// Widget.tsx
+import { Freshness, Skeleton, Stat } from "@omega24/polymorph";
+
+const add = (total: number, delta: number) => total + delta;
+
+export function OnlineNow({ first }: { first?: { value: number; updatedAt: string } }) {
+  const frame = useChannel("online", first, add);
+  const connection = useConnection();
+  if (!frame) {
+    return <Skeleton className="h-16 w-40" />;
+  }
+  const stat = <Stat value={frame.value} label="Online now" />;
+  return (
+    <section>
+      <Freshness updatedAt={frame.updatedAt} connection={connection} staleAfter={60} />
+      {connection === "reconnecting" ? <Skeleton variant="stale">{stat}</Skeleton> : stat}
+    </section>
+  );
+}
+```
+
+- Send deltas, not full snapshots.
+- Send an `id:` with each event. The browser then resumes with `Last-Event-ID` after a reconnect.
+- Use one stream for each page, not for each widget. HTTP/1.1 allows 6 connections for each host.
+- Render the first frame on the server and pass it as `initial`.
+- `Skeleton` (loading) shows only when there is no first frame. `Skeleton variant="stale"` dims the last value while the stream reconnects.
+
+Story for the UI part: [freshness.stories.tsx](../apps/docs/stories/freshness.stories.tsx).

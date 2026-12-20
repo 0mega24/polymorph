@@ -41,6 +41,7 @@ starts with `"use client"`.
 | field | none | server-safe | 2349 | [story](../../../../apps/docs/stories/field.stories.tsx) |
 | file-drop | none | client | 1235 | [story](../../../../apps/docs/stories/file-drop.stories.tsx) |
 | frame | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/frame.stories.tsx) |
+| freshness | none | client | 1559 | [story](../../../../apps/docs/stories/freshness.stories.tsx) |
 | grid | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/grid.stories.tsx) |
 | heading | none | server-safe | 2158 | [story](../../../../apps/docs/stories/heading.stories.tsx) |
 | heatmap-calendar | none | server-safe | 911 | [story](../../../../apps/docs/stories/heatmap-calendar.stories.tsx) |

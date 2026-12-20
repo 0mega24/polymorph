@@ -373,6 +373,8 @@ export { Progress } from "./components/progress/progress.tsx";
 export type { ProgressProps } from "./components/progress/progress.tsx";
 export { RelativeTime } from "./components/relative-time/relative-time.tsx";
 export type { RelativeTimeProps } from "./components/relative-time/relative-time.tsx";
+export { Freshness } from "./components/freshness/freshness.tsx";
+export type { FreshnessLabels, FreshnessProps } from "./components/freshness/freshness.tsx";
 export {
   Table,
   TableBody,
