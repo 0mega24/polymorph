@@ -121,6 +121,7 @@ export const RULES: Readonly<Record<string, Rule>> = {
     forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, ICON_MAP, RADIX, CONTEXTS, TAILWIND_VARIANTS],
   },
   meter: { budget: 730, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS, TAILWIND_VARIANTS] },
+  "radial-meter": { budget: 1570, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   progress: { budget: 900, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   "relative-time": {
     budget: 860,
@@ -174,6 +175,6 @@ export const RULES: Readonly<Record<string, Rule>> = {
   // cn, variants and Slot: the public helpers to write your own part.
   helpers: { budget: 1960, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, PROVIDER] },
   // The full barrel grows with every component, so it has its own total cap instead of TOTAL_CAP.
-  // Measured size + 3% after the SaaS wave (polymorph-0023).
-  everything: { budget: 126_090, cap: 136_980, forbid: [CLI, ICON_LIBRARIES, LEAFLET] },
+  // Measured size + 3% after the SaaS wave (polymorph-0023); + 50 B for RadialMeter (polymorph-0026).
+  everything: { budget: 126_140, cap: 136_980, forbid: [CLI, ICON_LIBRARIES, LEAFLET] },
 };
