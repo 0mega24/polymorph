@@ -96,6 +96,7 @@ starts with `"use client"`.
 | tags-input | none | client | 3645 | [story](../../../../apps/docs/stories/tags-input.stories.tsx) |
 | textarea | none | server-safe | 778 | [story](../../../../apps/docs/stories/textarea.stories.tsx) |
 | tile-grid | none | server-safe | 632 | [story](../../../../apps/docs/stories/tile-grid.stories.tsx) |
+| time-series | none | client | 4363 | [story](../../../../apps/docs/stories/time-series.stories.tsx) |
 | toggle | Toggle | client | 5007 | [story](../../../../apps/docs/stories/toggle.stories.tsx) |
 | toggle-group | ToggleGroup | client | 11561 | [story](../../../../apps/docs/stories/toggle-group.stories.tsx) |
 | tooltip | Tooltip | client | 24070 | [story](../../../../apps/docs/stories/tooltip.stories.tsx) |
