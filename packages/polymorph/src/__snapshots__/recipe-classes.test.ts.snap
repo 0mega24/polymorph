@@ -2011,6 +2011,18 @@ exports[`sidebarLayoutVariants gives the same classes for every variant combinat
 }
 `;
 
+exports[`sparklineVariants gives the same classes for every variant combination 1`] = `
+{
+  "{"class":"extra","className":"p-0"}": "h-8 w-full max-w-60 text-foreground extra p-0",
+  "{"className":"extra p-0"}": "h-8 w-full max-w-60 text-foreground extra p-0",
+  "{"tone":"brand"}": "h-8 w-full max-w-60 text-brand",
+  "{"tone":"default"}": "h-8 w-full max-w-60 text-foreground",
+  "{"tone":"muted"}": "h-8 w-full max-w-60 text-muted-foreground",
+  "{"tone":"signal"}": "h-8 w-full max-w-60 text-signal",
+  "{}": "h-8 w-full max-w-60 text-foreground",
+}
+`;
+
 exports[`stackVariants gives the same classes for every variant combination 1`] = `
 {
   "{"class":"extra","className":"p-0"}": "flex flex-col gap-4 extra p-0",

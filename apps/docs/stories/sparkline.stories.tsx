@@ -26,3 +26,69 @@ export const RightToLeft: Story = {
     ),
   ],
 };
+
+const row = "flex flex-wrap items-center gap-6";
+const item = "flex items-center gap-2 text-sm whitespace-nowrap";
+
+export const Domain: Story = {
+  render: () => (
+    <div className={row}>
+      <span className={item}>
+        <Sparkline points={[20, 22, 21, 24, 23, 23]} domain={[0, 100]} label="CPU 23 percent" />
+        CPU 23%
+      </span>
+      <span className={item}>
+        <Sparkline points={[90, 93, 94, 96, 95, 95]} domain={[0, 100]} label="CPU 95 percent" />
+        CPU 95%
+      </span>
+    </div>
+  ),
+};
+
+export const Threshold: Story = {
+  render: () => (
+    <span className={item}>
+      <Sparkline
+        points={[40, 55, 72, 90, 85, 60, 95]}
+        domain={[0, 100]}
+        threshold={80}
+        label="Latency, above the limit twice"
+      />
+      Above the limit of 80 twice
+    </span>
+  ),
+};
+
+export const Tones: Story = {
+  render: () => (
+    <div className={row}>
+      {(["default", "brand", "signal", "muted"] as const).map((tone) => (
+        <span key={tone} className={item}>
+          <Sparkline points={[1, 3, 2, 5, 4, 7]} tone={tone} />
+          {tone}
+        </span>
+      ))}
+    </div>
+  ),
+};
+
+export const Gaps: Story = {
+  args: { points: [3, 4, 5, null, null, 6, null, 5, 7, 8], label: "Two missed stretches and one lone sample" },
+};
+
+export const Band: Story = {
+  args: {
+    points: [4, 5, 4, 6, 7, 6],
+    band: [
+      [2, 6],
+      [3, 8],
+      [2, 6],
+      [4, 9],
+      [5, 10],
+      [4, 8],
+    ],
+    label: "Average with min and max",
+  },
+};
+
+export const FullWidth: Story = { args: { className: "max-w-none" } };
