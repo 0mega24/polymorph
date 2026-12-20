@@ -1,0 +1,133 @@
+import {
+  Cluster,
+  Eyebrow,
+  Meter,
+  RelativeTime,
+  Sparkline,
+  Stat,
+  Status,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@omega24/polymorph";
+import type { ReactElement } from "react";
+
+import { NOW } from "./format.ts";
+import { BlockCard } from "./shared.tsx";
+
+// Fixed data: no timers or random numbers, so screenshots are stable.
+const STATS = [
+  {
+    label: "CPU",
+    value: "34%",
+    points: [30, 32, 28, 35, 41, 38, 33, 29, 31, 36, 42, 39, 34, 30, 28, 32, 37, 35, 33, 34],
+  },
+  {
+    label: "Memory",
+    value: "61%",
+    points: [55, 55, 56, 57, 58, 58, 59, 59, 60, 60, 60, 61, 61, 61, 62, 61, 61, 61, 61, 61],
+  },
+  {
+    label: "Temperature",
+    value: "52°C",
+    points: [48, 49, 49, 50, 51, 52, 53, 52, 51, 50, 51, 52, 53, 54, 53, 52, 52, 51, 52, 52],
+  },
+] as const;
+
+const SERVICES = [
+  { name: "nginx", state: "ok", word: "Running", ping: "4 ms" },
+  { name: "postgres", state: "ok", word: "Running", ping: "7 ms" },
+  { name: "mail", state: "down", word: "Down", ping: "timeout" },
+  { name: "backup", state: "off", word: "Stopped", ping: "-" },
+] as const;
+
+function Header(): ReactElement {
+  return (
+    <Cluster justify="between">
+      <Eyebrow>Host pve-01</Eyebrow>
+      <ToggleGroup type="single" defaultValue="1h" aria-label="Range">
+        {["5m", "1h", "24h"].map((range) => (
+          <ToggleGroupItem key={range} value={range}>
+            {range}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </Cluster>
+  );
+}
+
+function Stats(): ReactElement {
+  return (
+    <div className="grid grid-cols-3 gap-4">
+      {STATS.map(({ label, value, points }) => (
+        <Stat key={label} size="sm" label={label} value={value}>
+          <Sparkline points={[...points]} label={`${label}, last 20 samples`} />
+        </Stat>
+      ))}
+    </div>
+  );
+}
+
+function Disk(): ReactElement {
+  return (
+    <div className="grid gap-2">
+      <div className="flex justify-between gap-2 text-sm">
+        <span id="monitoring-disk">Disk</span>
+        <span className="text-muted-foreground tabular-nums">full in ~5 weeks</span>
+      </div>
+      <Meter
+        max={100}
+        low={75}
+        high={90}
+        optimum={0}
+        value={64}
+        aria-labelledby="monitoring-disk"
+        aria-valuetext="64%, full in ~5 weeks"
+      />
+    </div>
+  );
+}
+
+function Services(): ReactElement {
+  return (
+    <Table scrollLabel="Services" size="sm">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Service</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead className="text-end">Ping</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {SERVICES.map(({ name, state, word, ping }) => (
+          <TableRow key={name} className={state === "off" ? "text-muted-foreground" : undefined}>
+            <TableCell>{name}</TableCell>
+            <TableCell>
+              <Status state={state}>{word}</Status>
+            </TableCell>
+            <TableCell className="text-end tabular-nums">{ping}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
+export function MonitoringBlock(): ReactElement {
+  return (
+    <BlockCard title="Homelab" description="Hosts and services, live.">
+      <Header />
+      <Stats />
+      <Disk />
+      <Services />
+      <p className="text-xs text-muted-foreground">
+        Updated <RelativeTime date="2026-12-12T08:59:30Z" now={NOW} locale="en" />
+      </p>
+    </BlockCard>
+  );
+}
