@@ -32,7 +32,7 @@ Ruled out after review: neo-brutalism (too cartoony), Material 3 Expressive (loo
    - Design each width, do not just stretch or squeeze the page.
    - Lay out with container queries (`Section` is a container), so a block also works in a narrow column of a wide page.
    - At 412px: single column, 44px targets, the most important action reachable with the thumb.
-   - At 4K: the root font grows (up to 125%) and the wrap width keeps lines readable. Do not fill the extra width with more columns of text.
+   - At 4K: the root font grows (up to 125%) and the wrap width keeps lines readable. Do not fill the extra width with more columns of text. For a wall-mounted screen, see display mode in `docs/theming.md`.
 10. **Lists of dated things** (posts, work, changelog) are rows: date, title + one line, meta on the right. Use cards only when there is an image.
 11. **Tile grids** (metro) need equal-height content. If item lengths vary a lot, use a rule-topped grid (swiss, tufte) instead.
 

@@ -34,6 +34,7 @@ const EXPECTED: readonly (readonly [string, string | RegExp])[] = [
   ["pb-safe-4", "padding-bottom: max(calc(var(--spacing) * 4), env(safe-area-inset-bottom))"],
   ["hit-area", "width: max(100%, 44px)"],
   ["scrollbar-thin", "scrollbar-width: thin"],
+  ["pixel-shift", /:root\[data-display\]\s+\.pixel-shift\s*\{[^}]*animation: pm-pixel-shift/u],
   ["shadow-md", "calc(0.1 * var(--pm-shadow-strength))"],
   ["font-heading", "font-family: var(--pm-font-heading)"],
   ["rounded-lg", "border-radius: var(--radius)"],
@@ -45,7 +46,10 @@ test.each(EXPECTED)("%s compiles to the expected CSS", async (candidate, expecte
 
 // The default preset's primary colour shows the preset CSS is included.
 test.each([
-  "font-size: calc(clamp(100%, 75% + 0.2083vw, 125%) * var(--pm-font-scale, 1))",
+  "font-size: calc(clamp(100%, 75% + 0.2083vw, 125%) * var(--pm-font-scale, 1) * var(--pm-display-scale, 1))",
+  "--pm-display-scale: 1.5",
+  "filter: brightness(0.6)",
+  "@keyframes pm-pixel-shift",
   "color-scheme: light dark",
   "@media (prefers-reduced-motion: reduce)",
   "--primary: oklch(0.55 0.16 255)",
