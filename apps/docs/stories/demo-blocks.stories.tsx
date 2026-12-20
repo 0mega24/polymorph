@@ -8,6 +8,7 @@ import {
   ContentBlock,
   ContentEditorBlock,
   InvoiceBlock,
+  MonitoringBlock,
   OnboardingBlock,
   PlanBlock,
 } from "./blocks/admin.tsx";
@@ -84,6 +85,7 @@ export const Files: Story = {
     </main>
   ),
 };
+export const Monitoring: Story = solo(<MonitoringBlock />);
 export const TeamInvite: Story = solo(<InviteBlock />);
 export const AssignOrder: Story = solo(<AssignBlock />);
 
@@ -116,6 +118,7 @@ export const All: Story = {
       <ContentBlock />
       <ActivityBlock />
       <ContentEditorBlock />
+      <MonitoringBlock />
       <Toaster />
     </main>
   ),
