@@ -2025,6 +2025,20 @@ exports[`stackVariants gives the same classes for every variant combination 1`] 
 }
 `;
 
+exports[`statusVariants gives the same classes for every variant combination 1`] = `
+{
+  "{"class":"extra","className":"p-0"}": "size-[0.625em] shrink-0 rounded-full extra p-0",
+  "{"className":"extra p-0"}": "size-[0.625em] shrink-0 rounded-full extra p-0",
+  "{"state":"down"}": "size-[0.625em] shrink-0 rounded-full bg-signal",
+  "{"state":"off"}": "size-[0.625em] shrink-0 h-[0.125em] rounded-none bg-muted-foreground opacity-50",
+  "{"state":"ok"}": "size-[0.625em] shrink-0 rounded-full border-[0.125em] border-muted-foreground",
+  "{"state":"pending"}": "size-[0.625em] shrink-0 rounded-full border-[0.125em] border-muted-foreground bg-[radial-gradient(circle,var(--color-muted-foreground)_25%,transparent_30%)] animate-pm-pulse motion-reduce:animate-none",
+  "{"state":"unknown"}": "size-[0.625em] shrink-0 rounded-full border-[0.125em] border-muted-foreground border-dashed",
+  "{"state":"warn"}": "size-[0.625em] shrink-0 rounded-full border-[0.125em] border-signal bg-linear-to-t from-signal from-50% to-transparent to-50%",
+  "{}": "size-[0.625em] shrink-0 rounded-full",
+}
+`;
+
 exports[`switcherVariants gives the same classes for every variant combination 1`] = `
 {
   "{"class":"extra","className":"p-0"}": "flex flex-wrap *:min-w-0 *:grow *:basis-[calc((var(--switcher-threshold)_-_100%)_*_999)] [--switcher-threshold:var(--container-medium)] gap-4 extra p-0",

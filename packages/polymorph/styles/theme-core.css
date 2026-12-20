@@ -34,6 +34,13 @@
   --container-large: 75rem;
   --container-xlarge: 100rem;
   --container-wide: 150rem;
+  /* Status "pending" dot: dims by --pm-motion, so motion 0 (reduced motion) shows no change. */
+  --animate-pm-pulse: pm-pulse 2s ease-in-out infinite;
+  @keyframes pm-pulse {
+    50% {
+      opacity: calc(1 - 0.6 * var(--pm-motion, 1));
+    }
+  }
 }
 
 /* Preset variables → Tailwind utilities (bg-primary, rounded-lg, font-heading, …). */
