@@ -6,6 +6,7 @@ import {
   lastValue,
   linePath,
   nearestIndex,
+  niceTicks,
   spreadLabels,
   timeTicks,
   xPercent,
@@ -161,4 +162,42 @@ test("many labels share the height and stay inside the plot", () => {
 
   expect(Math.min(...tops)).toBeGreaterThanOrEqual(0);
   expect(Math.max(...tops)).toBeLessThanOrEqual(100);
+});
+
+test("nice ticks are round and even", () => {
+  expect(niceTicks([0, 1])).toStrictEqual([0, 0.25, 0.5, 0.75, 1]);
+  expect(niceTicks([0, 0.93])).toStrictEqual([0, 0.25, 0.5, 0.75, 1]);
+  expect(niceTicks([0, 340])).toStrictEqual([0, 100, 200, 300, 400]);
+  expect(niceTicks([0, 7])).toStrictEqual([0, 2, 4, 6, 8]);
+});
+
+test("a flat domain still gets ticks around it", () => {
+  const ticks = niceTicks([5, 5]);
+
+  expect(ticks.length).toBeGreaterThanOrEqual(3);
+  expect(ticks[0]).toBeLessThanOrEqual(5);
+  expect(ticks.at(-1)).toBeGreaterThanOrEqual(5);
+});
+
+test("nice ticks hold for many spans: 3 to 5, cover the domain, even steps", () => {
+  let seed = 7;
+  const random = (): number => {
+    seed = (seed * 16_807) % 2_147_483_647;
+    return seed / 2_147_483_647;
+  };
+  for (let run = 0; run < 500; run += 1) {
+    const low = (random() - 0.3) * 10 ** Math.floor(random() * 8 - 3);
+    const high = low + random() * 10 ** Math.floor(random() * 8 - 3);
+    const ticks = niceTicks([low, high]);
+    const steps = Array.from(
+      { length: ticks.length - 1 },
+      (_, index) => Number(ticks[index + 1]) - Number(ticks[index]),
+    );
+
+    expect(ticks.length).toBeGreaterThanOrEqual(3);
+    expect(ticks.length).toBeLessThanOrEqual(5);
+    expect(ticks[0]).toBeLessThanOrEqual(low);
+    expect(ticks.at(-1)).toBeGreaterThanOrEqual(high);
+    expect(Math.max(...steps) - Math.min(...steps)).toBeLessThan(Math.abs(Number(steps[0])) * 1e-6);
+  }
 });

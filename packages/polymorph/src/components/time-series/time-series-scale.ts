@@ -51,6 +51,25 @@ export function autoDomain(rows: readonly (readonly (number | null)[])[], thresh
   return low === high ? [low - 1, high + 1] : found;
 }
 
+// Each at most 2.5 times the one before. A start that is not on a step costs up to one more tick, hence the steps past 10.
+// oxlint-disable-next-line no-magic-numbers -- the round steps, in powers of ten
+const NICE_STEPS = [1, 2, 2.5, 5, 10, 20, 25, 50];
+const TEN = 10;
+// Absorbs float noise, so 0.3 / 0.1 does not count as a fourth step.
+const EPSILON = 1e-9;
+const PRECISION = 12;
+
+/** 3 to 5 evenly spaced round ticks (1, 2, 2.5 or 5 times a power of ten); the first at or below `low`, the last at or above `high`. */
+export function niceTicks([low, high]: Domain): number[] {
+  // A flat domain gets a span of 1.
+  const top = high > low ? high : low + 1;
+  const magnitude = TEN ** Math.floor(Math.log10((top - low) / (MAX_TICKS - 1)));
+  const countFor = (step: number): number => Math.ceil((top - Math.floor(low / step) * step) / step - EPSILON) + 1;
+  const step = NICE_STEPS.map((multiple) => multiple * magnitude).find((size) => countFor(size) <= MAX_TICKS) ?? 0;
+  const start = Math.floor(low / step) * step;
+  return Array.from({ length: countFor(step) }, (_, index) => Number((start + index * step).toPrecision(PRECISION)));
+}
+
 const MIDDLE = 50;
 const round = (value: number): number => Math.round(value * 100) / 100;
 
