@@ -287,6 +287,8 @@ export { sparklineVariants } from "./components/sparkline/sparkline.styles.ts";
 export { Status } from "./components/status/status.tsx";
 export type { StatusProps } from "./components/status/status.tsx";
 export { statusVariants } from "./components/status/status.styles.ts";
+export { TimeSeries } from "./components/time-series/time-series.tsx";
+export type { TimeSeriesProps, TimeSeriesSeries } from "./components/time-series/time-series.tsx";
 export { SiteHeader } from "./components/site-header/site-header.tsx";
 export type { SiteHeaderProps } from "./components/site-header/site-header.tsx";
 export { SiteHeaderSheetMenu } from "./components/site-header/site-header-sheet.tsx";

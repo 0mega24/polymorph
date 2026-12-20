@@ -158,6 +158,7 @@ export const RULES: Readonly<Record<string, Rule>> = {
   // domain, threshold, gaps and band (issue #61): the geometry module is the growth.
   sparkline: { budget: 1730, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   status: { budget: 900, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
+  "time-series": { budget: 4420, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, RADIX, CONTEXTS] },
   "tile-grid": { budget: 660, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, TAILWIND_VARIANTS] },
   rating: { budget: 1020, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
   price: { budget: 660, forbid: [ANY_PRESET, ADAPTERS, CLI, ICON_LIBRARIES, CONTEXTS] },
