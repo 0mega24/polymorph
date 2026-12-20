@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import type { ComponentProps, ReactElement } from "react";
 
 import { useListboxContext, useListboxItem, useListboxSync } from "../../hooks/use-listbox.ts";
@@ -82,16 +83,68 @@ export function CommandList(ownProps: CommandListProps): ReactElement {
   );
 }
 
-export type CommandItemProps = Omit<ComponentProps<"div">, "role" | "id"> & {
-  /** The text the query matches; defaults to the children when they are a string. Set it with `asChild`. */
-  textValue?: string | undefined;
-  disabled?: boolean | undefined;
-  onSelect?: (() => void) | undefined;
-  /** Shortcut hint at the end, e.g. `["Ctrl", "N"]`. */
-  keys?: readonly string[] | undefined;
-  /** Render the item on the child (a link) instead of a `<div>`. */
-  asChild?: boolean | undefined;
-};
+type SecondaryProps =
+  | { onSecondarySelect?: undefined; secondaryLabel?: undefined }
+  | {
+      /** Runs on Tab while the item is active. */
+      onSecondarySelect: () => void;
+      /** The hint next to the Tab key, e.g. "Copy URL". */
+      secondaryLabel: string;
+    };
+
+export type CommandItemProps = Omit<ComponentProps<"div">, "role" | "id"> &
+  SecondaryProps & {
+    /** The text the query matches; defaults to the children when they are a string. Set it with `asChild`. */
+    textValue?: string | undefined;
+    disabled?: boolean | undefined;
+    onSelect?: (() => void) | undefined;
+    /** Shortcut hint at the end, e.g. `["Ctrl", "N"]`. */
+    keys?: readonly string[] | undefined;
+    /** Render the item on the child (a link) instead of a `<div>`. */
+    asChild?: boolean | undefined;
+    /** An action item shows only when the query starts with `>`, and then matches the text after it. */
+    action?: boolean | undefined;
+  };
+
+// `>` switches the list to the action items and the match to the text after it. `mode` is undefined when the app
+// filters, so the app decides.
+function useActionMode(text: string, disabled: boolean, action: boolean): ReturnType<typeof useListboxItem> {
+  const { filter, query } = useListboxContext();
+  const trimmed = query.trimStart();
+  const mode = filter && trimmed.startsWith(">");
+  const item = useListboxItem(text, disabled, mode ? trimmed.slice(1) : query);
+  return { ...item, hidden: item.hidden || (filter && mode !== action) };
+}
+
+const TAB = "Tab";
+
+// On the document, while active: focus stays in the input, and a Tab there would move it away.
+function useSecondary(active: boolean, onSecondarySelect: (() => void) | undefined): void {
+  const handler = active ? onSecondarySelect : undefined;
+  useEffect(() => {
+    const run = (event: KeyboardEvent): void => {
+      if (event.key === TAB && !(event.shiftKey || event.ctrlKey || event.metaKey || event.altKey)) {
+        event.preventDefault();
+        handler?.();
+      }
+    };
+    if (handler) {
+      document.addEventListener("keydown", run);
+    }
+    return () => {
+      document.removeEventListener("keydown", run);
+    };
+  }, [handler]);
+}
+
+function SecondaryHint({ label }: { label: string | undefined }): ReactElement | null {
+  return label === undefined ? null : (
+    <span className="ms-auto flex items-center gap-1 text-xs text-muted-foreground">
+      <Kbd>{TAB}</Kbd>
+      {label}
+    </span>
+  );
+}
 
 export function CommandItem(ownProps: CommandItemProps): ReactElement | null {
   const {
@@ -101,11 +154,20 @@ export function CommandItem(ownProps: CommandItemProps): ReactElement | null {
     onSelect,
     keys,
     asChild = false,
+    action = false,
+    onSecondarySelect,
+    secondaryLabel,
     children,
     onClick,
     ...props
   } = useDefaults("CommandItem", ownProps);
-  const { hidden, optionProps } = useListboxItem(textValue ?? (typeof children === "string" ? children : ""), disabled);
+  const { hidden, optionProps } = useActionMode(
+    textValue ?? (typeof children === "string" ? children : ""),
+    disabled,
+    action,
+  );
+  const active = optionProps["data-active"];
+  useSecondary(active, onSecondarySelect);
   if (hidden) {
     return null;
   }
@@ -113,7 +175,7 @@ export function CommandItem(ownProps: CommandItemProps): ReactElement | null {
   return (
     <Comp
       data-slot="command-item"
-      aria-selected={optionProps["data-active"]}
+      aria-selected={active}
       className={listboxVariants().item({ className: cn("ps-2", className) })}
       onClick={(event: React.MouseEvent<HTMLDivElement>) => {
         onClick?.(event);
@@ -127,6 +189,7 @@ export function CommandItem(ownProps: CommandItemProps): ReactElement | null {
       role="option"
     >
       <Slottable>{children}</Slottable>
+      {active ? <SecondaryHint label={secondaryLabel} /> : null}
       {keys === undefined ? null : (
         <KbdGroup className="ms-auto">
           {keys.map((name) => (

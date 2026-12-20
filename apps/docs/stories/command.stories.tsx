@@ -52,6 +52,48 @@ function Palette({ open, onOpenChange, labels, container }: PaletteProps): React
   );
 }
 
+function LauncherExample(): ReactElement {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState("");
+  const close = (): void => {
+    setOpen(false);
+  };
+  return (
+    <InStory>
+      {(container) => (
+        <>
+          <p>Type anywhere to open the launcher. {copied === "" ? "" : `Copied ${copied}.`}</p>
+          <Command open={open} onOpenChange={setOpen} label="Launcher" typeToOpen container={container}>
+            <CommandInput placeholder="Search, or type > for actions" aria-label="Search" />
+            <CommandList emptyText="No command matches.">
+              {["Orders", "Customers"].map((name) => (
+                <CommandItem
+                  key={name}
+                  onSelect={close}
+                  onSecondarySelect={() => {
+                    setCopied(name);
+                  }}
+                  secondaryLabel="Copy URL"
+                >
+                  {name}
+                </CommandItem>
+              ))}
+              <CommandGroup label="Actions">
+                <CommandItem action onSelect={close}>
+                  Restart webdb
+                </CommandItem>
+                <CommandItem action onSelect={close}>
+                  Wake nas
+                </CommandItem>
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </>
+      )}
+    </InStory>
+  );
+}
+
 function Example({ labels = DESTINATIONS }: ExampleProps): ReactElement {
   const [open, setOpen] = useState(false);
   return (
@@ -82,6 +124,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const Launcher: Story = { render: () => <LauncherExample /> };
 
 export const LongContent: Story = {
   args: {

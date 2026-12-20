@@ -16,6 +16,8 @@ export type CommandProps = {
   label: string;
   /** A key combination that toggles it while this part is mounted, e.g. `"mod+k"` (Ctrl or Meta). */
   shortcut?: string | undefined;
+  /** Opens it when a printable key is typed outside a field; the key becomes the query. */
+  typeToOpen?: boolean | undefined;
   /** False when the app filters (async): read `onQueryChange` and pass only the matching items. Default true. */
   filter?: boolean | undefined;
   onQueryChange?: ((query: string) => void) | undefined;
@@ -23,6 +25,20 @@ export type CommandProps = {
   container?: HTMLElement | null | undefined;
   children?: ReactNode;
 };
+
+// Fields and overlays own their keys.
+const OWNED = 'input, textarea, select, [role="dialog"], [role="menu"], [role="listbox"], [role="grid"]';
+
+function isTypedKey(event: KeyboardEvent): boolean {
+  const { key, target } = event;
+  if (key.length !== 1 || key === " " || event.ctrlKey || event.metaKey || event.altKey) {
+    return false;
+  }
+  if (event.isComposing || event.defaultPrevented) {
+    return false;
+  }
+  return !(target instanceof HTMLElement && (target.isContentEditable || target.closest(OWNED) !== null));
+}
 
 /**
  * A command palette: a dialog with a search field over a list of items. It never closes by itself after a select:
@@ -34,24 +50,31 @@ export function Command(ownProps: CommandProps): ReactElement {
     onOpenChange,
     label,
     shortcut,
+    typeToOpen = false,
     filter = true,
     container,
     children,
     ...rest
   } = useDefaults<CommandProps & { className?: string }>("Command", ownProps);
   const listbox = useListbox(filter, rest.onQueryChange);
+  const { setQuery } = listbox;
   useEffect(() => {
     const toggle = (event: KeyboardEvent): void => {
       if (shortcut !== undefined && matchesShortcut(event, shortcut)) {
         event.preventDefault();
         onOpenChange(!open);
+      } else if (typeToOpen && !open && isTypedKey(event)) {
+        event.preventDefault();
+        // Batched with the open state, so the clear-when-closed effect never sees open false with this query.
+        setQuery(event.key);
+        onOpenChange(true);
       }
     };
     document.addEventListener("keydown", toggle);
     return () => {
       document.removeEventListener("keydown", toggle);
     };
-  }, [shortcut, open, onOpenChange]);
+  }, [shortcut, typeToOpen, open, onOpenChange, setQuery]);
   // The app can close it by state, so the query clears here and not in `onOpenChange`.
   useEffect(() => {
     if (!open && listbox.query !== "") {
