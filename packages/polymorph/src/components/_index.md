@@ -80,7 +80,7 @@ starts with `"use client"`.
 | skeleton | none | server-safe | 561 | [story](../../../../apps/docs/stories/skeleton.stories.tsx) |
 | slider | Slider | client | 12178 | [story](../../../../apps/docs/stories/slider.stories.tsx) |
 | sonner | Direction | client | 11865 (toaster entry) | [story](../../../../apps/docs/stories/sonner.stories.tsx) |
-| sparkline | none | server-safe | 908 | [story](../../../../apps/docs/stories/sparkline.stories.tsx) |
+| sparkline | none | server-safe | 1695 | [story](../../../../apps/docs/stories/sparkline.stories.tsx) |
 | spinner | none | server-safe | 857 | [story](../../../../apps/docs/stories/spinner.stories.tsx) |
 | splitter | none | client | 1894 | [story](../../../../apps/docs/stories/splitter.stories.tsx) |
 | stack | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/stack.stories.tsx) |

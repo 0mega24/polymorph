@@ -283,6 +283,7 @@ export { Stat } from "./components/stat/stat.tsx";
 export type { StatProps } from "./components/stat/stat.tsx";
 export { Sparkline } from "./components/sparkline/sparkline.tsx";
 export type { SparklineProps } from "./components/sparkline/sparkline.tsx";
+export { sparklineVariants } from "./components/sparkline/sparkline.styles.ts";
 export { Status } from "./components/status/status.tsx";
 export type { StatusProps } from "./components/status/status.tsx";
 export { statusVariants } from "./components/status/status.styles.ts";
