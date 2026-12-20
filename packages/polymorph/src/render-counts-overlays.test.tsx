@@ -39,10 +39,11 @@ test("dialog: open and close; the body renders once, on open", async () => {
     </Counted>,
   );
 
-  await expect(countsAfter(() => fireEvent.click(button("Edit")))).resolves.toStrictEqual({ dialog: 5, body: 1 });
+  // Radix 1.9 saves one render.
+  await expect(countsAfter(() => fireEvent.click(button("Edit")))).resolves.toStrictEqual({ dialog: 4, body: 1 });
   await expect(
     countsAfter(() => fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" })),
-  ).resolves.toStrictEqual({ dialog: 4 });
+  ).resolves.toStrictEqual({ dialog: 3 });
 });
 
 test("dropdown menu: open and close", async () => {
@@ -57,12 +58,13 @@ test("dropdown menu: open and close", async () => {
     </Counted>,
   );
 
+  // Radix 1.9 saves one render.
   await expect(countsAfter(() => fireEvent.keyDown(button("Options"), { key: "Enter" }))).resolves.toStrictEqual({
-    menu: 5,
+    menu: 4,
   });
   await expect(
     countsAfter(() => fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" })),
-  ).resolves.toStrictEqual({ menu: 4 });
+  ).resolves.toStrictEqual({ menu: 3 });
 });
 
 test("toaster: a toast renders the toaster only", async () => {
