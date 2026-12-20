@@ -13,6 +13,7 @@ starts with `"use client"`.
 | aspect-ratio | none | server-safe | 613 | [story](../../../../apps/docs/stories/aspect-ratio.stories.tsx) |
 | avatar | Avatar | client | 4355 | [story](../../../../apps/docs/stories/avatar.stories.tsx) |
 | badge | none | server-safe | 2455 | [story](../../../../apps/docs/stories/badge.stories.tsx) |
+| bar-chart | none | server-safe | 3416 | [story](../../../../apps/docs/stories/bar-chart.stories.tsx) |
 | breadcrumb | none | server-safe | 2158 | [story](../../../../apps/docs/stories/breadcrumb.stories.tsx) |
 | button | none | server-safe | 2468 | [story](../../../../apps/docs/stories/button.stories.tsx) |
 | button-group | Separator | client | 4586 | [story](../../../../apps/docs/stories/button-group.stories.tsx) |
