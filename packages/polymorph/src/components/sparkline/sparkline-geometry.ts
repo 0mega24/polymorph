@@ -30,11 +30,15 @@ export function crossing(a: Point, b: Point, y: number): Point {
   return [a[0] + ((y - a[1]) / (b[1] - a[1])) * (b[0] - a[0]), y];
 }
 
+// null, NaN and Infinity cannot be drawn: all are gaps, and none of them reaches the scale.
+const finite = (value: unknown): value is number => Number.isFinite(value);
+
 function runsOf<Item>(items: readonly (Item | null)[], project: (item: Item, index: number) => Point): Point[][] {
   const runs: Point[][] = [];
   let current: Point[] = [];
   for (const [index, item] of items.entries()) {
-    if (item === null) {
+    // A band range is a gap when either end is.
+    if (item === null || ![item].flat().every((value) => finite(value))) {
       current = [];
     } else {
       if (current.length === 0) {
@@ -71,11 +75,17 @@ function extent(data: SparklineData): Range {
   if (data.domain !== undefined) {
     return data.domain;
   }
+  let min = Number.POSITIVE_INFINITY;
+  let max = Number.NEGATIVE_INFINITY;
+  // A loop, not Math.min(...values): a spread passes each value as an argument and overflows on long series.
   // The threshold counts too, so its hairline is not clamped onto the highest point.
-  const values = [...data.points, ...(data.band ?? []).flat(), data.threshold ?? null].filter(
-    (value) => value !== null,
-  );
-  return [Math.min(...values), Math.max(...values)];
+  for (const value of [data.points, data.band, data.threshold].flat(2 /* the two ends of each band range */)) {
+    if (finite(value)) {
+      min = Math.min(min, value);
+      max = Math.max(max, value);
+    }
+  }
+  return [min, max];
 }
 
 function toPolygons(tops: readonly (readonly Point[])[], bottoms: readonly (readonly Point[])[]): Point[][] {
@@ -99,8 +109,8 @@ export function sparklineShapes(data: SparklineData): SparklineShapes {
   const band = data.band ?? [];
   const tops = runsOf(band, ([, high], index) => [x(index), y(high)]);
   const bottoms = runsOf(band, ([low], index) => [x(index), y(low)]);
-  const thresholdY = data.threshold === undefined ? undefined : y(data.threshold);
-  const last = typeof data.points.at(-1) === "number" ? runs.at(-1)?.at(-1) : undefined;
+  const thresholdY = finite(data.threshold) ? y(data.threshold) : undefined;
+  const last = finite(data.points.at(-1)) ? runs.at(-1)?.at(-1) : undefined;
   const lines = runs.filter((run) => run.length > 1);
   return {
     lines,
