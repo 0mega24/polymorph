@@ -1,4 +1,4 @@
-import { Skeleton } from "@omega24/polymorph";
+import { Skeleton, Stat } from "@omega24/polymorph";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
@@ -50,6 +50,21 @@ export const RightToLeft: Story = {
     <div dir="rtl" className="flex flex-col gap-2">
       <Skeleton {...args} className="h-4 w-48" />
       <Skeleton {...args} className="h-4 w-32" />
+    </div>
+  ),
+};
+
+export const Stale: Story = {
+  args: { variant: "stale" },
+  render: (args) => (
+    <div className="flex flex-wrap gap-8">
+      <div className="flex flex-col gap-1">
+        <Skeleton {...args}>
+          <Stat size="sm" value="1,284" label="Orders" />
+        </Skeleton>
+        <span className="text-sm">Stale: last update 3 min ago</span>
+      </div>
+      <Stat size="sm" value="97%" label="Uptime" />
     </div>
   ),
 };
