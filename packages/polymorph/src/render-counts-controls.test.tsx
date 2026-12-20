@@ -102,7 +102,8 @@ test("radio group: a selection", async () => {
     </Counted>,
   );
 
-  await expect(countsAfter(() => fireEvent.click(radio("Pro")))).resolves.toStrictEqual({ group: 4 });
+  // Radix 1.9 saves one render.
+  await expect(countsAfter(() => fireEvent.click(radio("Pro")))).resolves.toStrictEqual({ group: 3 });
 });
 
 test("slider: a key step is one commit", async () => {
