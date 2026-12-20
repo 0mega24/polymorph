@@ -90,16 +90,16 @@ function model(slot: Side, child: Side): Side {
   return out;
 }
 
-test("props merge by the documented rule for any mix of slot and child props", () => {
-  assert(
+test("props merge by the documented rule for any mix of slot and child props", async () => {
+  await assert(
     property(side, side, (slot, child) => {
       expect(merged(slot, child).props).toStrictEqual(model(slot, child));
     }),
   );
 });
 
-test("both handlers run with the event, the child's first, and the child's return value is kept", () => {
-  assert(
+test("both handlers run with the event, the child's first, and the child's return value is kept", async () => {
+  await assert(
     property(string(), anything(), (event, result) => {
       const calls: string[] = [];
       const slot = {

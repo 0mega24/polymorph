@@ -128,6 +128,7 @@ export function Splitter(ownProps: SplitterProps): ReactElement {
           // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an <hr> cannot take focus or hold the grip
           role="separator"
           data-slot="splitter-handle"
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the APG window splitter separator is focusable
           tabIndex={0}
           aria-orientation="vertical"
           aria-valuenow={size}

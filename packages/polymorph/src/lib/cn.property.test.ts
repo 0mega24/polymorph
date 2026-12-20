@@ -14,8 +14,8 @@ const token = oneof(
 );
 const noise = (text: string): (string | false | null | undefined)[] => [text, undefined, false, null, ""];
 
-test("unknown classes keep their order; falsy values and extra spaces drop out", () => {
-  assert(
+test("unknown classes keep their order; falsy values and extra spaces drop out", async () => {
+  await assert(
     property(uniqueArray(word, { maxLength: 6 }), (list) => {
       expect(cn(...list.flatMap((text) => noise(text)))).toBe(list.join(" "));
       expect(cn(` ${list.join("   ")} `)).toBe(list.join(" "));
@@ -23,8 +23,8 @@ test("unknown classes keep their order; falsy values and extra spaces drop out",
   );
 });
 
-test("the later of two conflicting utilities wins, in any position", () => {
-  assert(
+test("the later of two conflicting utilities wins, in any position", async () => {
+  await assert(
     property(spacing, spacing, array(word, { maxLength: 3 }), (first, last, others) => {
       const out = cn(`p-${first}`, ...others, `p-${last}`).split(" ");
 
@@ -34,8 +34,8 @@ test("the later of two conflicting utilities wins, in any position", () => {
   );
 });
 
-test("cn is idempotent", () => {
-  assert(
+test("cn is idempotent", async () => {
+  await assert(
     property(array(token, { maxLength: 8 }), (tokens) => {
       const once = cn(...tokens);
 
