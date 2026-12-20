@@ -75,6 +75,8 @@ function actual(s: Spec): string {
     defaultVariants: byAxis(s.defaults),
     compoundVariants: s.compounds.map(({ when, cls }) => ({ ...byAxis(when), class: cls })),
   });
+  // A first call with the defaults fills the recipe's memo, so a memo key that misses an axis gives the wrong classes.
+  recipe({});
   return recipe({ ...byAxis(s.choice), class: s.cls, className: s.className });
 }
 
