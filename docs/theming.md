@@ -72,6 +72,42 @@ Storybook does this in its theme decorator: it passes the class to `ThemeScope` 
 
 To let users choose, set the class on `<html>` from your own toggle. Polymorph has no theme toggle.
 
+## Display mode (wallboards and TVs)
+
+Set `data-display` on `<html>` for a screen read from 3 m. Every size in Polymorph is in `rem`, and `rem` follows
+only the root font size, so the mode must sit on `<html>` (a `ThemeScope` is a `<div>` and cannot scale anything).
+
+```html
+<html data-display>
+```
+
+- The root font size is multiplied by `--pm-display-scale` (1.5 by default). Tune it with an inline style:
+  `<html data-display style="--pm-display-scale: 2">`.
+- At 1080p the root font is 24px at scale 1.5. `text-9xl` is then about 192px (a clock) and `text-6xl` about 90px
+  (key numbers). `Stat size="lg"` follows its container and reaches 144px at most.
+- Add the `pixel-shift` class to static parts (the clock, the header). It moves the element at most 2px on each axis
+  over about 10 minutes, only in display mode, to spread burn-in. It uses the `translate` property, so it does not
+  fight a `transform`. Reduced motion ends it, like all animations.
+- `data-display="night"` dims the page with `filter: brightness(0.6)`. The filter is on the root: on any other
+  element it would break `position: fixed`. Pair it with the `dark` class.
+
+Night schedule: a client snippet that checks once a minute.
+
+```ts
+function applyNight(from = 22, to = 6) {
+  const hour = new Date().getHours();
+  const night = hour >= from || hour < to;
+  const root = document.documentElement;
+  root.dataset.display = night ? "night" : "";
+  root.classList.toggle("dark", night);
+}
+applyNight();
+setInterval(applyNight, 60_000);
+```
+
+No hover-only information: nobody hovers a wall. Do not use `Tooltip` or `title` for anything the screen must
+show. Show it as text.
+
 ## Fonts
 
 `ThemeScope` and `applyPreset` do not load fonts. To load them:
