@@ -1,7 +1,9 @@
 // Installs the packed library into fresh Vite and Next.js apps the way the README says (pnpm, real registry
 // for everything else), runs `polymorph init`, type-checks and builds each app, then checks that
-// Polymorph's classes and preset colours reach the built CSS. Both apps run at the same time, and pnpm
-// links packages from the store the repo install already filled, so a warm run downloads almost nothing.
+// Polymorph's classes and preset colours reach the built CSS. A second Vite app uses the opt-in theme-core.css
+// with `@source` lines for its parts only, and must not get the classes of other parts. The apps run at the same
+// time, and pnpm links packages from the store the repo install already filled, so a warm run downloads almost
+// nothing.
 // Run after `pnpm build`: pnpm --filter smoke check
 import { spawn } from "node:child_process";
 import { once } from "node:events";
@@ -11,6 +13,8 @@ import path from "node:path";
 
 type App = {
   readonly name: string;
+  /** The templates/ folder, when it is not the name. */
+  readonly template?: string;
   readonly dependencies: readonly string[];
   readonly devDependencies: readonly string[];
   readonly scripts: readonly string[];
@@ -21,23 +25,39 @@ type App = {
     readonly present: readonly RegExp[];
     readonly absent: readonly RegExp[];
   };
+  /** Replaces the theme.css import that `init` wrote with theme-core.css and these `@source` lines (README). */
+  readonly scoped?: { readonly cssFile: string; readonly sources: readonly string[] };
+};
+
+const VITE: App = {
+  name: "vite",
+  dependencies: ["react", "react-dom"],
+  devDependencies: [
+    "vite",
+    "@vitejs/plugin-react",
+    "tailwindcss",
+    "@tailwindcss/vite",
+    "typescript",
+    "@types/react",
+    "@types/react-dom",
+  ],
+  scripts: ["typecheck", "build"],
+  cssDir: "dist/assets",
 };
 
 const APPS: readonly App[] = [
+  VITE,
   {
-    name: "vite",
-    dependencies: ["react", "react-dom"],
-    devDependencies: [
-      "vite",
-      "@vitejs/plugin-react",
-      "tailwindcss",
-      "@tailwindcss/vite",
-      "typescript",
-      "@types/react",
-      "@types/react-dom",
-    ],
-    scripts: ["typecheck", "build"],
-    cssDir: "dist/assets",
+    ...VITE,
+    name: "vite-scoped",
+    template: "vite",
+    scoped: {
+      cssFile: "src/index.css",
+      sources: [
+        "../node_modules/@omega24/polymorph/dist/icons",
+        "../node_modules/@omega24/polymorph/dist/components/{button,badge}",
+      ],
+    },
   },
   {
     name: "next",
@@ -75,6 +95,8 @@ const PRESET = "a64YZewDbzTCy";
 // What the built CSS must contain: a component class, a touch-screen rule, the preset's colours (Next.js
 // rewrites oklch() to hex/lab for its browser targets, so only the variable name is checked) and its font.
 const EXPECTED_CSS = [/\.bg-primary\b/u, /pointer:\s*coarse/u, /--primary:/u, /Inter Variable/u];
+// A class of the calendar, which no app renders: in the CSS only when Tailwind scans the whole package.
+const UNUSED_PART_CSS = /\.data-today\\:font-semibold/u;
 
 // Output is kept per app and printed when the app is done, so the two parallel logs do not mix.
 async function sh(cwd: string, command: string, args: readonly string[]): Promise<string> {
@@ -121,14 +143,33 @@ function clientManifestProblems(app: App, dir: string): string[] {
   ];
 }
 
+function scopeProblems(app: App, css: string): string[] {
+  const scansAll = UNUSED_PART_CSS.test(css);
+  if (app.scoped === undefined) {
+    return scansAll ? [] : [`${app.name}: built CSS is missing ${UNUSED_PART_CSS.source} (theme.css scans every part)`];
+  }
+  return scansAll ? [`${app.name}: built CSS has ${UNUSED_PART_CSS.source}, a part it does not scan`] : [];
+}
+
 async function checkApp(app: App, work: string, tarball: string): Promise<string[]> {
   const dir = path.join(work, app.name);
-  fs.cpSync(path.join(import.meta.dirname, "templates", app.name), dir, { recursive: true });
+  fs.cpSync(path.join(import.meta.dirname, "templates", app.template ?? app.name), dir, { recursive: true });
   const logs = [
     await sh(dir, "pnpm", ["add", "--prefer-offline", ...app.dependencies, tarball]),
     await sh(dir, "pnpm", ["add", "--prefer-offline", "--save-dev", ...app.devDependencies]),
     await sh(dir, "pnpm", ["exec", "polymorph", "init", "--preset", PRESET]),
   ];
+  if (app.scoped !== undefined) {
+    const file = path.join(dir, app.scoped.cssFile);
+    const lines = [
+      '@import "@omega24/polymorph/theme-core.css";',
+      ...app.scoped.sources.map((source) => `@source "${source}";`),
+    ];
+    fs.writeFileSync(
+      file,
+      fs.readFileSync(file, "utf8").replace('@import "@omega24/polymorph/theme.css";', lines.join("\n")),
+    );
+  }
   for (const script of app.scripts) {
     // oxlint-disable-next-line eslint/no-await-in-loop -- one app runs its scripts in order, as a user would
     logs.push(await sh(dir, "pnpm", ["run", script]));
@@ -142,6 +183,7 @@ async function checkApp(app: App, work: string, tarball: string): Promise<string
       (pattern) => `${app.name}: built CSS is missing ${pattern.source}`,
     ),
     ...clientManifestProblems(app, dir),
+    ...scopeProblems(app, css),
   ];
 }
 

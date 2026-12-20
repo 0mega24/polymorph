@@ -40,6 +40,7 @@
       "default": "./dist/index.js"
     },
     "./theme.css": "./styles/theme.css",
+    "./theme-core.css": "./styles/theme-core.css",
     "./preset": {
       "types": "./dist/preset/index.d.ts",
       "default": "./dist/preset/index.js"
