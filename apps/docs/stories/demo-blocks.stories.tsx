@@ -118,7 +118,7 @@ export const All: Story = {
       <ContentBlock />
       <ActivityBlock />
       <ContentEditorBlock />
-      <MonitoringBlock />
+      {/* No MonitoringBlock: All is at the 30 s presets limit; the solo Monitoring story keeps every check. */}
       <Toaster />
     </main>
   ),

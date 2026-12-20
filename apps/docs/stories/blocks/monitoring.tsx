@@ -2,7 +2,6 @@ import {
   Cluster,
   Eyebrow,
   Meter,
-  RelativeTime,
   Sparkline,
   Stat,
   Status,
@@ -17,7 +16,7 @@ import {
 } from "@omega24/polymorph";
 import type { ReactElement } from "react";
 
-import { NOW } from "./format.ts";
+import { HostHistory, Radar, Updated } from "./monitoring-live.tsx";
 import { BlockCard } from "./shared.tsx";
 
 // Fixed data: no timers or random numbers, so screenshots are stable.
@@ -25,19 +24,29 @@ const STATS = [
   {
     label: "CPU",
     value: "34%",
-    points: [30, 32, 28, 35, 41, 38, 33, 29, 31, 36, 42, 39, 34, 30, 28, 32, 37, 35, 33, 34],
+    points: [30, 32, 28, 35, 41, 38, 33, 29, null, 36, 42, 39, 34, 30, 28, 32, 37, 35, 33, 34],
+    domain: [0, 100],
   },
   {
     label: "Memory",
     value: "61%",
     points: [55, 55, 56, 57, 58, 58, 59, 59, 60, 60, 60, 61, 61, 61, 62, 61, 61, 61, 61, 61],
+    domain: [0, 100],
   },
   {
     label: "Temperature",
-    value: "52°C",
-    points: [48, 49, 49, 50, 51, 52, 53, 52, 51, 50, 51, 52, 53, 54, 53, 52, 52, 51, 52, 52],
+    value: "58°C",
+    points: [48, 49, 49, 50, 51, 52, 53, 52, 51, 50, 51, 52, 53, 54, 56, 58, 57, 56, 57, 58],
+    domain: [30, 70],
+    threshold: 55,
   },
-] as const;
+] as const satisfies readonly {
+  label: string;
+  value: string;
+  points: readonly (number | null)[];
+  domain: readonly [number, number];
+  threshold?: number;
+}[];
 
 const SERVICES = [
   { name: "nginx", state: "ok", word: "Running", ping: "4 ms" },
@@ -64,9 +73,9 @@ function Header(): ReactElement {
 function Stats(): ReactElement {
   return (
     <div className="grid grid-cols-3 gap-4">
-      {STATS.map(({ label, value, points }) => (
+      {STATS.map(({ label, value, ...line }) => (
         <Stat key={label} size="sm" label={label} value={value}>
-          <Sparkline points={[...points]} label={`${label}, last 20 samples`} />
+          <Sparkline {...line} label={`${label}, last 20 samples`} />
         </Stat>
       ))}
     </div>
@@ -123,11 +132,11 @@ export function MonitoringBlock(): ReactElement {
     <BlockCard title="Homelab" description="Hosts and services, live.">
       <Header />
       <Stats />
+      <HostHistory />
       <Disk />
       <Services />
-      <p className="text-xs text-muted-foreground">
-        Updated <RelativeTime date="2026-12-12T08:59:30Z" now={NOW} locale="en" />
-      </p>
+      <Radar />
+      <Updated />
     </BlockCard>
   );
 }
