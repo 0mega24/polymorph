@@ -3,7 +3,6 @@
 A pnpm monorepo that ships one npm package, `@omega24/polymorph` (React components on Radix, a preset theme
 engine, Tailwind CSS v4). This file only routes. Structure follows ICM (Interpretable Context Methodology):
 routing in `AGENTS.md` and `CONTEXT.md`, content in the folders and `docs/`.
-This file overrides any generic AGENTS.md template (sections, checklists): it is a router, nothing more.
 
 ## Where things live
 
@@ -25,7 +24,11 @@ Folder map, make verbs, factory vs product: [CONTEXT.md](CONTEXT.md).
 | Code rules, limits, checks                         | [CONTRIBUTING.md](CONTRIBUTING.md)                                                           | —                 |
 | A gotcha                                           | [docs/known-issues.md](docs/known-issues.md)                                                 | —                 |
 
-## The one rule
+## Build and test
+
+Dev shell: `nix develop` (Node, pnpm, Playwright browsers); every `make` target enters it by itself.
+Make verbs and folder map: [CONTEXT.md](CONTEXT.md).
+
+## Rules for this repo
 
 A change is done when the check in its folder's `CONTEXT.md` passes. Do not loosen a rule to pass it.
-Dev shell: `nix develop` (Node, pnpm, Playwright browsers); every `make` target enters it by itself.
