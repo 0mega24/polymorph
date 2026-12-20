@@ -1,5 +1,7 @@
 import {
   PolymorphProvider,
+  Sparkline,
+  Status,
   Table,
   TableBody,
   TableCaption,
@@ -63,6 +65,39 @@ export const Default: Story = {
   render: () => (
     <Table scrollLabel="Invoices">
       <Invoices />
+    </Table>
+  ),
+};
+
+const vms = [
+  { name: "web-01", state: "running", cpu: [12, 18, 15, 30, 42, 38] },
+  { name: "db-01", state: "running", cpu: [60, 62, 58, 71, 69, 74] },
+  { name: "batch-01", state: "stopped", cpu: [0, 0, 0, 0, 0, 0] },
+];
+
+export const Compact: Story = {
+  render: () => (
+    <Table scrollLabel="Virtual machines" size="sm">
+      <TableHeader>
+        <TableRow>
+          <TableHead>VM</TableHead>
+          <TableHead>State</TableHead>
+          <TableHead>CPU, last 6 samples</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {vms.map(({ name, state, cpu }) => (
+          <TableRow key={name} className={state === "stopped" ? "text-muted-foreground" : undefined}>
+            <TableCell>{name}</TableCell>
+            <TableCell>
+              <Status state={state === "stopped" ? "off" : "ok"}>{state}</Status>
+            </TableCell>
+            <TableCell>
+              <Sparkline points={cpu} label={`${name} CPU, last ${cpu.length} samples`} className="w-24" />
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
     </Table>
   ),
 };
