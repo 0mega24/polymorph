@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "@omega24/polymorph": "workspace:*",
-    "@playwright/test": "1.64.1",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/node": "4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
@@ -17,7 +17,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vitest": "^5.1.2"
   }
 }
