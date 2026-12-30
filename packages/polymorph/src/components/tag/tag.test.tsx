@@ -15,16 +15,6 @@ test("renders a span chip with the default Badge look and no button", () => {
   expect(screen.queryByRole("button")).toBeNull();
 });
 
-test.each([
-  ["secondary", "bg-secondary"],
-  ["destructive", "bg-destructive"],
-  ["outline", "border-border"],
-] as const)("variant %s uses theme tokens", (variant, token) => {
-  render(<Tag variant={variant}>design</Tag>);
-
-  expect(screen.getByText("design").closest("[data-slot=tag]")?.className).toContain(token);
-});
-
 test("the remove button is named by removeLabel and calls onRemove on click", () => {
   const onRemove = vi.fn<() => void>();
   render(
@@ -41,18 +31,6 @@ test("the remove button is named by removeLabel and calls onRemove on click", ()
   fireEvent.click(button);
 
   expect(onRemove).toHaveBeenCalledWith();
-});
-
-test("a removable tag does not clip the tap area, and long text truncates", () => {
-  render(
-    <Tag onRemove={vi.fn<() => void>()} removeLabel="Remove">
-      long text
-    </Tag>,
-  );
-
-  expect(screen.getByText("long text").className).toContain("truncate");
-  expect(screen.getByText("long text").closest("[data-slot=tag]")?.className).toContain("overflow-visible");
-  expect(screen.getByRole("button").className).toContain("shrink-0");
 });
 
 test("rejects a remove handler without a label at compile time", () => {

@@ -42,7 +42,7 @@ const measureStory = async (page: Page, story: { id: string; phone?: boolean }, 
   const { id } = story;
   await openStory(page, id, globals);
   if (story.phone === true) {
-    // The site header's menu sheet portals to <body>, outside the story scope.
+    // The site header's sheet menu portals to <body>, outside the story scope.
     await page.locator("#storybook-root button").last().click();
   }
   const trigger = await measure(page, "#storybook-root :is(button, a):visible");
@@ -58,7 +58,7 @@ const themedStories = [
   { id: "overlays-sheet--end", skip: ["borderTopLeftRadius"] }, // a sheet has square corners
   { id: "overlays-tooltip--default" },
   { id: "overlays-alert-dialog--auto" },
-  { id: "layout-site-header--default", phone: true, skip: ["borderTopLeftRadius"] }, // ghost menu button, square sheet
+  { id: "layout-site-header--sheet-menu", phone: true, skip: ["borderTopLeftRadius"] }, // ghost menu button, square sheet
 ];
 
 const base = { preset: presets["Default"] ?? "", theme: "light" };

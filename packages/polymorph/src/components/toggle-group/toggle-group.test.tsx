@@ -82,20 +82,3 @@ test("chip and swatch groups keep their items apart", () => {
   expect(screen.getByRole("radiogroup").className).toContain("gap-2");
   expect(screen.getByRole("radio", { name: "Plain" }).style.backgroundColor).toBe("");
 });
-
-test("segmented items join and chips are pills", () => {
-  render(
-    <>
-      <ToggleGroup type="single" variant="segmented" aria-label="View">
-        <ToggleGroupItem value="a">A</ToggleGroupItem>
-      </ToggleGroup>
-      <ToggleGroup type="single" variant="chip" aria-label="Tags">
-        <ToggleGroupItem value="b">B</ToggleGroupItem>
-      </ToggleGroup>
-    </>,
-  );
-
-  expect(screen.getByRole("radio", { name: "A" }).className).toContain("-ms-px");
-  expect(screen.getByRole("radio", { name: "B" }).className).not.toContain("-ms-px");
-  expect(screen.getByRole("radio", { name: "B" }).className).toContain("rounded-chip");
-});

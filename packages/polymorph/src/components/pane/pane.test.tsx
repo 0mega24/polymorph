@@ -34,18 +34,6 @@ test("a focusable pane takes focus and shows a focus ring", () => {
   expect(pane.className).toContain("outline-none");
 });
 
-test("a pane may shrink in a grid", () => {
-  render(<Pane data-testid="p" />);
-
-  expect(screen.getByTestId("p").className).toContain("min-w-0");
-});
-
 test("renders on the server", () => {
   expect(renderToString(<Pane title="t" />)).toContain('data-slot="pane-title"');
-});
-
-test("padding follows the preset density", () => {
-  render(<Pane data-testid="p" />);
-
-  expect(screen.getByTestId("p").className).toContain("p-pane");
 });

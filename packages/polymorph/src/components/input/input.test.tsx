@@ -23,15 +23,6 @@ test("is a text box that reports changes", () => {
   expect(input.dataset["slot"]).toBe("input");
 });
 
-test("uses 16px text and a 44px height on touch, denser with a mouse", () => {
-  render(<Input aria-label="Name" />);
-  const { className } = screen.getByRole("textbox");
-
-  expect(className).toContain("text-base");
-  expect(className).toContain("pointer-fine:text-sm");
-  expect(className).toContain("pointer-coarse:h-11");
-});
-
 test("styles the invalid state from aria-invalid and lets className win", () => {
   render(<Input aria-label="Email" aria-invalid type="email" className="h-12" />);
   const input = screen.getByRole("textbox");

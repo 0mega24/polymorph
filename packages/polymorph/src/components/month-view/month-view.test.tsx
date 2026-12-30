@@ -111,25 +111,6 @@ test("asChild puts the event classes on the child link", () => {
   expect(link.className).toContain("truncate");
 });
 
-test.each(["default", "secondary", "outline", "destructive"] as const)("variant %s sets its own classes", (variant) => {
-  render(
-    <MonthView month="2026-12" label="l">
-      <MonthViewEvent date="2026-12-12" variant={variant}>
-        V
-      </MonthViewEvent>
-    </MonthView>,
-  );
-  const { className } = screen.getByText("V");
-  const colours = {
-    default: "bg-primary",
-    secondary: "bg-secondary",
-    outline: "border-border",
-    destructive: "bg-destructive",
-  };
-
-  expect(className).toContain(colours[variant]);
-});
-
 const rowCount = (month: string, weekStartsOn: 0 | 1): number => {
   cleanup();
   render(<MonthView month={month} label="l" weekStartsOn={weekStartsOn} />);

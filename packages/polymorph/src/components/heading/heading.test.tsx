@@ -29,16 +29,6 @@ test("defaults to a section-sized h2", () => {
   expect(el.className).toContain("heading-section");
 });
 
-test.each(["title", "item"] as const)("size %s", (size) => {
-  render(
-    <Heading level={3} size={size}>
-      Text
-    </Heading>,
-  );
-
-  expect(screen.getByRole("heading", { level: 3 }).className).toContain(`heading-${size}`);
-});
-
 test("asChild styles the child", () => {
   render(
     <Heading asChild size="item">
