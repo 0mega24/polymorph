@@ -2,9 +2,10 @@
 // component's variants and sizes in light, at 1440 × 900 in Chromium, against e2e/pictures/. Fonts and browser builds draw text differently, so only CI compares. After an intended
 // change: `make pictures` takes the new ones from the CI run of this branch; look at each one in the diff.
 // Demo pages are skipped: they change with every component.
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
 
-import { loadStories, onePerComponent, openStory } from "./checks.ts";
+import { loadStories, onePerComponent } from "./checks.ts";
+import { lookTest, showStory } from "./open-story.ts";
 
 /** Stories that show what a prop looks like. They stand in for unit tests on class strings. */
 const VARIANT =
@@ -25,8 +26,8 @@ const shots = [
 ];
 
 for (const { id, theme } of shots) {
-  test(`${id} looks the same (${theme})`, async ({ page }) => {
-    await openStory(page, id, `theme:${theme}`);
+  lookTest(`${id} looks the same (${theme})`, async ({ page }) => {
+    await showStory(page, id, `theme:${theme}`);
     await page.evaluate(async () => {
       await document.fonts.ready;
     });

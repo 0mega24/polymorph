@@ -1,8 +1,8 @@
 import fs from "node:fs";
 
-import { AxeBuilder } from "@axe-core/playwright";
 import { expect } from "@playwright/test";
 import type { Page, TestInfo } from "@playwright/test";
+import axeCore from "axe-core";
 
 export type Story = { readonly id: string; readonly tags: readonly string[] };
 
@@ -37,29 +37,6 @@ export function onePerComponent(stories: readonly Story[]): string[] {
   return [...byComponent]
     .filter(([component]) => !component.startsWith("demo-"))
     .map(([component, ids]) => ids.find((id) => id === `${component}--default`) ?? ids[0] ?? component);
-}
-
-/** `globals` uses Storybook's URL format, e.g. "preset:aOtf7KZr2Cdk;theme:dark". */
-export async function openStory(page: Page, id: string, globals = ""): Promise<void> {
-  const suffix = globals === "" ? "" : `&globals=${globals}`;
-  await page.goto(`/iframe.html?id=${id}&viewMode=story${suffix}`);
-  await expect(page.locator("#storybook-root > *").first()).toBeVisible();
-  // Let entry transitions (toasts, menus) finish so contrast is measured on the final colours. Looping animations
-  // (spinners, skeletons) never finish, so only finite ones are awaited.
-  await page.evaluate(async () => {
-    // oxlint-disable-next-line promise/avoid-new -- requestAnimationFrame has no promise form
-    await new Promise((resolve) => {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(resolve);
-      });
-    });
-    const finite = document.getAnimations().filter((a) => a.effect?.getComputedTiming().endTime !== Infinity);
-    await Promise.allSettled(
-      finite.map(async (a) => {
-        await a.finished;
-      }),
-    );
-  });
 }
 
 /** The page must not scroll sideways. A failure names the innermost elements that stick out. */
@@ -160,18 +137,33 @@ export async function expectNoPhoneIsland(page: Page, story: Story, width: numbe
   );
 }
 
+declare global {
+  var axe: typeof axeCore;
+}
+
+const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+/** Axe goes into a page once and stays there; @axe-core/playwright adds it again, and opens a page, for every check. */
 export async function expectAccessible(page: Page, rules?: readonly string[]): Promise<void> {
-  const base = new AxeBuilder({ page }).include("#storybook-root");
-  const builder = rules
-    ? base.withRules([...rules])
-    : base
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-        // expectHitTargets checks target size and counts the `hit-area` ::after, which axe ignores. Axe also fails
-        // targets that scroll under a fixed bar (AppShell's tab bar), so its result changes with the viewport height.
-        .disableRules(["target-size"]);
-  const { violations } = await builder.analyze();
-  const summary = violations.map(
-    (violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(" ")).join(", ")}`,
+  if (!(await page.evaluate(() => "axe" in globalThis))) {
+    await page.evaluate(axeCore.source);
+  }
+  const summary = await page.evaluate(
+    async (options) => {
+      const { violations } = await globalThis.axe.run("#storybook-root", options);
+      return violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(" ")).join(", ")}`);
+    },
+    {
+      resultTypes: ["violations" as const],
+      ...(rules
+        ? { runOnly: { type: "rule" as const, values: [...rules] } }
+        : {
+            runOnly: { type: "tag" as const, values: WCAG },
+            // expectHitTargets checks target size and counts the `hit-area` ::after, which axe ignores. Axe also fails
+            // targets that scroll under a fixed bar (AppShell's tab bar), so its result changes with the viewport height.
+            rules: { "target-size": { enabled: false } },
+          }),
+    },
   );
   expect(summary).toStrictEqual([]);
 }

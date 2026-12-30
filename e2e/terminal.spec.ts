@@ -1,7 +1,7 @@
 // The terminal demo's keyboard: Ctrl-b then a digit picks a pane, j and k move between its rows.
 import { expect, test } from "@playwright/test";
 
-import { openStory } from "./checks.ts";
+import { openStory } from "./open-story.ts";
 
 test("terminal demo: Ctrl-b 2 activates and focuses pane 2, j moves to the next row", async ({ page }) => {
   await openStory(page, "demo-terminal--page");
