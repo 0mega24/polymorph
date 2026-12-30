@@ -19,8 +19,9 @@ import {
 } from "@omega24/polymorph";
 import type { ReactElement } from "react";
 
-import { personById, TASKS } from "../../data.ts";
+import { formatDay, personById } from "../../data.ts";
 import type { Task } from "../../data.ts";
+import { useTasks } from "../../tasks.ts";
 import { StatusBadge } from "./status-badge.tsx";
 
 function OwnerCell({ ownerId }: { ownerId: string }): ReactElement {
@@ -58,7 +59,7 @@ function TaskTable({ tasks }: { tasks: readonly Task[] }): ReactElement {
               <StatusBadge status={task.status} />
             </TableCell>
             <TableCell className="text-end tabular-nums">{task.points}</TableCell>
-            <TableCell className="whitespace-nowrap">{task.due}</TableCell>
+            <TableCell className="whitespace-nowrap">{formatDay(task.due)}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -67,6 +68,7 @@ function TaskTable({ tasks }: { tasks: readonly Task[] }): ReactElement {
 }
 
 export function ActivityCard(): ReactElement {
+  const tasks = useTasks();
   return (
     <Card>
       <CardHeader>
@@ -81,13 +83,13 @@ export function ActivityCard(): ReactElement {
             <TabsTrigger value="all">All</TabsTrigger>
           </TabsList>
           <TabsContent value="open">
-            <TaskTable tasks={TASKS.filter((task) => task.status !== "done")} />
+            <TaskTable tasks={tasks.filter((task) => task.status !== "done")} />
           </TabsContent>
           <TabsContent value="done">
-            <TaskTable tasks={TASKS.filter((task) => task.status === "done")} />
+            <TaskTable tasks={tasks.filter((task) => task.status === "done")} />
           </TabsContent>
           <TabsContent value="all">
-            <TaskTable tasks={TASKS} />
+            <TaskTable tasks={tasks} />
           </TabsContent>
         </Tabs>
       </CardContent>

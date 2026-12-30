@@ -19,7 +19,7 @@ Do NOT load: `../../packages/polymorph/src/` (use the public API only), `node_mo
 
 ## Outputs
 
-- The sandbox app (not published).
+- Atlas, built to `apps/docs/storybook-static/atlas` by `pnpm build-storybook`, beside Storybook. `e2e/atlas.spec.ts` tests it.
 
 ## Check
 

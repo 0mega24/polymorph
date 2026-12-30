@@ -46,15 +46,16 @@ jobs:
         include:
           - { name: "Android phone 1/2", browser: chromium, args: "--project='Pixel 8 · chromium' --shard=1/2" }
           - { name: "Android phone 2/2", browser: chromium, args: "--project='Pixel 8 · chromium' --shard=2/2" }
-          - { name: "iPhone 1/3", browser: webkit, args: "--project='iPhone 15 · webkit' --shard=1/3" }
-          - { name: "iPhone 2/3", browser: webkit, args: "--project='iPhone 15 · webkit' --shard=2/3" }
-          - { name: "iPhone 3/3", browser: webkit, args: "--project='iPhone 15 · webkit' --shard=3/3" }
+          - { name: "iPhone 1/4", browser: webkit, args: "--project='iPhone 15 · webkit' --shard=1/4" }
+          - { name: "iPhone 2/4", browser: webkit, args: "--project='iPhone 15 · webkit' --shard=2/4" }
+          - { name: "iPhone 3/4", browser: webkit, args: "--project='iPhone 15 · webkit' --shard=3/4" }
+          - { name: "iPhone 4/4", browser: webkit, args: "--project='iPhone 15 · webkit' --shard=4/4" }
           - { name: "Desktop", browser: chromium, args: "--project='1440p · chromium'" }
           - { name: "Pictures", browser: chromium, args: "--project=pictures", artifact: pictures }
           - {
-              name: "Layout and keyboard",
+              name: "Layout and demos",
               browser: chromium,
-              args: "--project='layout · chromium' --project='terminal · chromium'",
+              args: "--project='layout · chromium' --project='demos · chromium'",
             }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

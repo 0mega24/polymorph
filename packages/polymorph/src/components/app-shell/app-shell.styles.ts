@@ -24,7 +24,7 @@ export const appShellVariants = variants({
       // Phone: bottom tab bar above the home indicator.
       "sticky bottom-0 flex border-t bg-background/95 pb-safe backdrop-blur",
       // Tablet / landscape phone: icon rail.
-      "medium:top-0 medium:h-dvh medium:w-20 medium:flex-col medium:gap-1 medium:border-e medium:border-t-0 medium:py-3 medium:pt-safe",
+      "medium:top-0 medium:h-dvh medium:w-20 medium:flex-col medium:gap-1 medium:border-e medium:border-t-0 medium:pt-safe-3 medium:pb-3",
       // Laptop and up: full sidebar with labels beside icons.
       "large:w-64 large:px-3",
     ],

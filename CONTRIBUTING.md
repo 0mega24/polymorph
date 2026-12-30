@@ -22,6 +22,7 @@ The component gallery is on [Storybook](https://0mega24.github.io/polymorph/).
 | `pnpm check:package`             | publint + are-the-types-wrong on the packed package                                                                                                                                         | CI                           |
 | `pnpm knip`                      | No unused files, exports or dependencies                                                                                                                                                    | CI                           |
 | `pnpm bundle`                    | Tree-shaking: each public import bundles alone, without forbidden modules, under a gzip budget. Treemaps in `tools/bundle/report/index.html`                                                | CI                           |
+| `pnpm --filter bench gate`       | Speed: each part against a minimal version of it, timed in the same page; limits in `tools/bench/gate.ts`                                                                                   | CI                           |
 | `pnpm e2e`                       | Every story on every device profile: overflow, tap-target size, iOS zoom; axe once per engine; 12 presets × light/dark                                                                      | CI (3 devices), weekly (all) |
 | `pnpm smoke`                     | The packed library installs into fresh Vite and Next.js apps; `polymorph init`, type check and build pass                                                                                   | CI                           |
 | `SWEEP=1 pnpm --filter e2e test` | Every story at every 40px from 320 to 3840                                                                                                                                                  | nightly                      |
@@ -38,6 +39,16 @@ The component gallery is on [Storybook](https://0mega24.github.io/polymorph/).
 - Logical properties only (`ms-`, `pe-`, `start-`, `text-end`); anything revealed on hover must also reveal on focus or touch.
 - Colours in arbitrary values use the theme variable (`var(--muted)`), never `var(--color-muted)`: that one is fixed at the page root.
 
+## What good looks like
+
+- **Look.** Use the theme's tokens for every colour, radius, gap and shadow; a fixed value breaks under some preset. Look
+  at the part in light and dark, on a phone and at 1440p, and in the changed pictures of `e2e/pictures/`.
+- **Speed.** Measure before and after (`pnpm --filter bench gate`); say both numbers in the PR. No state for what CSS can
+  do, no effect for what an event can do.
+- **Size.** Prefer the platform: a native input, `<details>`, CSS. A new dependency needs a reason in the PR.
+- **Tests.** Test what a user or an app sees: roles, names, keyboard, callbacks. Do not test class strings; a picture does
+  that. One test per behaviour.
+
 ## A new component
 
 Start from a copy of `packages/polymorph/_templates/component/` (replace `name`/`Name`), then:
@@ -48,3 +59,19 @@ Start from a copy of `packages/polymorph/_templates/component/` (replace `name`/
 4. `apps/docs/stories/<name>.stories.tsx`: every variant, long content, and RTL.
 5. Export from one public import: `src/index.ts` for a core part, else the group that says what it is (`src/{inputs,dates,charts,workspace,site}/index.ts`). A core part never imports a specialised one. Add a bundle entry in `tools/bundle/entries/` with a budget in `tools/bundle/rules.ts`.
 6. Check it on the Storybook parity board (Pixel 8, iPhone 15, 1440p).
+
+## Releasing
+
+A change that users notice brings a changeset: `pnpm changeset`. A release is two steps, both started by a person:
+
+1. `pnpm changeset version` in a PR. It sets the version and writes the changelog from the changesets.
+2. After the merge, start the [Release workflow](.github/workflows/release.yml) on `main`. It publishes and tags.
+
+npm must know the workflow first (package settings, "Trusted publisher": this repository, `release.yml`). npm allows that
+only for a package that exists, so a maintainer publishes the very first version from a clean `main`:
+
+```sh
+npm login
+pnpm build
+pnpm --filter @omega24/polymorph publish --access public
+```

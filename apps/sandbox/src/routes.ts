@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-const ROUTES = ["dashboard", "inbox", "settings", "landing"] as const;
+const ROUTES = ["dashboard", "board", "inbox", "settings", "landing"] as const;
 export type Route = (typeof ROUTES)[number];
 
 const isRoute = (value: string): value is Route => ROUTES.some((route) => route === value);

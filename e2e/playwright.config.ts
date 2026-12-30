@@ -55,10 +55,10 @@ const layoutProject = {
   use: { browserName: "chromium" as const },
 };
 
-// The terminal demo's keyboard test runs once.
-const terminalProject = {
-  name: "terminal · chromium",
-  testMatch: "terminal.spec.ts",
+// The demos as a visitor uses them; they run once.
+const demosProject = {
+  name: "demos · chromium",
+  testMatch: ["atlas.spec.ts", "terminal.spec.ts"],
   use: { browserName: "chromium" as const },
 };
 
@@ -78,7 +78,7 @@ const screenshotsProject = {
 };
 
 // The sweep and the screenshots each run alone.
-let projects = [...deviceProjects, layoutProject, terminalProject, presetsProject, ...(ci ? [picturesProject] : [])];
+let projects = [...deviceProjects, layoutProject, demosProject, presetsProject, ...(ci ? [picturesProject] : [])];
 if (sweep) {
   projects = [sweepProject];
 } else if (screenshots) {

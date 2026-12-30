@@ -11,46 +11,55 @@ import {
 } from "@omega24/polymorph";
 import type { ReactElement } from "react";
 
-import { TASKS } from "../../data.ts";
+import type { Status, Task } from "../../data.ts";
+import { useTasks } from "../../tasks.ts";
 
-const done = TASKS.filter((task) => task.status === "done");
-const points = (tasks: readonly { points: number }[]): number => tasks.reduce((sum, task) => sum + task.points, 0);
+type StatInfo = { title: string; value: string; note: string; progress: number; trend: string };
 
-const STATS = [
-  {
-    title: "Release 2.4",
-    value: `${Math.round((done.length / TASKS.length) * 100)}%`,
-    note: `${done.length} of ${TASKS.length} tasks done`,
-    progress: (done.length / TASKS.length) * 100,
-    trend: "On track",
-  },
-  {
-    title: "Points shipped",
-    value: String(points(done)),
-    note: `of ${points(TASKS)} planned`,
-    progress: (points(done) / points(TASKS)) * 100,
-    trend: "+12%",
-  },
-  {
-    title: "In review",
-    value: String(TASKS.filter((task) => task.status === "review").length),
-    note: "Waiting on a reviewer",
-    progress: 40,
-    trend: "Steady",
-  },
-  {
-    title: "Blocked",
-    value: String(TASKS.filter((task) => task.status === "blocked").length),
-    note: "Needs a decision today",
-    progress: 10,
-    trend: "Action",
-  },
-] as const;
+const points = (tasks: readonly Task[]): number => tasks.reduce((sum, task) => sum + task.points, 0);
+const percent = (part: number, whole: number): number => (whole === 0 ? 0 : Math.round((part / whole) * 100));
+
+function statsOf(tasks: readonly Task[]): StatInfo[] {
+  const withStatus = (status: Status): Task[] => tasks.filter((task) => task.status === status);
+  const done = withStatus("done");
+  const review = withStatus("review").length;
+  const blocked = withStatus("blocked").length;
+  return [
+    {
+      title: "Release 2.4",
+      value: `${percent(done.length, tasks.length)}%`,
+      note: `${done.length} of ${tasks.length} tasks done`,
+      progress: percent(done.length, tasks.length),
+      trend: blocked === 0 ? "On track" : "At risk",
+    },
+    {
+      title: "Points shipped",
+      value: String(points(done)),
+      note: `of ${points(tasks)} planned`,
+      progress: percent(points(done), points(tasks)),
+      trend: `${percent(points(done), points(tasks))}%`,
+    },
+    {
+      title: "In review",
+      value: String(review),
+      note: review === 0 ? "Nothing waits on a reviewer" : "Waiting on a reviewer",
+      progress: percent(review, tasks.length),
+      trend: review === 0 ? "Clear" : "Steady",
+    },
+    {
+      title: "Blocked",
+      value: String(blocked),
+      note: blocked === 0 ? "Nothing is stuck" : "Needs a decision today",
+      progress: percent(blocked, tasks.length),
+      trend: blocked === 0 ? "Clear" : "Action",
+    },
+  ];
+}
 
 export function StatCards(): ReactElement {
   return (
     <Grid min="xs" gap="md">
-      {STATS.map((stat) => (
+      {statsOf(useTasks()).map((stat) => (
         <Card key={stat.title}>
           <CardHeader>
             <CardDescription>{stat.title}</CardDescription>

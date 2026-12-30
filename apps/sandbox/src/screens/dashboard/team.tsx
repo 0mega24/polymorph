@@ -21,11 +21,11 @@ import {
 } from "@omega24/polymorph";
 import type { ReactElement } from "react";
 
-import { PEOPLE, TASKS } from "../../data.ts";
+import { PEOPLE } from "../../data.ts";
 import type { Person } from "../../data.ts";
+import { useTasks } from "../../tasks.ts";
 
-function PersonItem({ person }: { person: Person }): ReactElement {
-  const open = TASKS.filter((task) => task.owner === person.id && task.status !== "done").length;
+function PersonItem({ person, open }: { person: Person; open: number }): ReactElement {
   return (
     <Item size="sm">
       <ItemMedia>
@@ -44,6 +44,7 @@ function PersonItem({ person }: { person: Person }): ReactElement {
 }
 
 export function TeamCard(): ReactElement {
+  const open = useTasks().filter((task) => task.status !== "done");
   return (
     <Card>
       <CardHeader>
@@ -53,7 +54,7 @@ export function TeamCard(): ReactElement {
       <CardContent>
         <ItemGroup>
           {PEOPLE.map((person) => (
-            <PersonItem key={person.id} person={person} />
+            <PersonItem key={person.id} person={person} open={open.filter((task) => task.owner === person.id).length} />
           ))}
         </ItemGroup>
       </CardContent>

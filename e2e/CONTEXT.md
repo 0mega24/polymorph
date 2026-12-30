@@ -8,7 +8,7 @@ layout geometry (centring, gaps, containment) at 320, 768, 1440 and 3840 px in C
 ## Inputs
 
 - Working (this change): `stories.spec.ts`, `presets.spec.ts`, `layout.spec.ts`, `pictures.spec.ts`, `sweep.spec.ts`,
-  `screenshots.spec.ts`, `terminal.spec.ts` (the terminal demo keyboard, its own project), `checks.ts`.
+  `screenshots.spec.ts`, `atlas.spec.ts` and `terminal.spec.ts` (the demos, one project), `checks.ts`.
 - Reference (every change): `devices.ts` (profiles, single source), `presets.ts`, `playwright.config.ts`,
   `../docs/known-issues.md` (Playwright pin, run time).
 
@@ -21,7 +21,7 @@ Do NOT load: `test-results/`, `playwright-report/`, `../apps/docs/storybook-stat
    arguments, for one profile `ARGS="--project='1080p · chromium'"`, for the presets `ARGS=--project=presets`,
    layout geometry only `ARGS="--project='layout · chromium'"`. Sweep: `make sweep`.
 3. CI builds Storybook once (`storybook.yml`) and runs the projects in parallel jobs, split with `--shard`. A PR runs
-   Pixel 8, iPhone 15, 1440p, the pictures, layout and keyboard; the rest runs weekly. A new project needs
+   Pixel 8, iPhone 15, 1440p, the pictures, layout and demos; the rest runs weekly. A new project needs
    a row in one of the two lists there.
 4. A failure is a component bug until proved otherwise; do not loosen a check or a timeout to pass.
 5. Pictures (`pictures.spec.ts` against `pictures/`; one story per component in light and dark, its variant and size stories in light, 1440 × 900) are compared

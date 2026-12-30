@@ -10,7 +10,7 @@
     "format": "oxfmt && oxlint --fix",
     "test": "pnpm --filter @omega24/polymorph test",
     "storybook": "pnpm --filter docs dev",
-    "build-storybook": "pnpm --filter docs build",
+    "build-storybook": "pnpm --filter docs build && pnpm --filter sandbox build:pages",
     "e2e": "pnpm build-storybook && pnpm --filter e2e test",
     "changeset": "changeset",
     "check:package": "publint packages/polymorph && d=$(mktemp -d) && pnpm -C packages/polymorph pack --config.ignore-scripts=true --pack-destination \"$d\" > /dev/null && attw \"$d\"/*.tgz --profile esm-only --exclude-entrypoints theme.css theme-core.css --include-entrypoints icons/lucide icons/tabler icons/phosphor icons/heroicons icons/radix icons/hugeicons icons/remix; s=$?; rm -rf \"$d\"; exit $s",

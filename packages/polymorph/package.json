@@ -1,6 +1,6 @@
 {
   "name": "@omega24/polymorph",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "React component toolkit built on Radix and Tailwind CSS 4, designed for phones and large screens equally.",
   "keywords": [
     "components",
@@ -75,8 +75,7 @@
     }
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",

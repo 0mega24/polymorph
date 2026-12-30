@@ -18,9 +18,11 @@ Do NOT load: `results/`, `report/`, `dist*/` (product), `node_modules/`.
    `floor/floor.css`, and a `tools/bundle/entries/<name>.ts` entry.
 2. The floor keeps the accessibility of the polymorph part (name, role, state, keyboard) with the least HTML and JS.
 3. Run `make bench` on a quiet machine. It pins four CPUs and runs at normal priority. `BENCH_QUICK=1` (3 warm-up runs,
-   5 samples) only proves that the harness works; do not read its numbers.
+   5 samples) is enough for the ratios of the gate, not for milliseconds.
 4. Scripts, in order: `size.ts` (JS and CSS bytes), `ssr.bench.tsx` (Vitest, renderToString), `browser.ts` (mount,
    update, hydrate, memory in Chromium), `profile.ts` (CPU profiles), `report.ts`.
+
+5. CI runs only `pnpm --filter bench gate`: a quick `browser.ts`, then `gate.ts` compares each part with its floor.
 
 ## Outputs
 
