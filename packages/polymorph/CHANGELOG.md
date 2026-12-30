@@ -134,6 +134,12 @@
 
 ### Patch Changes
 
+- 39c6456: TileGrid `columns` works in any parent. Before, it gave one column unless a parent was a CSS container. A tile is
+  never narrower than `min`.
+
+  DatedList: the detail of a row gets its own column on the right when there is room, as documented. Before, it always
+  stayed under the title.
+
 - 12d2955: The license is now Apache-2.0 (was MIT). Parts derived from shadcn/ui keep their MIT notice in `NOTICE`, which the
   package now ships.
 - f1881f7: AppShellNav keeps its space at the top on screens without a notch.
