@@ -13,7 +13,8 @@ Do NOT load: `report/` (product; open `report/index.html` in a browser only to r
 ## Process
 
 1. A new public import gets `entries/<name>.ts` that imports only it, and a budget row in `rules.ts`.
-2. A budget is a ceiling, not a target: never raise one to pass; find what grew in the treemap first. A raise
+2. A budget limits Polymorph's own code, npm packages external, so a dependency update cannot fail it; the total
+   cap limits the whole bundle. Set it to the measured size plus 5% (at least 100 B). It is a ceiling, not a target: never raise one to pass; find what grew in the treemap first. A raise
    needs the owner and a reason in the commit.
 3. Run after a build: `make bundle` (builds first).
 
