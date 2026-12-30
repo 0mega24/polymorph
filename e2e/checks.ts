@@ -50,11 +50,26 @@ export async function openStory(page: Page, id: string, globals = ""): Promise<v
   });
 }
 
+/** The page must not scroll sideways. A failure names the innermost elements that stick out. */
 export async function expectNoOverflow(page: Page, label = ""): Promise<void> {
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow, `horizontal overflow in px ${label}`).toBe(0);
+  const wide = await page.evaluate(() => {
+    const root = document.documentElement;
+    const overflow = root.scrollWidth - root.clientWidth;
+    if (overflow <= 0) {
+      return [];
+    }
+    const out = [...document.querySelectorAll("body *")].filter((el) => {
+      const { left, right } = el.getBoundingClientRect();
+      return right > root.clientWidth + 0.5 || left < -0.5;
+    });
+    const inner = out.filter((el) => !out.some((other) => other !== el && el.contains(other)));
+    const names = inner.slice(0, 5).map((el) => {
+      const slot = el.getAttribute("data-slot") ?? el.getAttribute("class")?.slice(0, 60) ?? "";
+      return `<${el.tagName.toLowerCase()} ${slot}> "${(el.textContent ?? "").trim().slice(0, 40)}"`;
+    });
+    return [`${overflow}px`, ...names];
+  });
+  expect(wide, `horizontal overflow ${label}`).toStrictEqual([]);
 }
 
 const INTERACTIVE =
