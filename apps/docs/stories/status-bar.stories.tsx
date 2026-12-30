@@ -27,7 +27,7 @@ export const Default: Story = {
 };
 export const LongContent: Story = {
   render: () => (
-    <div style={{ width: 320 }}>
+    <div className="max-w-80">
       <StatusBar>
         <StatusBarChip>a long session name</StatusBarChip>
         <StatusBarTabs aria-label="Sections">

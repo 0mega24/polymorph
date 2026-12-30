@@ -1,0 +1,17 @@
+name: Dev shell
+description: Installs Nix, and for the big shell restores the store. Then run `nix develop .#ci -c make <target>`.
+
+inputs:
+  shell:
+    description: "`ci` (Node, pnpm, make, typos) or `default` (the same plus the Playwright browsers)."
+    default: ci
+
+runs:
+  using: composite
+  steps:
+    - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+    # The ci shell has no cache: it downloads from cache.nixos.org in 8 s, faster than a restore.
+    - if: inputs.shell == 'default'
+      uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+      with:
+        primary-key: nix-browsers-${{ runner.os }}-${{ hashFiles('flake.lock', 'flake.nix') }}

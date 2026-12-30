@@ -42,7 +42,7 @@ export function CardHeader(ownProps: ComponentProps<"div">): ReactElement {
     <div
       data-slot="card-header"
       className={cn(
-        "grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-4 @sm/card:[.border-b]:pb-6",
+        "grid auto-rows-min grid-cols-[minmax(0,1fr)] grid-rows-[auto_auto] items-start gap-1.5 has-data-[slot=card-action]:grid-cols-[minmax(0,1fr)_auto] [.border-b]:pb-4 @sm/card:[.border-b]:pb-6",
         INSET,
         className,
       )}

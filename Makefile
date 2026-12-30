@@ -137,7 +137,7 @@ test-make: ## The sentence goals of this Makefile (dry runs, seconds)
 docs: bundle ## Regenerate packages/polymorph/src/components/_index.md from the bundle sizes
 	$(DEV) pnpm inventory
 
-readme: bundle ## Rewrite the generated blocks of README.md (needs make mutants once)
+readme: bundle ## Rewrite the generated blocks of README.md
 	$(DEV) pnpm --filter @omega24/polymorph exec vitest run --coverage --coverage.reporter=json-summary --reporter=json --outputFile=coverage/tests.json
 	$(DEV) node tools/ci/readme.ts
 	$(DEV) pnpm exec oxfmt README.md
@@ -166,13 +166,23 @@ audit: node_modules/.modules.yaml ## Advisories: moderate and above in shipped d
 
 ##@ Aggregate
 # quick runs first and fails before the slow checks. The rest run at the same time; bundle and package
-# share one build. CI runs `make check` too, so this list is the PR lane.
-.PHONY: quick check check-full fix
+# share one build. CI runs the same pieces in two jobs (check-static, check-tests).
+STATIC := lint typecheck knip
+TESTS := test sandbox bundle package
+.PHONY: quick check check-static check-tests check-full fix
 quick: fmt-check test-make ## No-build checks
 
 check: node_modules/.modules.yaml ## Merge gate: quick, lint, typecheck, test, sandbox, build, bundle, package, knip
 	$(MAKE) quick
-	$(MAKE) -j8 --output-sync=target lint typecheck test sandbox bundle package knip
+	$(MAKE) -j8 --output-sync=target $(STATIC) $(TESTS)
+
+# The two halves of check, one CI job each: together they fight for the runner's 4 CPUs.
+check-static: node_modules/.modules.yaml ## Half of check: quick, lint, typecheck, knip
+	$(MAKE) quick
+	$(MAKE) -j4 --output-sync=target $(STATIC)
+
+check-tests: node_modules/.modules.yaml ## Half of check: test, sandbox, build, bundle, package
+	$(MAKE) -j4 --output-sync=target $(TESTS)
 
 check-full: check ## check plus smoke, e2e and fuzz
 	$(MAKE) smoke e2e fuzz

@@ -90,7 +90,7 @@ export function RadialMeter(ownProps: RadialMeterProps): ReactElement {
       className={cn("@container", className)}
       {...props}
     >
-      <div className="relative mx-auto aspect-square size-28 @xs:size-36 @md:size-44 @3xl:size-56 @7xl:size-80">
+      <div className="relative mx-auto aspect-square w-full max-w-28 @xs:max-w-36 @md:max-w-44 @3xl:max-w-56 @7xl:max-w-80">
         <svg aria-hidden="true" viewBox="0 0 100 100" className="size-full rtl:-scale-x-100">
           <Arc slot="radial-meter-track" rotate={rotate} dash={`${sweep} 100`} className="stroke-primary/20" />
           <Arc

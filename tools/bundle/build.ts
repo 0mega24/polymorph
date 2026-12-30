@@ -12,11 +12,16 @@ export type Result = {
   readonly total: number;
   /** What Polymorph adds to an app that already bundles tailwind-merge (most Tailwind apps do). */
   readonly own: number;
+  /** Polymorph's own code only, every npm package external: the number the budget limits. */
+  readonly code: number;
   readonly modules: readonly string[];
 };
 
 export const SHARED = /^tailwind-merge(?:$|\/)/u;
 export const REACT = [/^react(?:$|\/)/u, /^react-dom(?:$|\/)/u];
+
+// Any bare import but Polymorph itself. A new Radix release must not fail a budget; the total cap still limits it.
+const PACKAGES = [/^(?!@omega24\/)[@a-z]/u];
 
 const here = import.meta.dirname;
 
@@ -57,9 +62,10 @@ async function bundleOnce(name: string, external: readonly RegExp[], reportDir?:
   };
 }
 
-/** Bundles `entries/<name>.ts` twice: with tailwind-merge (writes the treemap) and without it. */
+/** Bundles `entries/<name>.ts` with tailwind-merge (writes the treemap), without it, and without any npm package. */
 export async function bundle(name: string, reportDir: string): Promise<Result> {
   const full = await bundleOnce(name, REACT, reportDir);
   const own = await bundleOnce(name, [...REACT, SHARED]);
-  return { name, total: full.gzip, own: own.gzip, modules: full.modules };
+  const code = await bundleOnce(name, PACKAGES);
+  return { name, total: full.gzip, own: own.gzip, code: code.gzip, modules: full.modules };
 }

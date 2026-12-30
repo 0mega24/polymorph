@@ -119,7 +119,7 @@ export const RightToLeft: Story = {
 export const Agenda: Story = {
   decorators: [
     (Story) => (
-      <div style={{ width: 320 }}>
+      <div className="max-w-80">
         <Story />
       </div>
     ),

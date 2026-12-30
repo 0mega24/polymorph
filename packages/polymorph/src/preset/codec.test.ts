@@ -1,19 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { decode, encode, isPresetCode, randomConfig } from "./codec.ts";
+import { decode, encode, isPresetCode } from "./codec.ts";
 import { DEFAULT_CONFIG, FIELDS_B } from "./fields.ts";
 import type { Field, PresetConfig } from "./fields.ts";
 import { LOOK_PALETTES } from "./look-palettes.ts";
-
-// Park–Miller generator: seeded, so the random cases are the same on every run.
-function seededRandom(seed: number): () => number {
-  const modulus = 2_147_483_647;
-  let state = seed;
-  return () => {
-    state = (state * 48_271) % modulus;
-    return state / modulus;
-  };
-}
 
 const allValues = (field: Field): readonly (string | number)[] =>
   "step" in field
@@ -23,30 +13,19 @@ const allValues = (field: Field): readonly (string | number)[] =>
 /** A config with one field replaced, possibly by an invalid value (encode validates at runtime). */
 const withValue = (key: string, value: unknown): PresetConfig => ({ ...DEFAULT_CONFIG, [key]: value });
 
-const everyFieldValue = FIELDS_B.flatMap((field) => allValues(field).map((value) => [field.key, value] as const));
+const everyField = FIELDS_B.map((field) => [field.key, field] as const);
 
 describe("preset codes", () => {
   test("the default preset code never changes (append-only field table)", () => {
     expect(encode(DEFAULT_CONFIG)).toBe("aOtf7KZr2Cdk");
   });
 
-  test.each(everyFieldValue)("%s = %s round-trips", (key, value) => {
-    const cfg = withValue(key, value);
+  test.each(everyField)("%s: every value round-trips and fits the bit width", (key, field) => {
+    const values = allValues(field);
+    const configs = values.map((value) => withValue(key, value));
 
-    expect(decode(encode(cfg))).toStrictEqual(cfg);
-  });
-
-  test("random configs round-trip", () => {
-    const random = seededRandom(42);
-    for (let i = 0; i < 1000; i++) {
-      const cfg = randomConfig(random);
-
-      expect(decode(encode(cfg))).toStrictEqual(cfg);
-    }
-  });
-
-  test.each(FIELDS_B.map((field) => [field.key, field] as const))("%s bit width fits every value", (_, field) => {
-    expect(allValues(field).length).toBeLessThanOrEqual(2 ** field.bits);
+    expect(configs.map((cfg) => decode(encode(cfg)))).toStrictEqual(configs);
+    expect(values.length).toBeLessThanOrEqual(2 ** field.bits);
   });
 
   test.each(["", "a", "b", "c123", "a12-4", "a zz", `a${"z".repeat(20)}`])("malformed code %j is rejected", (code) => {

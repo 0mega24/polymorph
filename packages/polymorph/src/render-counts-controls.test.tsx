@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
-// Commits per user action for the interactive parts, pinned. A higher count is a regression to look at (an
-// unstable context value, state set twice); a lower one is a win: update the pin. A part id is missing from
-// the counts when nothing inside it rendered.
+// The most commits a user action may cause in the interactive parts. More is a regression to look at (an unstable
+// context value, state set twice); fewer is fine, so a faster Radix does not fail. The parts named must be exactly the
+// ones that rendered.
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 
-import { renderCounter } from "../test/render-count.tsx";
+import { overLimit, renderCounter } from "../test/render-count.tsx";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./components/accordion/accordion.tsx";
 import { RadioGroup, RadioGroupItem } from "./components/radio-group/radio-group.tsx";
 import { Slider } from "./components/slider/slider.tsx";
@@ -40,12 +40,16 @@ test("tabs: a switch renders the tabs and the new panel only", async () => {
     </Counted>,
   );
 
-  await expect(countsAfter(() => fireEvent.mouseDown(tab("B"), { button: 0 }))).resolves.toStrictEqual({
-    tabs: 2,
-    "panel-b": 1,
-  });
+  expect(
+    overLimit(await countsAfter(() => fireEvent.mouseDown(tab("B"), { button: 0 })), {
+      tabs: 2,
+      "panel-b": 1,
+    }),
+  ).toStrictEqual([]);
   // Pressing the active tab again: one commit in the tabs, no panel renders.
-  await expect(countsAfter(() => fireEvent.mouseDown(tab("B"), { button: 0 }))).resolves.toStrictEqual({ tabs: 1 });
+  expect(overLimit(await countsAfter(() => fireEvent.mouseDown(tab("B"), { button: 0 })), { tabs: 1 })).toStrictEqual(
+    [],
+  );
 });
 
 test("accordion: opening an item renders the accordion and that item's content only", async () => {
@@ -68,14 +72,18 @@ test("accordion: opening an item renders the accordion and that item's content o
     </Counted>,
   );
 
-  await expect(countsAfter(() => fireEvent.click(button("First")))).resolves.toStrictEqual({
-    accordion: 3,
-    "content-a": 1,
-  });
-  await expect(countsAfter(() => fireEvent.click(button("Second")))).resolves.toStrictEqual({
-    accordion: 3,
-    "content-b": 1,
-  });
+  expect(
+    overLimit(await countsAfter(() => fireEvent.click(button("First"))), {
+      accordion: 3,
+      "content-a": 1,
+    }),
+  ).toStrictEqual([]);
+  expect(
+    overLimit(await countsAfter(() => fireEvent.click(button("Second"))), {
+      accordion: 3,
+      "content-b": 1,
+    }),
+  ).toStrictEqual([]);
 });
 
 test("toggle group: a press is one commit", async () => {
@@ -88,8 +96,8 @@ test("toggle group: a press is one commit", async () => {
     </Counted>,
   );
 
-  await expect(countsAfter(() => fireEvent.click(radio("Start")))).resolves.toStrictEqual({ group: 1 });
-  await expect(countsAfter(() => fireEvent.click(radio("End")))).resolves.toStrictEqual({ group: 1 });
+  expect(overLimit(await countsAfter(() => fireEvent.click(radio("Start"))), { group: 1 })).toStrictEqual([]);
+  expect(overLimit(await countsAfter(() => fireEvent.click(radio("End"))), { group: 1 })).toStrictEqual([]);
 });
 
 test("radio group: a selection", async () => {
@@ -102,8 +110,7 @@ test("radio group: a selection", async () => {
     </Counted>,
   );
 
-  // Radix 1.9 saves one render.
-  await expect(countsAfter(() => fireEvent.click(radio("Pro")))).resolves.toStrictEqual({ group: 3 });
+  expect(overLimit(await countsAfter(() => fireEvent.click(radio("Pro"))), { group: 3 })).toStrictEqual([]);
 });
 
 test("slider: a key step is one commit", async () => {
@@ -113,7 +120,9 @@ test("slider: a key step is one commit", async () => {
     </Counted>,
   );
 
-  await expect(
-    countsAfter(() => fireEvent.keyDown(screen.getByRole("slider"), { key: "ArrowRight" })),
-  ).resolves.toStrictEqual({ slider: 1 });
+  expect(
+    overLimit(await countsAfter(() => fireEvent.keyDown(screen.getByRole("slider"), { key: "ArrowRight" })), {
+      slider: 1,
+    }),
+  ).toStrictEqual([]);
 });

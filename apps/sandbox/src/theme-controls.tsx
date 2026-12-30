@@ -22,7 +22,7 @@ export function ThemeControls(): ReactElement {
     <div className="flex items-center gap-2">
       {code === undefined ? null : <code className="hidden text-xs text-muted-foreground large:inline">{code}</code>}
       <Button size="sm" variant="outline" onClick={shuffle}>
-        Shuffle theme
+        Shuffle
       </Button>
       <Button size="sm" variant="ghost" onClick={toggleDark}>
         Dark

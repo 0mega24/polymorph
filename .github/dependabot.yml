@@ -1,24 +1,33 @@
 version: 2
+# Minor and patch updates come as few PRs and merge by themselves (workflows/dependabot-merge.yml).
+# `labels: []`: a label event would start the E2E workflow for each PR.
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    # A week for a bad release to be found before it merges by itself.
+    cooldown:
+      default-days: 7
+    labels: []
+    ignore:
+      # Pinned to the browsers of nixpkgs (docs/known-issues.md): move it with flake.lock.
+      - dependency-name: "@playwright/test"
     groups:
-      radix:
-        patterns: ["radix-ui", "@radix-ui/*"]
-      tailwind:
-        patterns: ["tailwindcss", "@tailwindcss/*", "tailwind-merge"]
-      react:
-        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
-      storybook:
-        patterns: ["storybook", "@storybook/*"]
+      # New lint rules can fail the code, so they must not hold back the rest.
       oxc:
         patterns: ["oxlint", "oxlint-tsgolint", "oxfmt"]
-      dev-tooling:
-        dependency-type: development
+      npm:
+        patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
-    directory: /
+    directories: ["/", "/.github/actions/*"]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
+    labels: []
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
