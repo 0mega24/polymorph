@@ -41,11 +41,16 @@ export const AsLink: Story = {
   ),
 };
 
+// A button keeps one line. A label longer than a phone is wide needs these classes to wrap.
+const WRAP = "h-auto min-h-9 max-w-full py-2 whitespace-normal";
+
 export const LongContent: Story = {
   render: (args) => (
     <div className="flex max-w-full flex-wrap gap-3">
-      <Button {...args}>Save the changes to every selected project</Button>
-      <Button {...args} variant="destructive">
+      <Button {...args} className={WRAP}>
+        Save the changes to every selected project
+      </Button>
+      <Button {...args} variant="destructive" className={WRAP}>
         Delete every selected project
       </Button>
     </div>
