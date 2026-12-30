@@ -41,12 +41,7 @@ const dashboard: Panel = {
   frame: "main > div",
   hide: "main > div > :nth-child(n+3)", // all but the alert and the stat cards
 };
-const settings: Panel = {
-  id: "demo-atlas--settings",
-  theme: "light",
-  frame: "main > div > :first-child",
-  hide: "main > div > :first-child > :nth-child(n+3), main > div > :nth-child(n+2)", // the Profile and Notifications cards
-};
+const board: Panel = { id: "demo-atlas--board", theme: "light", frame: "main > div" };
 const landing: Panel = { id: "demo-atlas--landing", theme: "light", frame: "main > div > :first-child" };
 const blocks: Panel = { id: "demo-blocks--hero", theme: "light" };
 const dialog: Panel = { id: "overlays-dialog--auto", theme: "dark", overlay: '[role="dialog"]' };
@@ -62,11 +57,16 @@ const SHOTS: Shot[] = [
   },
   { name: "blocks-desktop", viewport: "desktop", split: true, panels: [blocks, { ...blocks, theme: "dark" }] },
   { name: "atlas-dashboard-phone", viewport: "phone", panels: [dashboard] },
-  { name: "atlas-settings-desktop", viewport: "desktop", panels: [settings] },
   {
-    name: "atlas-settings-phone",
+    name: "atlas-board-desktop",
+    viewport: "desktop",
+    split: true,
+    panels: [board, { ...board, theme: "dark" }],
+  },
+  {
+    name: "atlas-board-phone",
     viewport: "phone",
-    panels: [{ ...settings, hide: `${settings.hide}, main > div > :first-child > :nth-child(2)` }],
+    panels: [{ ...board, hide: "main section:nth-of-type(n+3)" }], // the first two columns
   },
   { name: "atlas-landing-desktop", viewport: "desktop", panels: [landing] },
   { name: "atlas-landing-phone", viewport: "phone", panels: [landing] },

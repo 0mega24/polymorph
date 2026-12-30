@@ -32,6 +32,8 @@
           # WebKit needs an EGL vendor. Hosts without system GL (NixOS VMs, CI containers) have none, and
           # WebKit then exits with "Could not create EGL display". Chromium renders the same with or without it.
           __EGL_VENDOR_LIBRARY_FILENAMES = "${pkgs.mesa}/share/glvnd/egl_vendor.d/50_mesa.json";
+          # The same font as CI's runners, with a bold: servers have no fonts, and the README images need them.
+          FONTCONFIG_FILE = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
         };
       });
     };

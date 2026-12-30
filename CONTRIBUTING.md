@@ -59,3 +59,19 @@ Start from a copy of `packages/polymorph/_templates/component/` (replace `name`/
 4. `apps/docs/stories/<name>.stories.tsx`: every variant, long content, and RTL.
 5. Export from one public import: `src/index.ts` for a core part, else the group that says what it is (`src/{inputs,dates,charts,workspace,site}/index.ts`). A core part never imports a specialised one. Add a bundle entry in `tools/bundle/entries/` with a budget in `tools/bundle/rules.ts`.
 6. Check it on the Storybook parity board (Pixel 8, iPhone 15, 1440p).
+
+## Releasing
+
+A change that users notice brings a changeset: `pnpm changeset`. A release is two steps, both started by a person:
+
+1. `pnpm changeset version` in a PR. It sets the version and writes the changelog from the changesets.
+2. After the merge, start the [Release workflow](.github/workflows/release.yml) on `main`. It publishes and tags.
+
+npm must know the workflow first (package settings, "Trusted publisher": this repository, `release.yml`). npm allows that
+only for a package that exists, so a maintainer publishes the very first version from a clean `main`:
+
+```sh
+npm login
+pnpm build
+pnpm --filter @omega24/polymorph publish --access public
+```
