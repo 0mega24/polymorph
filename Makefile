@@ -133,7 +133,7 @@ test-make: ## The sentence goals of this Makefile (dry runs, seconds)
 	tools/make-sentences.test.sh
 
 ##@ Docs
-.PHONY: docs screenshots readme
+.PHONY: docs screenshots pictures readme
 docs: bundle ## Regenerate packages/polymorph/src/components/_index.md from the bundle sizes
 	$(DEV) pnpm inventory
 
@@ -141,6 +141,15 @@ readme: bundle ## Rewrite the generated blocks of README.md
 	$(DEV) pnpm --filter @omega24/polymorph exec vitest run --coverage --coverage.reporter=json-summary --reporter=json --outputFile=coverage/tests.json
 	$(DEV) node tools/ci/readme.ts
 	$(DEV) pnpm exec oxfmt README.md
+
+# CI is the reference: another machine's fonts draw text differently. A failed Pictures job uploads what it saw.
+pictures: ## Copy the changed component pictures from this branch's last CI run to e2e/pictures (then look at the diff)
+	dir="$$(mktemp -d)"; branch="$$(git branch --show-current)"; \
+	run="$$(gh run list --workflow ci.yml --branch "$$branch" --limit 1 --json databaseId --jq '.[0].databaseId')"; \
+	gh run download "$$run" --name playwright-pictures --dir "$$dir"; \
+	find "$$dir" -name '*-actual.png' | while read -r file; do \
+	  cp "$$file" "e2e/pictures/$$(basename "$$file" -actual.png).png"; \
+	done
 
 # Delete first, so the folder holds exactly the images in SHOTS (e2e/screenshots.spec.ts), no leftovers.
 screenshots: storybook ## Build Storybook, then write the README images to docs/images/

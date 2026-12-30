@@ -13,8 +13,7 @@ Gotchas that are not obvious from the code.
   you debug.
 - **Browsers outside the dev shell.** On NixOS, browsers from `playwright install` do not start (missing system
   libraries). Use `nix develop`, which sets `PLAYWRIGHT_BROWSERS_PATH`.
-- **Visual baselines and the browser build.** `e2e/visual.spec.ts-snapshots/` was recorded with the dev shell's
-  Chromium and fonts (nixpkgs). Another Chromium build or font set (for example `playwright install` on a CI runner)
-  can move text by a pixel and fail every image. Record and compare baselines in the dev shell only.
+- **Pictures are compared in CI only.** `e2e/pictures/` comes from the browsers and fonts of GitHub's Ubuntu runner
+  (`make pictures`). The older set never showed a bold heading, so do not record it on another machine.
 - **WebKit and EGL.** The nix WebKit needs an EGL vendor; on a host without system GL (headless servers, containers) it
   exits with "Could not create EGL display". The dev shell points `__EGL_VENDOR_LIBRARY_FILENAMES` at nix Mesa.
