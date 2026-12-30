@@ -1,15 +1,13 @@
+import { Field, FieldGroup, FieldLabel, Label, NativeSelect, NativeSelectOption, Slider } from "@omega24/polymorph";
 import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-  Label,
-  NativeSelect,
-  NativeSelectOption,
-  Slider,
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@omega24/polymorph";
-import { BRAND_CHROMA_RANGE, encode, FONT_SCALES, HUE_RANGE, RADII, SHAPES } from "@omega24/polymorph/preset";
+  BRAND_CHROMA_RANGE,
+  DENSITIES,
+  encode,
+  FONT_SCALES,
+  HUE_RANGE,
+  RADII,
+  SHAPES,
+} from "@omega24/polymorph/preset";
 import type { PresetConfig } from "@omega24/polymorph/preset";
 import { useId } from "react";
 import type { ReactElement } from "react";
@@ -17,11 +15,8 @@ import type { ReactElement } from "react";
 import { ThemeCodeField } from "./theme-code-field.tsx";
 import { setTheme, themeConfig, useThemeCode } from "./theme.ts";
 
-const DENSITIES = ["compact", "default", "comfortable"] as const;
 const HUES = Array.from({ length: HUE_RANGE.count }, (_, index) => index * HUE_RANGE.step);
 const CHROMAS = Array.from({ length: BRAND_CHROMA_RANGE.count }, (_, index) => index * BRAND_CHROMA_RANGE.step);
-
-const capitalize = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 
 type ScaleProps<Value extends number> = {
   readonly label: string;
@@ -97,46 +92,32 @@ function ScaleFields({ config, change }: PartProps): ReactElement {
   );
 }
 
-function LayoutFields({ config, change }: PartProps): ReactElement {
+type ChoiceProps<Value extends string> = {
+  readonly label: string;
+  readonly values: readonly Value[];
+  readonly value: Value;
+  readonly onChange: (value: Value) => void;
+};
+
+function Choice<Value extends string>({ label, values, value, onChange }: ChoiceProps<Value>): ReactElement {
   const id = useId();
   return (
-    <>
-      <Field>
-        <Label id={`${id}-density`}>Density</Label>
-        <ToggleGroup
-          type="single"
-          variant="outline"
-          value={config.density}
-          aria-labelledby={`${id}-density`}
-          onValueChange={(next) => {
-            // Pressing the active one again clears it: that is the automatic density.
-            change({ density: DENSITIES.find((density) => density === next) ?? "auto" });
-          }}
-        >
-          {DENSITIES.map((density) => (
-            <ToggleGroupItem key={density} value={density}>
-              {capitalize(density)}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
-      </Field>
-      <Field>
-        <FieldLabel htmlFor={`${id}-shape`}>Shape</FieldLabel>
-        <NativeSelect
-          id={`${id}-shape`}
-          value={config.shape}
-          onChange={(event) => {
-            change({ shape: SHAPES.find((shape) => shape === event.target.value) ?? "default" });
-          }}
-        >
-          {SHAPES.map((shape) => (
-            <NativeSelectOption key={shape} value={shape}>
-              {capitalize(shape)}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
-      </Field>
-    </>
+    <Field>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <NativeSelect
+        id={id}
+        value={value}
+        onChange={(event) => {
+          onChange(values.find((option) => option === event.target.value) ?? value);
+        }}
+      >
+        {values.map((option) => (
+          <NativeSelectOption key={option} value={option}>
+            {option.charAt(0).toUpperCase() + option.slice(1)}
+          </NativeSelectOption>
+        ))}
+      </NativeSelect>
+    </Field>
   );
 }
 
@@ -151,7 +132,22 @@ export function ThemeFields(): ReactElement {
     <FieldGroup>
       <ThemeCodeField code={code} />
       <ScaleFields config={config} change={change} />
-      <LayoutFields config={config} change={change} />
+      <Choice
+        label="Density"
+        values={DENSITIES}
+        value={config.density}
+        onChange={(density) => {
+          change({ density });
+        }}
+      />
+      <Choice
+        label="Shape"
+        values={SHAPES}
+        value={config.shape}
+        onChange={(shape) => {
+          change({ shape });
+        }}
+      />
     </FieldGroup>
   );
 }

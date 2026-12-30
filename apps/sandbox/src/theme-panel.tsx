@@ -32,14 +32,12 @@ export function ThemePanel(): ReactElement {
             Theme
           </Button>
         </SheetTrigger>
-        <SheetContent backdrop="none" size="sm" className="overflow-y-auto">
+        <SheetContent backdrop="none" size="sm">
           <SheetHeader>
             <SheetTitle>Theme</SheetTitle>
             <SheetDescription>Every change shows on the app at once.</SheetDescription>
           </SheetHeader>
-          <div className="p-4 pt-0">
-            <ThemeFields />
-          </div>
+          <ThemeFields />
         </SheetContent>
       </Sheet>
     </div>

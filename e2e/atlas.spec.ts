@@ -2,13 +2,12 @@
 import { expect, test } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
 
-import { openStory } from "./checks.ts";
-
+const BOARD = "/atlas/index.html#board";
 const column = (page: Page, name: string): Locator => page.getByRole("region", { name });
 const card = (page: Page, title: string): Locator => page.getByRole("button", { name: `Move ${title}` });
 
 test.beforeEach(async ({ page }) => {
-  await openStory(page, "demo-atlas--board");
+  await page.goto(BOARD);
 });
 
 test("a new task is on the board after a reload", async ({ page }) => {
@@ -67,17 +66,28 @@ test("search shows only the tasks that match", async ({ page }) => {
 test("the dashboard counts the tasks of the board", async ({ page }) => {
   await card(page, "Rate-limit the export API").focus();
   await page.keyboard.press("ArrowRight");
-  await openStory(page, "demo-atlas--dashboard");
+  await page.getByRole("link", { name: "Dashboard" }).click();
   await expect(page.getByText("4 of 10 tasks done")).toBeVisible();
   await expect(page.getByText("Nothing is stuck")).toBeVisible();
 });
 
-test("a theme change is in the address and in the page", async ({ page }) => {
+test("a theme change shows at once, and its link opens the same theme for someone else", async ({ page, browser }) => {
+  const button = page.getByRole("button", { name: "New task" });
+  const before = await button.evaluate((el) => getComputedStyle(el).backgroundColor);
   await page.getByRole("button", { name: "Theme" }).click();
-  await page.getByRole("slider", { name: /^Brand hue/u }).press("ArrowRight");
-  const code = await page.getByLabel("Theme code").inputValue();
-  await expect(page.locator("html")).toHaveAttribute("data-pm-preset", code);
-  expect(new URL(page.url()).searchParams.get("theme")).toBe(code);
+  await page.getByRole("slider", { name: /^Brand hue/u }).press("Home");
+
+  const context = await browser.newContext();
+  const visitor = await context.newPage();
+  await visitor.goto(page.url());
+  const theirs = await visitor
+    .getByRole("button", { name: "New task" })
+    .evaluate((el) => getComputedStyle(el).backgroundColor);
+  await context.close();
+
+  expect(theirs).not.toBe(before);
+  // The open sheet hides the page from roles, so look at the element behind it.
+  await expect(page.locator("main button", { hasText: "New task" })).toHaveCSS("background-color", theirs);
 });
 
 test("broken saved data gives the sample tasks", async ({ page }) => {

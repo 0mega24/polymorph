@@ -1,4 +1,4 @@
-import { Badge } from "@omega24/polymorph";
+import { Badge, Grid } from "@omega24/polymorph";
 import { useState } from "react";
 import type { KeyboardEvent, ReactElement, ReactNode } from "react";
 import { flushSync } from "react-dom";
@@ -82,7 +82,7 @@ export function Columns({ shown, onEdit }: ColumnsProps): ReactElement {
         Drag, or press an arrow key, to move the task.
       </p>
       <output className="sr-only">{message}</output>
-      <div className="grid items-start gap-4 medium:grid-cols-2 xlarge:grid-cols-5">
+      <Grid gap="md" className="items-start [--grid-min:13rem]">
         {STATUSES.map((status) => {
           const tasks = shown.filter((task) => task.status === status);
           return (
@@ -91,7 +91,7 @@ export function Columns({ shown, onEdit }: ColumnsProps): ReactElement {
             </Column>
           );
         })}
-      </div>
+      </Grid>
     </>
   );
 }
