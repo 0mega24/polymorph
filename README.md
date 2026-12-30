@@ -2,12 +2,24 @@
 
 <img src="docs/images/blocks-desktop.png" alt="Five demo blocks in three columns: payout threshold, team members, savings targets, preferences and a claimable balance; light mode on the left half and dark mode on the right half">
 
-A design system for static and dynamic web apps: React components on [Radix](https://www.radix-ui.com/)
-primitives, a preset theme engine, and Tailwind CSS v4. Phones and large screens get equal weight.
+Polymorph (`@omega24/polymorph`) is a set of React 19 components built on [Radix](https://www.radix-ui.com/) primitives and Tailwind CSS v4. It covers forms, overlays, dates, charts, workspace parts such as a command palette, panes and trees, and marketing pages. Parts without interaction render on the server.
 
-> Early development. Not ready for production use.
+- **Pay for what you import.** The core import is small. Specialised parts live in `/inputs`, `/dates`, `/charts`, `/workspace`, `/site` and `/map-frame`.
+- **One code for the whole look.** A short code sets colour, corners, density, type, shape and motion.
+- **Readable under every preset.** Text meets WCAG AA contrast whichever preset you pick.
+- **Tested on real device sizes.** CI checks every component at the size of an Android phone, an iPhone and a desktop for overflow and 44 px touch targets.
+
+> **Status:** early. Version 0.1.0 is not on npm yet.
 
 ## Gallery
+
+### Atlas, a working demo
+
+Atlas is a task board built with Polymorph. You can add, edit, search and drag tasks with a mouse, a finger or the arrow keys, and your tasks stay in the browser. A theme panel changes the look as you watch, and the page link carries the theme, so anyone who opens it sees the same look. Run it with `pnpm sandbox`. [Source](apps/sandbox/src).
+
+<img src="docs/images/atlas-board-desktop.png" alt="Atlas task board on desktop: columns of task cards, light on the left half and dark on the right half">
+
+<img src="docs/images/atlas-board-phone.png" alt="Atlas task board on a phone: search, the new task button and two columns of cards" width="390">
 
 ### Dashboard
 
@@ -16,14 +28,6 @@ Stat cards, an alert and a table. The left half is light mode and the right half
 <img src="docs/images/atlas-dashboard-desktop.png" alt="Atlas dashboard on desktop: alert and stat cards, light on the left half and dark on the right half">
 
 <img src="docs/images/atlas-dashboard-phone.png" alt="Atlas dashboard on a phone: alert and stat cards in two columns" width="358">
-
-### Settings
-
-Forms and toggles that stack on a phone and sit side by side on a wide screen. [Story source](apps/docs/stories/demo-app.stories.tsx).
-
-<img src="docs/images/atlas-settings-desktop.png" alt="Atlas settings on desktop: Profile and Notifications cards with fields, checkboxes and radios">
-
-<img src="docs/images/atlas-settings-phone.png" alt="Atlas settings on a phone: the Profile card with its fields" width="358">
 
 ### Landing page
 
@@ -526,9 +530,10 @@ flowchart LR
     changes --> types[Types]
     changes --> test["Test, one job per import"]
     changes --> build[Build and size]
+    changes --> speed[Speed]
     changes --> smoke[Install in new apps]
     changes --> storybook[Storybook]
-    lint & types & test & build & smoke & storybook --> passed[ci-passed]
+    lint & types & test & build & speed & smoke & storybook --> passed[ci-passed]
   end
   subgraph sb["storybook.yml"]
     sbuild[Build] --> browsers["Phone, iPhone, desktop"]
