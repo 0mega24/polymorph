@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "bench": "node size.ts && NODE_ENV=production vitest bench --run && node browser.ts && node profile.ts && node report.ts",
+    "gate": "BENCH_QUICK=1 node browser.ts && node gate.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
