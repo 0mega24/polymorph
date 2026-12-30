@@ -17,3 +17,8 @@ Gotchas that are not obvious from the code.
   (`make pictures`). The older set never showed a bold heading, so do not record it on another machine.
 - **WebKit and EGL.** The nix WebKit needs an EGL vendor; on a host without system GL (headless servers, containers) it
   exits with "Could not create EGL display". The dev shell points `__EGL_VENDOR_LIBRARY_FILENAMES` at nix Mesa.
+- **Storybook reloads the page when a switch comes too early.** If the last story is still rendering, Storybook calls
+  `location.reload()`, and a browser test fails with "Execution context was destroyed". `showStory` in
+  `e2e/open-story.ts` therefore waits for `storyFinished` after each step, not for `storyRendered`.
+- **Unit test files share their modules** (`isolate: false`, random file order). A file with `vi.mock` calls
+  `vi.resetModules()` before and after, and imports the part inside the test (`time-series-renders.test.tsx`).

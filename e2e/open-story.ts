@@ -63,16 +63,18 @@ type Channel = {
   on: (event: string, listener: (payload: unknown) => void) => void;
   off: (event: string, listener: (payload: unknown) => void) => void;
   emit: (event: string, payload: unknown) => void;
+  /** The payload of the last such event. */
+  last: (event: string) => unknown;
 };
 declare global {
   // oxlint-disable-next-line no-underscore-dangle -- Storybook's name
   var __STORYBOOK_ADDONS_CHANNEL__: Channel;
 }
 
-type Next = { id: string; globals: Record<string, string>; same: boolean };
+type Request = { event: string; payload: unknown; id: string };
 
-/** Runs in the browser: asks Storybook for the story the way its sidebar and toolbar do, and waits for the render. */
-async function requestStory({ id, globals, same }: Next): Promise<void> {
+/** Runs in the browser: sends an event to Storybook, the way its sidebar and toolbar do, and waits for the story `id`. */
+async function requestRender({ event, payload, id }: Request): Promise<void> {
   // oxlint-disable-next-line no-underscore-dangle -- Storybook's name
   const channel = globalThis.__STORYBOOK_ADDONS_CHANNEL__;
   const failures = ["storyErrored", "storyThrewException", "storyMissing"];
@@ -81,24 +83,22 @@ async function requestStory({ id, globals, same }: Next): Promise<void> {
     const fail = (reason: unknown): void => {
       reject(new Error(`${id} did not render: ${JSON.stringify(reason)}`));
     };
-    const rendered = (story: unknown): void => {
-      if (story !== id) {
+    // Not "storyRendered": Storybook reloads the page when the next request comes before the story has finished.
+    const finished = (result: unknown): void => {
+      if (typeof result !== "object" || result === null || !("storyId" in result) || result.storyId !== id) {
         return;
       }
-      channel.off("storyRendered", rendered);
-      for (const event of failures) {
-        channel.off(event, fail);
+      channel.off("storyFinished", finished);
+      for (const failure of failures) {
+        channel.off(failure, fail);
       }
       resolve();
     };
-    channel.on("storyRendered", rendered);
-    for (const event of failures) {
-      channel.on(event, fail);
+    channel.on("storyFinished", finished);
+    for (const failure of failures) {
+      channel.on(failure, fail);
     }
-    channel.emit("updateGlobals", { globals });
-    if (!same) {
-      channel.emit("setCurrentStory", { storyId: id, viewMode: "story" });
-    }
+    channel.emit(event, payload);
   });
   window.scrollTo(0, 0);
 }
@@ -108,10 +108,19 @@ export async function showStory(page: Page, id: string, globals = ""): Promise<v
   const current = page.url().startsWith("http") ? new URL(page.url()).searchParams.get("id") : null;
   if (current === null) {
     await openStory(page, id, globals);
+    // oxlint-disable-next-line no-underscore-dangle -- Storybook's name
+    await page.waitForFunction(() => globalThis.__STORYBOOK_ADDONS_CHANNEL__.last("storyFinished") !== undefined);
     return;
   }
-  const pairs = globals.split(";").filter(Boolean);
-  const values = pairs.map((pair) => pair.split(":")).map(([key = "", value = ""]) => [key, value] as const);
-  await page.evaluate(requestStory, { id, globals: Object.fromEntries<string>(values), same: current === id });
+  // One at a time: new globals render the current story again.
+  if (globals !== "") {
+    const values = globals.split(";").map((pair) => pair.split(":"));
+    const payload = { globals: Object.fromEntries<string>(values.map(([key = "", value = ""]) => [key, value])) };
+    await page.evaluate(requestRender, { event: "updateGlobals", payload, id: current });
+  }
+  if (current !== id) {
+    const payload = { storyId: id, viewMode: "story" };
+    await page.evaluate(requestRender, { event: "setCurrentStory", payload, id });
+  }
   await settle(page);
 }
