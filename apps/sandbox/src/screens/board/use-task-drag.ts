@@ -24,10 +24,19 @@ function dropAt(x: number, y: number, dragged: string): Drop | undefined {
   if (!card) {
     return { status };
   }
-  // On a small screen the next cards come into view as the pointer reaches them.
-  card.scrollIntoView({ block: "nearest" });
   const { top, height } = card.getBoundingClientRect();
   return { status, before: taskId(y < top + height / 2 ? card : card.nextElementSibling) };
+}
+
+const EDGE = 120;
+
+/** Scrolls while the pointer moves near the top or bottom of the screen. shortcut: a still pointer does not scroll. */
+function scrollAtEdge(y: number): void {
+  if (y < EDGE) {
+    globalThis.scrollBy(0, -EDGE / 8);
+  } else if (y > globalThis.innerHeight - EDGE) {
+    globalThis.scrollBy(0, EDGE / 8);
+  }
 }
 
 type DragHandlers = {
@@ -58,8 +67,9 @@ export function useTaskDrag(onDrop: (id: string, drop: Drop) => void): {
       if (!start.current) {
         return;
       }
+      scrollAtEdge(event.clientY);
       const { x, y, card } = start.current;
-      card.style.translate = `${event.pageX - x}px ${event.pageY - y}px`;
+      card.style.translate = `${event.clientX + globalThis.scrollX - x}px ${event.clientY + globalThis.scrollY - y}px`;
       const drop = dropAt(event.clientX, event.clientY, id);
       setDrag((last) =>
         last?.drop?.status === drop?.status && last?.drop?.before === drop?.before ? last : { id, drop },

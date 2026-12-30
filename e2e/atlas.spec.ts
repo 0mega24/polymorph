@@ -35,16 +35,40 @@ test("an edit shows on the card, and a deleted task comes back with undo", async
   await expect(card(page, "Billing page, second try")).toBeVisible();
 });
 
-test("a task moves with the pointer, to the place under it", async ({ page }) => {
-  const target = await card(page, "Keyboard shortcuts for the board").boundingBox();
-  const handle = card(page, "Share a view as a link");
-  await handle.hover();
+const centre = async (target: Locator): Promise<{ x: number; y: number }> => {
+  const box = await target.boundingBox();
+  return { x: (box?.x ?? 0) + (box?.width ?? 0) / 2, y: (box?.y ?? 0) + (box?.height ?? 0) / 2 };
+};
+
+test("a task moves with the mouse, to the place under it", async ({ page }) => {
+  const target = await centre(card(page, "Bottom sheet for filters on phones"));
+  await card(page, "Share a view as a link").hover();
   await page.mouse.down();
-  await page.mouse.move(target?.x ?? 0, (target?.y ?? 0) + 2, { steps: 8 });
+  await page.mouse.move(target.x, target.y, { steps: 8 });
   await page.mouse.up();
-  const done = column(page, "Done").getByRole("listitem");
-  await expect(done.nth(0)).toContainText("Share a view as a link");
-  await expect(done.nth(1)).toContainText("Keyboard shortcuts for the board");
+  const items = column(page, "In progress").getByRole("listitem");
+  await expect(items.nth(0)).toContainText("Share a view as a link");
+  await expect(items.nth(1)).toContainText("Bottom sheet for filters");
+});
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 393, height: 760 }, hasTouch: true, isMobile: true });
+
+  test("a task moves with a finger, and the page does not scroll away", async ({ page }) => {
+    const from = await centre(card(page, "Share a view as a link"));
+    const target = await centre(card(page, "Bottom sheet for filters on phones"));
+    const touch = await page.context().newCDPSession(page);
+    const send = async (type: "touchStart" | "touchMove" | "touchEnd", y?: number): Promise<void> => {
+      await touch.send("Input.dispatchTouchEvent", { type, touchPoints: y === undefined ? [] : [{ x: from.x, y }] });
+    };
+    await send("touchStart", from.y);
+    for (const part of [0.25, 0.5, 0.75, 1]) {
+      await send("touchMove", from.y + (target.y - from.y) * part);
+    }
+    await send("touchEnd");
+    await expect(column(page, "In progress").getByRole("listitem").nth(0)).toContainText("Share a view as a link");
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  });
 });
 
 test("arrow keys move a task and keep the focus on it", async ({ page }) => {

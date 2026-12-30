@@ -21,7 +21,7 @@ export function TaskCard({ task, dragging, dropAbove, onEdit, handle }: TaskCard
       data-task={task.id}
       data-dragging={dragging || undefined}
       data-drop-above={dropAbove || undefined}
-      className="relative flex scroll-my-24 items-start rounded-lg border bg-card text-card-foreground shadow-xs data-dragging:z-10 data-dragging:shadow-lg data-drop-above:before:absolute data-drop-above:before:inset-x-0 data-drop-above:before:-top-1.5 data-drop-above:before:h-0.5 data-drop-above:before:rounded-full data-drop-above:before:bg-primary"
+      className="relative flex items-start rounded-lg border bg-card text-card-foreground shadow-xs data-dragging:z-10 data-dragging:shadow-lg data-drop-above:before:absolute data-drop-above:before:inset-x-0 data-drop-above:before:-top-1.5 data-drop-above:before:h-0.5 data-drop-above:before:rounded-full data-drop-above:before:bg-primary"
     >
       <button
         type="button"
