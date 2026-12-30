@@ -17,9 +17,8 @@
       forAll = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     {
-      devShells = forAll (pkgs: rec {
-        # Everything but the browser tests: a tenth of the size of the default shell, for CI. No C compiler.
-        ci = pkgs.mkShellNoCC {
+      devShells = forAll (pkgs: {
+        default = pkgs.mkShell {
           # Node 22 is the CI version. pnpm_10 from nixpkgs switches itself to the `packageManager`
           # version in package.json (pnpm's manage-package-manager-versions).
           packages = [
@@ -28,9 +27,6 @@
             pkgs.gnumake
             pkgs.typos
           ];
-        };
-        default = pkgs.mkShellNoCC {
-          inputsFrom = [ ci ];
           PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
           # WebKit needs an EGL vendor. Hosts without system GL (NixOS VMs, CI containers) have none, and

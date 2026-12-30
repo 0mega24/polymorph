@@ -3,13 +3,13 @@
 import { useEffect } from "react";
 import type { ComponentProps, ReactElement } from "react";
 
-import { useListboxContext, useListboxItem, useListboxSync } from "../../hooks/use-listbox.ts";
 import { searchGlyph } from "../../icons/builtin/search.tsx";
 import { ContextGlyph } from "../../icons/context-glyph.tsx";
 import { cn } from "../../lib/cn.ts";
 import { Slot, Slottable } from "../../lib/slot.tsx";
 import { useDefaults } from "../../provider/defaults.ts";
 import { listboxVariants } from "../combobox/combobox.styles.ts";
+import { useListboxContext, useListboxItem, useListboxSync } from "../combobox/use-listbox.ts";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../input-group/input-group.tsx";
 import { KbdGroup, Kbd } from "../kbd/kbd.tsx";
 

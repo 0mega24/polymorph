@@ -2,11 +2,11 @@
 
 import type { ReactElement, ReactNode } from "react";
 
-import { ListboxContext, useListbox } from "../../hooks/use-listbox.ts";
 import { useDefaults } from "../../provider/defaults.ts";
 import { Popover } from "../popover/popover.tsx";
 import { ComboboxContext } from "./combobox-context.ts";
 import { useComboboxState } from "./combobox-state.ts";
+import { ListboxContext, useListbox } from "./use-listbox.ts";
 
 export type ComboboxProps = {
   /** The chosen item's value; `""` when none. The app keeps it. */

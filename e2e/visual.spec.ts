@@ -3,23 +3,10 @@
 // and review the new images in the diff. Demo pages are skipped: they change with every component.
 import { expect, test } from "@playwright/test";
 
-import { loadStories, openStory } from "./checks.ts";
-import type { Story } from "./checks.ts";
+import { loadStories, onePerComponent, openStory } from "./checks.ts";
 
 const PROJECT = "1440p · chromium";
 const VIEWPORT = { width: 1440, height: 900 };
-
-/** The Default story of each component, else its first story. */
-function onePerComponent(stories: readonly Story[]): string[] {
-  const byComponent = new Map<string, string[]>();
-  for (const { id } of stories) {
-    const component = id.split("--")[0] ?? id;
-    byComponent.set(component, [...(byComponent.get(component) ?? []), id]);
-  }
-  return [...byComponent]
-    .filter(([component]) => !component.startsWith("demo-"))
-    .map(([component, ids]) => ids.find((id) => id === `${component}--default`) ?? ids[0] ?? component);
-}
 
 for (const id of onePerComponent(loadStories())) {
   for (const theme of ["light", "dark"]) {

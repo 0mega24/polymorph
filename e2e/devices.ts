@@ -31,7 +31,5 @@ export const profiles: Profile[] = [
   },
   { name: "1080p laptop 150%", width: 1280, height: 720, dpr: 1.5, touch: false, browsers: ["chromium"] },
   { name: "1440p", width: 2560, height: 1440, dpr: 1, touch: false, browsers: ["chromium", "webkit"] },
-  { name: "4K 200%", width: 1920, height: 1080, dpr: 2, touch: false, browsers: ["chromium"] },
-  { name: "4K 150%", width: 2560, height: 1440, dpr: 1.5, touch: false, browsers: ["chromium"] },
   { name: "4K 100%", width: 3840, height: 2160, dpr: 1, touch: false, browsers: ["chromium"] },
 ];

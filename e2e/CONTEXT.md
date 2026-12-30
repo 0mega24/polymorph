@@ -20,10 +20,9 @@ Do NOT load: `test-results/`, `playwright-report/`, `../apps/docs/storybook-stat
 2. Build Storybook first: `make storybook` (`make e2e` and `make sweep` do). Then `make e2e-run` with Playwright
    arguments, for one profile `ARGS="--project='1080p · chromium'"`, for the presets `ARGS=--project=presets`,
    layout geometry only `ARGS="--project='layout · chromium'"`. Sweep: `make sweep`.
-3. CI builds Storybook once; four jobs share it, each with `--shard=i/4`. Tests run fully parallel, so a shard
-   splits by test, not by file. Playwright cuts shards by test count in project order, so `PWTEST_SHARD_WEIGHTS` in
-   `e2e.yml` gives each shard the number of tests that takes a quarter of the recorded time. After a big change to
-   the tests, recompute it from JSON reports: `make ci-times ARGS="weights 4 <report.json>..."`.
+3. CI builds Storybook once (`storybook.yml`) and runs the projects in parallel jobs, split with `--shard`. A PR runs
+   Pixel 8, iPhone 15, 1440p (with the visual baselines), layout and keyboard; the rest runs weekly. A new project needs
+   a row in one of the two lists there.
 4. A failure is a component bug until proved otherwise; do not loosen a check or a timeout to pass.
 5. Visual baselines (`visual.spec.ts`, one story per component, light and dark, 1440 × 900; only in the
    `1440p · chromium` project): after an intended change, `make e2e-run ARGS="visual.spec.ts

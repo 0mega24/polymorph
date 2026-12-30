@@ -3,12 +3,12 @@
 import { useId } from "react";
 import type { ComponentProps, ReactElement } from "react";
 
-import { useListboxItem } from "../../hooks/use-listbox.ts";
 import { checkGlyph } from "../../icons/builtin/check.tsx";
 import { ContextGlyph } from "../../icons/context-glyph.tsx";
 import { useDefaults } from "../../provider/defaults.ts";
 import { useComboboxContext } from "./combobox-context.ts";
 import { listboxVariants } from "./combobox.styles.ts";
+import { useListboxItem } from "./use-listbox.ts";
 
 export type ComboboxGroupProps = ComponentProps<"div"> & { label: string };
 

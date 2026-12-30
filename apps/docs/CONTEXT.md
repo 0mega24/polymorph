@@ -14,7 +14,7 @@ Do NOT load: `storybook-static/`, other stories, the component source beyond the
 ## Process
 
 1. One file per component group; stories for every variant, long content and RTL. Composition examples
-   (`examples.stories.tsx`) are stories too; `pages.yml` publishes the build on GitHub Pages.
+   (`examples.stories.tsx`) are stories too; `storybook.yml` tests the build and publishes it on GitHub Pages.
 2. Story ids come from the title and export names; e2e runs every story, so a new story is tested at once.
 3. Run `make run` to view (port 6006); `pnpm build-storybook` writes `storybook-static/`.
 4. `stories/theming.stories.tsx` feeds the README: its `// #region readme:<name>` parts become the code blocks (`make

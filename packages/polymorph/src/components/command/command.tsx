@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import type { ReactElement, ReactNode } from "react";
 
-import { ListboxContext, useListbox } from "../../hooks/use-listbox.ts";
 import { useDefaults } from "../../provider/defaults.ts";
+import { ListboxContext, useListbox } from "../combobox/use-listbox.ts";
 import { DialogTitle } from "../dialog/dialog-parts.tsx";
 import { Dialog, DialogContent } from "../dialog/dialog.tsx";
 import { matchesShortcut } from "./command-shortcut.ts";

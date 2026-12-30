@@ -1,35 +1,32 @@
 name: Nightly
 
+# Weekly: every device, every preset and every width, on the same Storybook build. By hand also the mutation tests.
+
 on:
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
     inputs:
       mutants:
-        description: Also run the mutation tests (about 50 min)
+        description: Also run the mutation tests (about 50 min, a report to read, not a gate)
         type: boolean
         default: false
 
 permissions: {}
 
 jobs:
-  width-sweep:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
+  storybook:
+    name: Storybook
+    uses: ./.github/workflows/storybook.yml
+    with:
+      full: true
     permissions:
       contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/dev-shell
-        with:
-          shell: default
-      - run: nix develop -c make sweep
+      pages: write
+      id-token: write
 
-  # By hand only: about 50 min, and a report to read, not a gate.
   mutants:
-    if: github.event_name == 'workflow_dispatch' && inputs.mutants
+    if: inputs.mutants
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
@@ -38,10 +35,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/dev-shell
-      - run: nix develop .#ci -c make mutants
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
+      - uses: ./.github/actions/setup
+      - run: pnpm mutants
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mutation-report
           path: reports/mutation/

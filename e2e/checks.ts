@@ -27,6 +27,18 @@ export function loadStories(): Story[] {
   });
 }
 
+/** The Default story of each component, else its first story. */
+export function onePerComponent(stories: readonly Story[]): string[] {
+  const byComponent = new Map<string, string[]>();
+  for (const { id } of stories) {
+    const component = id.split("--")[0] ?? id;
+    byComponent.set(component, [...(byComponent.get(component) ?? []), id]);
+  }
+  return [...byComponent]
+    .filter(([component]) => !component.startsWith("demo-"))
+    .map(([component, ids]) => ids.find((id) => id === `${component}--default`) ?? ids[0] ?? component);
+}
+
 /** `globals` uses Storybook's URL format, e.g. "preset:aOtf7KZr2Cdk;theme:dark". */
 export async function openStory(page: Page, id: string, globals = ""): Promise<void> {
   const suffix = globals === "" ? "" : `&globals=${globals}`;

@@ -180,3 +180,27 @@ test("the lock button does not submit a form", async () => {
 
   expect(submitted).toBe(false);
 });
+
+test("a change of the box size makes the map measure itself again", async () => {
+  const observers: (() => void)[] = [];
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      public observe = vi.fn<() => void>();
+      public disconnect = vi.fn<() => void>();
+      public constructor(onResize: () => void) {
+        observers.push(onResize);
+      }
+    },
+  );
+  const { Map: LeafletMap } = await import("leaflet");
+  const measure = vi.spyOn(LeafletMap.prototype, "invalidateSize");
+  const { container } = render(<MapFrame {...BASE} layers={[]} />);
+  await mapElement(container);
+  measure.mockClear();
+  observers[0]?.();
+
+  expect(measure).toHaveBeenCalledTimes(1);
+
+  measure.mockRestore();
+});
