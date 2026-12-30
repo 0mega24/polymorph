@@ -1,1 +1,1 @@
-export { PasswordStrength } from "@omega24/polymorph";
+export { PasswordStrength } from "@omega24/polymorph/inputs";

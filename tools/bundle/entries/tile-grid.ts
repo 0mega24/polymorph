@@ -1,1 +1,1 @@
-export { TileGrid } from "@omega24/polymorph";
+export { TileGrid } from "@omega24/polymorph/site";

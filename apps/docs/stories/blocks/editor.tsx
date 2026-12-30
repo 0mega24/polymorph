@@ -1,15 +1,5 @@
-import {
-  Button,
-  ColorInput,
-  Field,
-  FieldGroup,
-  FieldLabel,
-  FileDrop,
-  Input,
-  NumberInput,
-  TagsInput,
-  toast,
-} from "@omega24/polymorph";
+import { Button, Field, FieldGroup, FieldLabel, Input, toast } from "@omega24/polymorph";
+import { ColorInput, FileDrop, NumberInput, TagsInput } from "@omega24/polymorph/inputs";
 import { useState } from "react";
 import type { ReactElement } from "react";
 

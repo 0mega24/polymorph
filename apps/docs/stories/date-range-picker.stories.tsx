@@ -1,4 +1,5 @@
-import { DateRangePicker, Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@omega24/polymorph";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@omega24/polymorph";
+import { DateRangePicker } from "@omega24/polymorph/dates";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const labels = { previousMonth: "Previous month", nextMonth: "Next month" };

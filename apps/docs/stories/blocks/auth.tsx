@@ -1,13 +1,5 @@
-import {
-  Button,
-  Field,
-  FieldGroup,
-  FieldLabel,
-  Input,
-  OtpInput,
-  PasswordInput,
-  PasswordStrength,
-} from "@omega24/polymorph";
+import { Button, Field, FieldGroup, FieldLabel, Input } from "@omega24/polymorph";
+import { OtpInput, PasswordInput, PasswordStrength } from "@omega24/polymorph/inputs";
 import { useState } from "react";
 import type { ReactElement } from "react";
 

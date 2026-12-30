@@ -1,1 +1,1 @@
-export { SiteFooter } from "@omega24/polymorph";
+export { SiteFooter } from "@omega24/polymorph/site";

@@ -1,1 +1,1 @@
-export { DatePicker } from "@omega24/polymorph";
+export { DatePicker } from "@omega24/polymorph/dates";

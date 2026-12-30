@@ -1,4 +1,5 @@
-import { Freshness, PolymorphProvider, Skeleton, Stat } from "@omega24/polymorph";
+import { PolymorphProvider, Skeleton, Stat } from "@omega24/polymorph";
+import { Freshness } from "@omega24/polymorph/dates";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const NOW = "2026-12-12T09:00:00Z";

@@ -1,4 +1,5 @@
-import { Button, SiteHeader, SiteHeaderSheetMenu } from "@omega24/polymorph";
+import { Button } from "@omega24/polymorph";
+import { SiteHeader, SiteHeaderSheetMenu } from "@omega24/polymorph/site";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const LINKS = ["Product", "Docs", "Pricing", "Changelog"];

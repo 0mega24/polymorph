@@ -1,1 +1,1 @@
-export { RelativeTime } from "@omega24/polymorph";
+export { RelativeTime } from "@omega24/polymorph/dates";

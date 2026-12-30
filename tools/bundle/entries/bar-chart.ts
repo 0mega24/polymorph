@@ -1,1 +1,1 @@
-export { BarChart } from "@omega24/polymorph";
+export { BarChart } from "@omega24/polymorph/charts";

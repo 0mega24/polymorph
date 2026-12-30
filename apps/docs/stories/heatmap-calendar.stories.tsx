@@ -1,5 +1,5 @@
-import { HeatmapCalendar } from "@omega24/polymorph";
-import type { HeatmapDay } from "@omega24/polymorph";
+import { HeatmapCalendar } from "@omega24/polymorph/charts";
+import type { HeatmapDay } from "@omega24/polymorph/charts";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

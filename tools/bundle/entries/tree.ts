@@ -1,1 +1,1 @@
-export { Tree, TreeItem } from "@omega24/polymorph";
+export { Tree, TreeItem } from "@omega24/polymorph/workspace";

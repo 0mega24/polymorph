@@ -1,20 +1,6 @@
-import {
-  Button,
-  Combobox,
-  ComboboxContent,
-  ComboboxInput,
-  ComboboxItem,
-  Command,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  Field,
-  FieldLabel,
-  KbdGroup,
-  Kbd,
-  MultiSelect,
-} from "@omega24/polymorph";
+import { Button, Field, FieldLabel, KbdGroup, Kbd } from "@omega24/polymorph";
+import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, MultiSelect } from "@omega24/polymorph/inputs";
+import { Command, CommandGroup, CommandInput, CommandItem, CommandList } from "@omega24/polymorph/workspace";
 import { useState } from "react";
 import type { ReactElement } from "react";
 

@@ -1,4 +1,4 @@
-import { Pane } from "@omega24/polymorph";
+import { Pane } from "@omega24/polymorph/workspace";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

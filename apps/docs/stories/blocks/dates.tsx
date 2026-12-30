@@ -1,15 +1,7 @@
-import {
-  Button,
-  DatePicker,
-  DateRangePicker,
-  Field,
-  FieldGroup,
-  FieldLabel,
-  Input,
-  MonthView,
-  MonthViewEvent,
-} from "@omega24/polymorph";
-import type { DateRange, MonthViewEventProps } from "@omega24/polymorph";
+import { Button, Field, FieldGroup, FieldLabel, Input } from "@omega24/polymorph";
+import type { DateRange } from "@omega24/polymorph";
+import { DatePicker, DateRangePicker, MonthView, MonthViewEvent } from "@omega24/polymorph/dates";
+import type { MonthViewEventProps } from "@omega24/polymorph/dates";
 import { useState } from "react";
 import type { ReactElement } from "react";
 

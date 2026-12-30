@@ -1,13 +1,6 @@
-import {
-  Kbd,
-  StatusBar,
-  StatusBarChip,
-  StatusBarHints,
-  StatusBarTab,
-  StatusBarTabs,
-  ThemeScope,
-} from "@omega24/polymorph";
+import { Kbd, ThemeScope } from "@omega24/polymorph";
 import { DEFAULT_CONFIG, encode } from "@omega24/polymorph/preset";
+import { StatusBar, StatusBarChip, StatusBarHints, StatusBarTab, StatusBarTabs } from "@omega24/polymorph/workspace";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";

@@ -1,20 +1,6 @@
-import {
-  Avatar,
-  AvatarFallback,
-  Card,
-  CardContent,
-  CardHeader,
-  Container,
-  Eyebrow,
-  Heading,
-  Progress,
-  Prose,
-  PullQuote,
-  Section,
-  Sidenote,
-  Sparkline,
-  Stat,
-} from "@omega24/polymorph";
+import { Avatar, AvatarFallback, Card, CardContent, CardHeader, Heading, Progress, Stat } from "@omega24/polymorph";
+import { Sparkline } from "@omega24/polymorph/charts";
+import { Container, Eyebrow, Prose, PullQuote, Section, Sidenote } from "@omega24/polymorph/site";
 import type { ReactElement } from "react";
 
 import { COL_5, COL_7, Cards, Foot, LEAD, LinkButton, Nav, Rail, SPLIT } from "../chrome.tsx";

@@ -1,1 +1,1 @@
-export { Pane } from "@omega24/polymorph";
+export { Pane } from "@omega24/polymorph/workspace";

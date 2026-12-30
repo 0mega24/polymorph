@@ -2,13 +2,13 @@
 
 import type { ComponentProps, KeyboardEvent, ReactElement } from "react";
 
-import { useListboxContext } from "../../hooks/use-listbox.ts";
 import { chevronDownGlyph } from "../../icons/builtin/chevron-down.tsx";
 import { ContextGlyph } from "../../icons/context-glyph.tsx";
 import { useDefaults } from "../../provider/defaults.ts";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../input-group/input-group.tsx";
 import { PopoverAnchor } from "../popover/popover.tsx";
 import { useComboboxContext } from "./combobox-context.ts";
+import { useListboxContext } from "./use-listbox.ts";
 
 export type ComboboxInputProps = Omit<ComponentProps<typeof InputGroupInput>, "value" | "defaultValue" | "disabled">;
 

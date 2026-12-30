@@ -1,4 +1,4 @@
-import { Rating } from "@omega24/polymorph";
+import { Rating } from "@omega24/polymorph/inputs";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

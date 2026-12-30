@@ -10,7 +10,6 @@ import {
   ItemMedia,
   ItemSeparator,
   ItemTitle,
-  Price,
   Progress,
   Stat,
   Table,
@@ -20,6 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "@omega24/polymorph";
+import { Price } from "@omega24/polymorph/site";
 import type { ReactElement } from "react";
 
 import { usd } from "./format.ts";

@@ -1,1 +1,1 @@
-export { StatusBar, StatusBarChip, StatusBarHints, StatusBarTab, StatusBarTabs } from "@omega24/polymorph";
+export { StatusBar, StatusBarChip, StatusBarHints, StatusBarTab, StatusBarTabs } from "@omega24/polymorph/workspace";

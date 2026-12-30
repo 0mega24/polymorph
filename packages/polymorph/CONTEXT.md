@@ -19,7 +19,8 @@ component folder (open only the one you change).
 1. Components: follow `src/components/CONTEXT.md`. Preset engine: follow `src/preset/CONTEXT.md`.
 2. Provider (`src/provider/`), hooks, icons (`src/icons/`, adapters per icon library), CLI (`src/cli/`): change
    the file, add or update its `*.test.ts(x)` beside it.
-3. A new public import: export it from `src/index.ts`, or add an `exports` subpath in `package.json`; then add a
+3. A new public part: export it from `src/index.ts` (core) or its group (`src/<group>/index.ts`). A new group also needs
+   an `exports` subpath in `package.json`; the source paths in `../../tsconfig.base.json` find it. Then add a
    bundle entry (see `../../tools/bundle/CONTEXT.md`).
 4. Mark a file `"use client"` only when it uses state, effects, context or Radix.
 5. Do not change the build (`tsc`, per-file ESM), `sideEffects` or the exports shape without the owner.

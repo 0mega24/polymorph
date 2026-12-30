@@ -1,1 +1,1 @@
-export { Sparkline } from "@omega24/polymorph";
+export { Sparkline } from "@omega24/polymorph/charts";

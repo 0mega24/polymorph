@@ -2,104 +2,105 @@
 
 One row per public component group. Gzip: bytes its bundle entry adds (minified, gzipped, React and
 tailwind-merge external); a shared entry is named; — when the group has no entry. Client: a file in the group
-starts with `"use client"`.
+starts with `"use client"`. Import: `core` is `@omega24/polymorph`, any other name is `@omega24/polymorph/<name>`.
 
-| Group | Radix primitive | Client or server | Gzip (B) | Story |
-| --- | --- | --- | --- | --- |
-| accordion | Accordion | client | 11445 | [story](../../../../apps/docs/stories/accordion.stories.tsx) |
-| alert | none | server-safe | 1599 | [story](../../../../apps/docs/stories/alert.stories.tsx) |
-| alert-dialog | AlertDialog | client | 19779 | [story](../../../../apps/docs/stories/alert-dialog.stories.tsx) |
-| app-shell | none | server-safe | 2833 | [story](../../../../apps/docs/stories/app-shell.stories.tsx) |
-| aspect-ratio | none | server-safe | 613 | [story](../../../../apps/docs/stories/aspect-ratio.stories.tsx) |
-| avatar | Avatar | client | 4355 | [story](../../../../apps/docs/stories/avatar.stories.tsx) |
-| badge | none | server-safe | 2455 | [story](../../../../apps/docs/stories/badge.stories.tsx) |
-| bar-chart | none | server-safe | 3416 | [story](../../../../apps/docs/stories/bar-chart.stories.tsx) |
-| breadcrumb | none | server-safe | 2158 | [story](../../../../apps/docs/stories/breadcrumb.stories.tsx) |
-| button | none | server-safe | 2468 | [story](../../../../apps/docs/stories/button.stories.tsx) |
-| button-group | Separator | client | 4586 | [story](../../../../apps/docs/stories/button-group.stories.tsx) |
-| calendar | none | client | 4289 | [story](../../../../apps/docs/stories/calendar.stories.tsx) |
-| card | none | server-safe | 1095 | [story](../../../../apps/docs/stories/card.stories.tsx) |
-| center | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/center.stories.tsx) |
-| checkbox | Checkbox | client | 8017 | [story](../../../../apps/docs/stories/checkbox.stories.tsx) |
-| cluster | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cluster.stories.tsx) |
-| code-block | none | server-safe | 641 | [story](../../../../apps/docs/stories/code-block.stories.tsx) |
-| collapsible | Collapsible | client | — | [story](../../../../apps/docs/stories/collapsible.stories.tsx) |
-| color-input | none | client | 3069 | [story](../../../../apps/docs/stories/color-input.stories.tsx) |
-| combobox | none | client | 32549 | [story](../../../../apps/docs/stories/combobox.stories.tsx) |
-| command | none | client | 23263 | [story](../../../../apps/docs/stories/command.stories.tsx) |
-| container | none | server-safe | 447 | [story](../../../../apps/docs/stories/container.stories.tsx) |
-| context-menu | ContextMenu | client | 36404 | [story](../../../../apps/docs/stories/context-menu.stories.tsx) |
-| copy-button | none | client | 3228 | [story](../../../../apps/docs/stories/copy-button.stories.tsx) |
-| cover | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cover.stories.tsx) |
-| date-picker | none | client | 34304 | [story](../../../../apps/docs/stories/date-picker.stories.tsx) |
-| dated-list | none | server-safe | 1753 | [story](../../../../apps/docs/stories/dated-list.stories.tsx) |
-| description-list | none | server-safe | 784 | [story](../../../../apps/docs/stories/description-list.stories.tsx) |
-| dialog | Dialog | client | 19419 | [story](../../../../apps/docs/stories/dialog.stories.tsx) |
-| drag-handle | Dialog | client | 5091 | [story](../../../../apps/docs/stories/drag-handle.stories.tsx) |
-| dropdown-menu | DropdownMenu | client | 36283 | [story](../../../../apps/docs/stories/dropdown-menu.stories.tsx) |
-| empty | none | server-safe | 1693 | [story](../../../../apps/docs/stories/empty.stories.tsx) |
-| eyebrow | none | server-safe | 1383 | [story](../../../../apps/docs/stories/eyebrow.stories.tsx) |
-| field | none | server-safe | 2350 | [story](../../../../apps/docs/stories/field.stories.tsx) |
-| file-drop | none | client | 1230 | [story](../../../../apps/docs/stories/file-drop.stories.tsx) |
-| frame | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/frame.stories.tsx) |
-| freshness | none | client | 1537 | [story](../../../../apps/docs/stories/freshness.stories.tsx) |
-| grid | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/grid.stories.tsx) |
-| heading | none | server-safe | 2155 | [story](../../../../apps/docs/stories/heading.stories.tsx) |
-| heatmap-calendar | none | server-safe | 916 | [story](../../../../apps/docs/stories/heatmap-calendar.stories.tsx) |
-| input | none | server-safe | 816 | [story](../../../../apps/docs/stories/input.stories.tsx) |
-| input-group | none | client | 3732 | [story](../../../../apps/docs/stories/input-group.stories.tsx) |
-| item | none | server-safe | 2956 | [story](../../../../apps/docs/stories/item.stories.tsx) |
-| kbd | none | server-safe | 710 | [story](../../../../apps/docs/stories/kbd.stories.tsx) |
-| label | none | server-safe | 595 | [story](../../../../apps/docs/stories/label.stories.tsx) |
-| meter | none | server-safe | 726 | [story](../../../../apps/docs/stories/meter.stories.tsx) |
-| month-view | none | server-safe | 4101 | [story](../../../../apps/docs/stories/month-view.stories.tsx) |
-| multi-select | none | client | 33256 | [story](../../../../apps/docs/stories/multi-select.stories.tsx) |
-| native-select | none | server-safe | 2027 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
-| number-input | none | client | 4425 | [story](../../../../apps/docs/stories/number-input.stories.tsx) |
-| ordered-list | none | client | 3728 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
-| otp-input | none | server-safe | 1212 | [story](../../../../apps/docs/stories/otp-input.stories.tsx) |
-| overlay | none | server-safe | — | — |
-| pagination | none | client | 3677 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
-| pane | none | server-safe | 716 | [story](../../../../apps/docs/stories/pane.stories.tsx) |
-| password-input | none | client | 4477 | [story](../../../../apps/docs/stories/password-input.stories.tsx) |
-| password-strength | none | server-safe | 759 | [story](../../../../apps/docs/stories/password-strength.stories.tsx) |
-| popover | Popover | client | 29150 | [story](../../../../apps/docs/stories/popover.stories.tsx) |
-| price | none | server-safe | 638 | [story](../../../../apps/docs/stories/price.stories.tsx) |
-| progress | none | server-safe | 870 | [story](../../../../apps/docs/stories/progress.stories.tsx) |
-| prose | none | server-safe | 890 | [story](../../../../apps/docs/stories/prose.stories.tsx) |
-| radial-meter | none | server-safe | 1548 | [story](../../../../apps/docs/stories/radial-meter.stories.tsx) |
-| radio-group | RadioGroup | client | 12780 | [story](../../../../apps/docs/stories/radio-group.stories.tsx) |
-| rating | none | server-safe | 990 | [story](../../../../apps/docs/stories/rating.stories.tsx) |
-| reel | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/reel.stories.tsx) |
-| relative-time | none | server-safe | 851 | [story](../../../../apps/docs/stories/relative-time.stories.tsx) |
-| scroll-area | none | server-safe | 701 | [story](../../../../apps/docs/stories/scroll-area.stories.tsx) |
-| section | none | server-safe | 1668 | [story](../../../../apps/docs/stories/section.stories.tsx) |
-| separator | none | server-safe | 626 | [story](../../../../apps/docs/stories/separator.stories.tsx) |
-| sheet | Dialog | client | 19432 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
-| sidebar-layout | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/sidebar-layout.stories.tsx) |
-| site-footer | none | server-safe | 589 | [story](../../../../apps/docs/stories/site-footer.stories.tsx) |
-| site-header | none | client | 3364 | [story](../../../../apps/docs/stories/site-header.stories.tsx) |
-| skeleton | none | server-safe | 561 | [story](../../../../apps/docs/stories/skeleton.stories.tsx) |
-| slider | Slider | client | 13679 | [story](../../../../apps/docs/stories/slider.stories.tsx) |
-| sonner | Direction | client | 11842 (toaster entry) | [story](../../../../apps/docs/stories/sonner.stories.tsx) |
-| sparkline | none | server-safe | 1738 | [story](../../../../apps/docs/stories/sparkline.stories.tsx) |
-| spinner | none | server-safe | 856 | [story](../../../../apps/docs/stories/spinner.stories.tsx) |
-| splitter | none | client | 1894 | [story](../../../../apps/docs/stories/splitter.stories.tsx) |
-| stack | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/stack.stories.tsx) |
-| stat | none | server-safe | 836 | [story](../../../../apps/docs/stories/stat.stories.tsx) |
-| status | none | server-safe | 887 | [story](../../../../apps/docs/stories/status.stories.tsx) |
-| status-bar | none | server-safe | 1698 | [story](../../../../apps/docs/stories/status-bar.stories.tsx) |
-| steps | none | server-safe | 2067 | [story](../../../../apps/docs/stories/steps.stories.tsx) |
-| switch | Switch | client | 6636 | [story](../../../../apps/docs/stories/switch.stories.tsx) |
-| switcher | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/switcher.stories.tsx) |
-| table | none | server-safe | 1296 | [story](../../../../apps/docs/stories/table.stories.tsx) |
-| tabs | Tabs | client | 11576 | [story](../../../../apps/docs/stories/tabs.stories.tsx) |
-| tag | none | server-safe | 2059 | [story](../../../../apps/docs/stories/tag.stories.tsx) |
-| tags-input | none | client | 3644 | [story](../../../../apps/docs/stories/tags-input.stories.tsx) |
-| textarea | none | server-safe | 779 | [story](../../../../apps/docs/stories/textarea.stories.tsx) |
-| tile-grid | none | server-safe | 632 | [story](../../../../apps/docs/stories/tile-grid.stories.tsx) |
-| time-series | none | client | 4366 | [story](../../../../apps/docs/stories/time-series.stories.tsx) |
-| toggle | Toggle | client | 5207 | [story](../../../../apps/docs/stories/toggle.stories.tsx) |
-| toggle-group | ToggleGroup | client | 11801 | [story](../../../../apps/docs/stories/toggle-group.stories.tsx) |
-| tooltip | Tooltip | client | 24781 | [story](../../../../apps/docs/stories/tooltip.stories.tsx) |
-| tree | none | client | 2274 | [story](../../../../apps/docs/stories/tree.stories.tsx) |
+| Group | Import | Radix primitive | Client or server | Gzip (B) | Story |
+| --- | --- | --- | --- | --- | --- |
+| accordion | core | Accordion | client | 11445 | [story](../../../../apps/docs/stories/accordion.stories.tsx) |
+| alert | core | none | server-safe | 1599 | [story](../../../../apps/docs/stories/alert.stories.tsx) |
+| alert-dialog | core | AlertDialog | client | 19779 | [story](../../../../apps/docs/stories/alert-dialog.stories.tsx) |
+| app-shell | core | none | server-safe | 2833 | [story](../../../../apps/docs/stories/app-shell.stories.tsx) |
+| aspect-ratio | core | none | server-safe | 613 | [story](../../../../apps/docs/stories/aspect-ratio.stories.tsx) |
+| avatar | core | Avatar | client | 4355 | [story](../../../../apps/docs/stories/avatar.stories.tsx) |
+| badge | core | none | server-safe | 2455 | [story](../../../../apps/docs/stories/badge.stories.tsx) |
+| bar-chart | charts | none | server-safe | 3416 | [story](../../../../apps/docs/stories/bar-chart.stories.tsx) |
+| breadcrumb | core | none | server-safe | 2158 | [story](../../../../apps/docs/stories/breadcrumb.stories.tsx) |
+| button | core | none | server-safe | 2468 | [story](../../../../apps/docs/stories/button.stories.tsx) |
+| button-group | core | Separator | client | 4586 | [story](../../../../apps/docs/stories/button-group.stories.tsx) |
+| calendar | dates | none | client | 4293 | [story](../../../../apps/docs/stories/calendar.stories.tsx) |
+| card | core | none | server-safe | 1107 | [story](../../../../apps/docs/stories/card.stories.tsx) |
+| center | core | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/center.stories.tsx) |
+| checkbox | core | Checkbox | client | 8017 | [story](../../../../apps/docs/stories/checkbox.stories.tsx) |
+| cluster | core | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cluster.stories.tsx) |
+| code-block | site | none | server-safe | 641 | [story](../../../../apps/docs/stories/code-block.stories.tsx) |
+| collapsible | core | Collapsible | client | — | [story](../../../../apps/docs/stories/collapsible.stories.tsx) |
+| color-input | inputs | none | client | 3064 | [story](../../../../apps/docs/stories/color-input.stories.tsx) |
+| combobox | inputs | none | client | 32789 | [story](../../../../apps/docs/stories/combobox.stories.tsx) |
+| command | workspace | none | client | 23408 | [story](../../../../apps/docs/stories/command.stories.tsx) |
+| container | site | none | server-safe | 447 | [story](../../../../apps/docs/stories/container.stories.tsx) |
+| context-menu | core | ContextMenu | client | 36404 | [story](../../../../apps/docs/stories/context-menu.stories.tsx) |
+| copy-button | core | none | client | 3228 | [story](../../../../apps/docs/stories/copy-button.stories.tsx) |
+| cover | core | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/cover.stories.tsx) |
+| date-picker | dates | none | client | 34323 | [story](../../../../apps/docs/stories/date-picker.stories.tsx) |
+| dated-list | dates | none | server-safe | 1758 | [story](../../../../apps/docs/stories/dated-list.stories.tsx) |
+| description-list | core | none | server-safe | 784 | [story](../../../../apps/docs/stories/description-list.stories.tsx) |
+| dialog | core | Dialog | client | 19419 | [story](../../../../apps/docs/stories/dialog.stories.tsx) |
+| drag-handle | workspace | Dialog | client | 5067 | [story](../../../../apps/docs/stories/drag-handle.stories.tsx) |
+| dropdown-menu | core | DropdownMenu | client | 36283 | [story](../../../../apps/docs/stories/dropdown-menu.stories.tsx) |
+| empty | core | none | server-safe | 1693 | [story](../../../../apps/docs/stories/empty.stories.tsx) |
+| eyebrow | site | none | server-safe | 1380 | [story](../../../../apps/docs/stories/eyebrow.stories.tsx) |
+| field | core | none | server-safe | 2350 | [story](../../../../apps/docs/stories/field.stories.tsx) |
+| file-drop | inputs | none | client | 1230 | [story](../../../../apps/docs/stories/file-drop.stories.tsx) |
+| frame | core | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/frame.stories.tsx) |
+| freshness | dates | none | client | 1537 | [story](../../../../apps/docs/stories/freshness.stories.tsx) |
+| grid | core | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/grid.stories.tsx) |
+| heading | core | none | server-safe | 2155 | [story](../../../../apps/docs/stories/heading.stories.tsx) |
+| heatmap-calendar | charts | none | server-safe | 916 | [story](../../../../apps/docs/stories/heatmap-calendar.stories.tsx) |
+| input | core | none | server-safe | 816 | [story](../../../../apps/docs/stories/input.stories.tsx) |
+| input-group | core | none | client | 3732 | [story](../../../../apps/docs/stories/input-group.stories.tsx) |
+| item | core | none | server-safe | 2956 | [story](../../../../apps/docs/stories/item.stories.tsx) |
+| kbd | core | none | server-safe | 710 | [story](../../../../apps/docs/stories/kbd.stories.tsx) |
+| label | core | none | server-safe | 595 | [story](../../../../apps/docs/stories/label.stories.tsx) |
+| map-frame | map-frame | none | client | 51009 | [story](../../../../apps/docs/stories/map-frame.stories.tsx) |
+| meter | core | none | server-safe | 726 | [story](../../../../apps/docs/stories/meter.stories.tsx) |
+| month-view | dates | none | server-safe | 4093 | [story](../../../../apps/docs/stories/month-view.stories.tsx) |
+| multi-select | inputs | none | client | 33576 | [story](../../../../apps/docs/stories/multi-select.stories.tsx) |
+| native-select | core | none | server-safe | 2027 | [story](../../../../apps/docs/stories/native-select.stories.tsx) |
+| number-input | inputs | none | client | 4422 | [story](../../../../apps/docs/stories/number-input.stories.tsx) |
+| ordered-list | workspace | none | client | 3723 | [story](../../../../apps/docs/stories/ordered-list.stories.tsx) |
+| otp-input | inputs | none | server-safe | 1212 | [story](../../../../apps/docs/stories/otp-input.stories.tsx) |
+| overlay | core | none | server-safe | — | — |
+| pagination | core | none | client | 3682 | [story](../../../../apps/docs/stories/pagination.stories.tsx) |
+| pane | workspace | none | server-safe | 716 | [story](../../../../apps/docs/stories/pane.stories.tsx) |
+| password-input | inputs | none | client | 4467 | [story](../../../../apps/docs/stories/password-input.stories.tsx) |
+| password-strength | inputs | none | server-safe | 759 | [story](../../../../apps/docs/stories/password-strength.stories.tsx) |
+| popover | core | Popover | client | 29150 | [story](../../../../apps/docs/stories/popover.stories.tsx) |
+| price | site | none | server-safe | 638 | [story](../../../../apps/docs/stories/price.stories.tsx) |
+| progress | core | none | server-safe | 870 | [story](../../../../apps/docs/stories/progress.stories.tsx) |
+| prose | site | none | server-safe | 890 | [story](../../../../apps/docs/stories/prose.stories.tsx) |
+| radial-meter | charts | none | server-safe | 1552 | [story](../../../../apps/docs/stories/radial-meter.stories.tsx) |
+| radio-group | core | RadioGroup | client | 12780 | [story](../../../../apps/docs/stories/radio-group.stories.tsx) |
+| rating | inputs | none | server-safe | 990 | [story](../../../../apps/docs/stories/rating.stories.tsx) |
+| reel | core | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/reel.stories.tsx) |
+| relative-time | dates | none | server-safe | 851 | [story](../../../../apps/docs/stories/relative-time.stories.tsx) |
+| scroll-area | core | none | server-safe | 701 | [story](../../../../apps/docs/stories/scroll-area.stories.tsx) |
+| section | site | none | server-safe | 1668 | [story](../../../../apps/docs/stories/section.stories.tsx) |
+| separator | core | none | server-safe | 626 | [story](../../../../apps/docs/stories/separator.stories.tsx) |
+| sheet | core | Dialog | client | 19432 | [story](../../../../apps/docs/stories/sheet.stories.tsx) |
+| sidebar-layout | core | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/sidebar-layout.stories.tsx) |
+| site-footer | site | none | server-safe | 589 | [story](../../../../apps/docs/stories/site-footer.stories.tsx) |
+| site-header | site | none | client | 3375 | [story](../../../../apps/docs/stories/site-header.stories.tsx) |
+| skeleton | core | none | server-safe | 561 | [story](../../../../apps/docs/stories/skeleton.stories.tsx) |
+| slider | core | Slider | client | 13679 | [story](../../../../apps/docs/stories/slider.stories.tsx) |
+| sonner | core | Direction | client | 11842 (toaster entry) | [story](../../../../apps/docs/stories/sonner.stories.tsx) |
+| sparkline | charts | none | server-safe | 1738 | [story](../../../../apps/docs/stories/sparkline.stories.tsx) |
+| spinner | core | none | server-safe | 856 | [story](../../../../apps/docs/stories/spinner.stories.tsx) |
+| splitter | workspace | none | client | 1885 | [story](../../../../apps/docs/stories/splitter.stories.tsx) |
+| stack | core | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/stack.stories.tsx) |
+| stat | core | none | server-safe | 836 | [story](../../../../apps/docs/stories/stat.stories.tsx) |
+| status | core | none | server-safe | 887 | [story](../../../../apps/docs/stories/status.stories.tsx) |
+| status-bar | workspace | none | server-safe | 1700 | [story](../../../../apps/docs/stories/status-bar.stories.tsx) |
+| steps | core | none | server-safe | 2067 | [story](../../../../apps/docs/stories/steps.stories.tsx) |
+| switch | core | Switch | client | 6636 | [story](../../../../apps/docs/stories/switch.stories.tsx) |
+| switcher | core | none | server-safe | 2781 (layout entry) | [story](../../../../apps/docs/stories/switcher.stories.tsx) |
+| table | core | none | server-safe | 1296 | [story](../../../../apps/docs/stories/table.stories.tsx) |
+| tabs | core | Tabs | client | 11576 | [story](../../../../apps/docs/stories/tabs.stories.tsx) |
+| tag | core | none | server-safe | 2059 | [story](../../../../apps/docs/stories/tag.stories.tsx) |
+| tags-input | inputs | none | client | 3648 | [story](../../../../apps/docs/stories/tags-input.stories.tsx) |
+| textarea | core | none | server-safe | 779 | [story](../../../../apps/docs/stories/textarea.stories.tsx) |
+| tile-grid | site | none | server-safe | 632 | [story](../../../../apps/docs/stories/tile-grid.stories.tsx) |
+| time-series | charts | none | client | 4366 | [story](../../../../apps/docs/stories/time-series.stories.tsx) |
+| toggle | core | Toggle | client | 5207 | [story](../../../../apps/docs/stories/toggle.stories.tsx) |
+| toggle-group | core | ToggleGroup | client | 11801 | [story](../../../../apps/docs/stories/toggle-group.stories.tsx) |
+| tooltip | core | Tooltip | client | 24781 | [story](../../../../apps/docs/stories/tooltip.stories.tsx) |
+| tree | workspace | none | client | 2273 | [story](../../../../apps/docs/stories/tree.stories.tsx) |

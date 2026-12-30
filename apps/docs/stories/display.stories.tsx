@@ -1,4 +1,6 @@
-import { RelativeTime, Sparkline, Stat } from "@omega24/polymorph";
+import { Stat } from "@omega24/polymorph";
+import { Sparkline } from "@omega24/polymorph/charts";
+import { RelativeTime } from "@omega24/polymorph/dates";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect } from "react";
 

@@ -1,1 +1,1 @@
-export { Price } from "@omega24/polymorph";
+export { Price } from "@omega24/polymorph/site";

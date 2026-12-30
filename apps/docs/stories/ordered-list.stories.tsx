@@ -1,4 +1,5 @@
-import { ItemContent, ItemDescription, ItemTitle, OrderedList, OrderedListItem } from "@omega24/polymorph";
+import { ItemContent, ItemDescription, ItemTitle } from "@omega24/polymorph";
+import { OrderedList, OrderedListItem } from "@omega24/polymorph/workspace";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import type { ReactElement } from "react";

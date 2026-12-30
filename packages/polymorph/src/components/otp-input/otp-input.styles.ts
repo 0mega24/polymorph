@@ -5,5 +5,5 @@ export const cells = [
   "w-full max-w-[calc(var(--otp-length)*2ch+1.25ch+1.5rem+2px)] font-mono text-lg pointer-fine:text-lg tracking-[1ch] tabular-nums",
   "ps-[calc(0.75rem+0.25ch)] bg-no-repeat [background-position:0.75rem_0]",
   "[background-size:calc(var(--otp-length)*2ch)_100%]",
-  "[background-image:repeating-linear-gradient(90deg,var(--color-muted)_0_1.5ch,transparent_1.5ch_2ch)]",
+  "[background-image:repeating-linear-gradient(90deg,var(--muted)_0_1.5ch,transparent_1.5ch_2ch)]",
 ].join(" ");

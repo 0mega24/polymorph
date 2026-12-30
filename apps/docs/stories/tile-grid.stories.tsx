@@ -13,8 +13,8 @@ import {
   ItemMedia,
   ItemTitle,
   Status,
-  TileGrid,
 } from "@omega24/polymorph";
+import { TileGrid } from "@omega24/polymorph/site";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const tiles = (count: number) =>

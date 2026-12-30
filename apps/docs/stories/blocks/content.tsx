@@ -5,9 +5,9 @@ import {
   ItemGroup,
   ItemTitle,
   PaginationControl,
-  RelativeTime,
   ScrollArea,
 } from "@omega24/polymorph";
+import { RelativeTime } from "@omega24/polymorph/dates";
 import { useState } from "react";
 import type { ReactElement } from "react";
 

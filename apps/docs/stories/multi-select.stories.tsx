@@ -1,13 +1,5 @@
-import {
-  ComboboxContent,
-  ComboboxGroup,
-  ComboboxInput,
-  ComboboxItem,
-  Field,
-  FieldLabel,
-  MultiSelect,
-  PolymorphProvider,
-} from "@omega24/polymorph";
+import { Field, FieldLabel, PolymorphProvider } from "@omega24/polymorph";
+import { ComboboxContent, ComboboxGroup, ComboboxInput, ComboboxItem, MultiSelect } from "@omega24/polymorph/inputs";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import type { ReactElement } from "react";

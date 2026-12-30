@@ -1,6 +1,7 @@
 // Tailwind rules oxlint can't check, for library source:
 // 1. No physical-direction classes (ml-, pr-, left-, text-right, …): use logical ones (ms-, pe-, start-, text-end) so RTL works.
 // 2. No hover-only reveals: anything shown on group/peer hover must also show on focus or on touch screens.
+// 3. No var(--color-*): Tailwind sets those on :root, so a dark or ThemeScope part keeps the page's colour. Use var(--muted).
 // Run: node scripts/lint-classes.ts  (part of `pnpm lint`)
 import fs from "node:fs";
 import path from "node:path";
@@ -13,6 +14,8 @@ const ALTERNATIVE =
   /(?:^|:)(?:group-focus-within|peer-focus-visible|group-focus-visible|focus-within|focus-visible|pointer-coarse):/u;
 const STRING_LITERAL = /(?<quote>["'`])(?<text>(?:(?!\k<quote>)[^\\]|\\.)*)\k<quote>/gu;
 
+const ROOT_COLOR = /--color-/u;
+
 function problemsInString(text: string): string[] {
   const tokens = text.split(/\s+/u).filter(Boolean);
   return tokens.flatMap((token) => {
@@ -23,6 +26,9 @@ function problemsInString(text: string): string[] {
     }
     if (REVEAL.test(token) && !tokens.some((other) => ALTERNATIVE.test(other))) {
       problems.push(`hover-only reveal "${token}": also reveal on focus-within/focus-visible or pointer-coarse`);
+    }
+    if (ROOT_COLOR.test(token)) {
+      problems.push(`root colour "${token}": use the theme variable, e.g. var(--muted), not var(--color-muted)`);
     }
     return problems;
   });

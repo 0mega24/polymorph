@@ -1,1 +1,1 @@
-export { Rating } from "@omega24/polymorph";
+export { Rating } from "@omega24/polymorph/inputs";

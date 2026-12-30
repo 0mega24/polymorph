@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 
-import type { Listbox } from "../../hooks/use-listbox.ts";
 import type { ComboboxState } from "./combobox-context.ts";
+import type { Listbox } from "./use-listbox.ts";
 
 /** The part of the state that Combobox and MultiSelect share: the popup and the query. */
 export type PopupState = Pick<

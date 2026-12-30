@@ -330,7 +330,8 @@ export function useChannel<T>(channel: string, initial: Frame<T> | undefined, ap
 }
 
 // Widget.tsx
-import { Freshness, Skeleton, Stat } from "@omega24/polymorph";
+import { Skeleton, Stat } from "@omega24/polymorph";
+import { Freshness } from "@omega24/polymorph/dates";
 
 const add = (total: number, delta: number) => total + delta;
 

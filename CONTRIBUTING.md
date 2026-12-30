@@ -8,23 +8,23 @@ Everything below is enforced by tooling. If a check fails, fix the code; don't l
 2. Use `nix develop`, or run the `make` verbs: each one enters the dev shell by itself.
 3. Run `make check` before you open a PR. It is the same gate as CI.
 4. CI runs on GitHub-hosted runners, also for PRs from forks. `ci-passed` is the required check.
-   The browser device matrix runs when a maintainer adds the `e2e` label to the PR.
+   It includes the browser tests on a phone, an iPhone and a desktop.
 
 The component gallery is on [Storybook](https://0mega24.github.io/polymorph/).
 
 ## Checks
 
-| Command                          | What it enforces                                                                                                                                                                            | Where it runs            |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| `pnpm lint`                      | oxfmt formatting (imports, Tailwind classes and `package.json` sorted); oxlint with every category on and type-aware rules; Tailwind rules (logical properties only, no hover-only reveals) | pre-commit, CI           |
-| `pnpm typecheck`                 | TypeScript 7, `strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noPropertyAccessFromIndexSignature`, target ES2025                                                       | pre-commit, CI           |
-| `pnpm test`                      | Unit tests; coverage ≥ 95% lines/functions/statements, ≥ 90% branches                                                                                                                       | pre-commit, CI           |
-| `pnpm check:package`             | publint + are-the-types-wrong on the packed package                                                                                                                                         | CI                       |
-| `pnpm knip`                      | No unused files, exports or dependencies                                                                                                                                                    | CI                       |
-| `pnpm bundle`                    | Tree-shaking: each public import bundles alone, without forbidden modules, under a gzip budget. Treemaps in `tools/bundle/report/index.html`                                                | CI                       |
-| `pnpm e2e`                       | Every story on every device profile: overflow, tap-target size, iOS zoom; axe once per engine; 12 presets × light/dark                                                                      | PRs with the `e2e` label |
-| `pnpm smoke`                     | The packed library installs into fresh Vite and Next.js apps; `polymorph init`, type check and build pass                                                                                   | CI                       |
-| `SWEEP=1 pnpm --filter e2e test` | Every story at every 40px from 320 to 3840                                                                                                                                                  | nightly                  |
+| Command                          | What it enforces                                                                                                                                                                            | Where it runs                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| `pnpm lint`                      | oxfmt formatting (imports, Tailwind classes and `package.json` sorted); oxlint with every category on and type-aware rules; Tailwind rules (logical properties only, no hover-only reveals) | pre-commit, CI               |
+| `pnpm typecheck`                 | TypeScript 7, `strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noPropertyAccessFromIndexSignature`, target ES2025                                                       | pre-commit, CI               |
+| `pnpm test`                      | Unit tests; coverage ≥ 95% lines/functions/statements, ≥ 90% branches                                                                                                                       | pre-commit, CI               |
+| `pnpm check:package`             | publint + are-the-types-wrong on the packed package                                                                                                                                         | CI                           |
+| `pnpm knip`                      | No unused files, exports or dependencies                                                                                                                                                    | CI                           |
+| `pnpm bundle`                    | Tree-shaking: each public import bundles alone, without forbidden modules, under a gzip budget. Treemaps in `tools/bundle/report/index.html`                                                | CI                           |
+| `pnpm e2e`                       | Every story on every device profile: overflow, tap-target size, iOS zoom; axe once per engine; 12 presets × light/dark                                                                      | CI (3 devices), weekly (all) |
+| `pnpm smoke`                     | The packed library installs into fresh Vite and Next.js apps; `polymorph init`, type check and build pass                                                                                   | CI                           |
+| `SWEEP=1 pnpm --filter e2e test` | Every story at every 40px from 320 to 3840                                                                                                                                                  | nightly                      |
 
 ## Limits (library source)
 
@@ -36,6 +36,7 @@ The component gallery is on [Storybook](https://0mega24.github.io/polymorph/).
 - Relative imports name the file (`./button.tsx`); `tsc` rewrites them to `.js`.
 - Classes: `variants` from `src/lib/variants.ts`, `cn` from `src/lib/cn.ts`. Never import `tailwind-variants`, `tailwind-merge` or `clsx` directly.
 - Logical properties only (`ms-`, `pe-`, `start-`, `text-end`); anything revealed on hover must also reveal on focus or touch.
+- Colours in arbitrary values use the theme variable (`var(--muted)`), never `var(--color-muted)`: that one is fixed at the page root.
 
 ## A new component
 
@@ -45,5 +46,5 @@ Start from a copy of `packages/polymorph/_templates/component/` (replace `name`/
 2. `src/components/<name>/<name>.tsx`: the component(s), `"use client"` if interactive, `data-slot` on every part, `useDefaults("<Name>", props)` (interactive) or `getDefaults("<Name>", props)` (display, server-safe).
 3. `src/components/<name>/<name>.test.tsx`: behaviour tests.
 4. `apps/docs/stories/<name>.stories.tsx`: every variant, long content, and RTL.
-5. Export from `src/index.ts`; add a bundle entry in `tools/bundle/entries/` with a budget in `tools/bundle/rules.ts`.
+5. Export from one public import: `src/index.ts` for a core part, else the group that says what it is (`src/{inputs,dates,charts,workspace,site}/index.ts`). A core part never imports a specialised one. Add a bundle entry in `tools/bundle/entries/` with a budget in `tools/bundle/rules.ts`.
 6. Check it on the Storybook parity board (Pixel 8, iPhone 15, 1440p).

@@ -2,12 +2,12 @@
 
 import type { ReactElement, ReactNode } from "react";
 
-import { ListboxContext, useListbox } from "../../hooks/use-listbox.ts";
 import { useDefaults } from "../../provider/defaults.ts";
 import { ComboboxContext } from "../combobox/combobox-context.ts";
 import type { ComboboxState } from "../combobox/combobox-context.ts";
 import { usePopupState } from "../combobox/combobox-state.ts";
 import type { PopupState } from "../combobox/combobox-state.ts";
+import { ListboxContext, useListbox } from "../combobox/use-listbox.ts";
 import { Popover } from "../popover/popover.tsx";
 import { Tag } from "../tag/tag.tsx";
 

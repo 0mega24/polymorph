@@ -2,12 +2,12 @@
 
 import type { ComponentProps, ReactElement } from "react";
 
-import { useListboxContext, useListboxSync } from "../../hooks/use-listbox.ts";
 import { useDefaults } from "../../provider/defaults.ts";
 import { PopoverContent } from "../popover/popover.tsx";
 import type { PopoverContentProps } from "../popover/popover.tsx";
 import { useComboboxContext } from "./combobox-context.ts";
 import { listboxVariants } from "./combobox.styles.ts";
+import { useListboxContext, useListboxSync } from "./use-listbox.ts";
 
 function ComboboxList(props: ComponentProps<"div">): ReactElement {
   // oxlint-disable-next-line node/no-sync -- a React hook, not a blocking call

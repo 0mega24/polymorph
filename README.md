@@ -521,29 +521,24 @@ The budgets live in `tools/bundle/rules.ts`. `make bundle` fails when an entry g
 
 ```mermaid
 flowchart LR
-  subgraph ci["ci.yml (push, pull request)"]
-    changes[Changed files] --> static["make check static + make audit"]
-    changes --> tests["make check tests"]
-    changes --> smoke["make smoke"]
-    static --> passed[ci-passed]
-    tests --> passed
-    smoke --> passed
+  subgraph ci["ci.yml (each PR and push)"]
+    changes[Changed files] --> lint[Lint]
+    changes --> types[Types]
+    changes --> test["Test, one job per import"]
+    changes --> build[Build and size]
+    changes --> smoke[Install in new apps]
+    changes --> storybook[Storybook]
+    lint & types & test & build & smoke & storybook --> passed[ci-passed]
   end
-  subgraph e2e["e2e.yml (PR with the e2e label)"]
-    sb[Build Storybook] --> d1["Device matrix 1/4"]
-    sb --> d2["Device matrix 2/4"]
-    sb --> d3["Device matrix 3/4"]
-    sb --> d4["Device matrix 4/4"]
-  end
-  subgraph nightly["nightly.yml (weekly)"]
-    sweep["width-sweep: make sweep"]
-    mutants["mutants: make mutants (by hand)"]
+  subgraph sb["storybook.yml"]
+    sbuild[Build] --> browsers["Phone, iPhone, desktop"]
+    browsers --> pages["GitHub Pages (main)"]
   end
 ```
 
-`ci-passed` is the one required check. It fails when a job before it fails. A docs-only PR skips the other jobs, and `ci-passed` still passes.
-
-Each job runs one make target. The device matrix has four shards that share one Storybook build.
+`ci-passed` is the one required check. It fails when a job before it fails. A docs-only PR skips the other jobs.
+Each job runs one `pnpm` script; `make check` runs the same scripts locally. `nightly.yml` (weekly) runs the Storybook
+workflow with every device, preset and width.
 
 ## Links
 

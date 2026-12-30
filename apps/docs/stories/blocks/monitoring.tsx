@@ -1,8 +1,6 @@
 import {
   Cluster,
-  Eyebrow,
   Meter,
-  Sparkline,
   Stat,
   Status,
   Table,
@@ -14,6 +12,8 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@omega24/polymorph";
+import { Sparkline } from "@omega24/polymorph/charts";
+import { Eyebrow } from "@omega24/polymorph/site";
 import type { ReactElement } from "react";
 
 import { HostHistory, Radar, Updated } from "./monitoring-live.tsx";

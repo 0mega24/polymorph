@@ -1,4 +1,5 @@
-import { Button, Eyebrow, ThemeScope, TileGrid, Toggle, ToggleGroup, ToggleGroupItem } from "@omega24/polymorph";
+import { Button, ThemeScope, Toggle, ToggleGroup, ToggleGroupItem } from "@omega24/polymorph";
+import { Eyebrow, TileGrid } from "@omega24/polymorph/site";
 import { useCallback, useEffect, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 

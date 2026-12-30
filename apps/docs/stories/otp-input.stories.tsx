@@ -1,4 +1,5 @@
-import { Field, FieldLabel, OtpInput } from "@omega24/polymorph";
+import { Field, FieldLabel } from "@omega24/polymorph";
+import { OtpInput } from "@omega24/polymorph/inputs";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

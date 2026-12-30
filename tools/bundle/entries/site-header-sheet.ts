@@ -1,1 +1,1 @@
-export { SiteHeaderSheetMenu } from "@omega24/polymorph";
+export { SiteHeaderSheetMenu } from "@omega24/polymorph/site";

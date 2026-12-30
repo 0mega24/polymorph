@@ -11,7 +11,7 @@ export const statusStates = {
   down: "bg-signal",
   unknown: `${ring} border-dashed`,
   off: "h-[0.125em] rounded-none bg-muted-foreground opacity-50",
-  pending: `${ring} bg-[radial-gradient(circle,var(--color-muted-foreground)_25%,transparent_30%)] animate-pm-pulse motion-reduce:animate-none`,
+  pending: `${ring} bg-[radial-gradient(circle,var(--muted-foreground)_25%,transparent_30%)] animate-pm-pulse motion-reduce:animate-none`,
 } as const;
 
 // The component joins the maps with cn (no recipe call); the recipe is for apps.

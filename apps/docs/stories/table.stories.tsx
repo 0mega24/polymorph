@@ -1,6 +1,5 @@
 import {
   PolymorphProvider,
-  Sparkline,
   Status,
   Table,
   TableBody,
@@ -11,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@omega24/polymorph";
+import { Sparkline } from "@omega24/polymorph/charts";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

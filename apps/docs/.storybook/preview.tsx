@@ -55,7 +55,7 @@ const preview: Preview = {
     },
     type: {
       description: "Type paradigm (overrides the preset's)",
-      toolbar: { title: "Type", icon: "text", items: [...TYPES], dynamicTitle: true },
+      toolbar: { title: "Type", icon: "paragraph", items: [...TYPES], dynamicTitle: true },
     },
     shape: {
       description: "Shape paradigm (overrides the preset's)",

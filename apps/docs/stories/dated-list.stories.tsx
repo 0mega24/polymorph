@@ -1,4 +1,4 @@
-import { DatedList, DatedRow } from "@omega24/polymorph";
+import { DatedList, DatedRow } from "@omega24/polymorph/dates";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

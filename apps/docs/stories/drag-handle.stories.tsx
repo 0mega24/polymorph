@@ -6,7 +6,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  DragHandle,
   PolymorphProvider,
   Sheet,
   SheetContent,
@@ -15,6 +14,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@omega24/polymorph";
+import { DragHandle } from "@omega24/polymorph/workspace";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactElement } from "react";
 

@@ -1,1 +1,1 @@
-export { FileDrop } from "@omega24/polymorph";
+export { FileDrop } from "@omega24/polymorph/inputs";

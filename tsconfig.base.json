@@ -1,5 +1,11 @@
 {
   "compilerOptions": {
+    // The one table for the package source: TypeScript and Vite (resolve.tsconfigPaths) both read it.
+    "paths": {
+      "@omega24/polymorph": ["./packages/polymorph/src/index.ts"],
+      "@omega24/polymorph/icons/*": ["./packages/polymorph/src/icons/adapters/*"],
+      "@omega24/polymorph/*": ["./packages/polymorph/src/*/index.ts"]
+    },
     "target": "es2025",
     "lib": ["es2025", "dom", "dom.iterable"],
     "module": "esnext",

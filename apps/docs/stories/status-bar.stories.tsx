@@ -1,4 +1,4 @@
-import { StatusBar, StatusBarChip, StatusBarHints, StatusBarTab, StatusBarTabs } from "@omega24/polymorph";
+import { StatusBar, StatusBarChip, StatusBarHints, StatusBarTab, StatusBarTabs } from "@omega24/polymorph/workspace";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

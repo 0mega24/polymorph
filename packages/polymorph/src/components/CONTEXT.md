@@ -36,7 +36,8 @@ Do NOT load: other component folders you do not change, `../preset/` internals, 
    Defaults and icons never make a part a client part.
    Limit: a nested `PolymorphProvider components` or `icons` reaches only the components that read context.
 4. Every part gets `data-slot`. Tests cover behaviour and each variant.
-5. Export from `../index.ts`; add the bundle entry and budget (see `../../../../tools/bundle/CONTEXT.md`).
+5. Export from `../index.ts` (core) or the group that says what the part is (`../{inputs,dates,charts,workspace,site}/index.ts`;
+   `part-groups.test.ts` keeps core free of specialised parts); add the bundle entry and budget (see `../../../../tools/bundle/CONTEXT.md`).
 6. Stories: every variant, long content, RTL.
 
 ## Outputs

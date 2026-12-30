@@ -1,12 +1,5 @@
-import {
-  Button,
-  Command,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  PolymorphProvider,
-} from "@omega24/polymorph";
+import { Button, PolymorphProvider } from "@omega24/polymorph";
+import { Command, CommandGroup, CommandInput, CommandItem, CommandList } from "@omega24/polymorph/workspace";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import type { ReactElement } from "react";

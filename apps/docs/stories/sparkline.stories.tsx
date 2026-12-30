@@ -1,4 +1,4 @@
-import { Sparkline } from "@omega24/polymorph";
+import { Sparkline } from "@omega24/polymorph/charts";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

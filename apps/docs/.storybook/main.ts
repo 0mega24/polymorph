@@ -16,30 +16,8 @@ const config: StorybookConfig = {
   viteFinal: (viteConfig) =>
     mergeConfig(viteConfig, {
       plugins: [tailwindcss()],
-      resolve: {
-        // Exact match only: stories use the library source (no build needed), while
-        // `@omega24/polymorph/theme.css` still resolves through the package's exports.
-        alias: [
-          {
-            find: /^@omega24\/polymorph\/icons\/(?<name>.+)$/u,
-            replacement: fileURLToPath(new URL("../../../packages/polymorph/src/icons/adapters/$1", import.meta.url)),
-          },
-          {
-            find: /^@omega24\/polymorph\/map-frame$/u,
-            replacement: fileURLToPath(
-              new URL("../../../packages/polymorph/src/components/map-frame/map-frame.tsx", import.meta.url),
-            ),
-          },
-          {
-            find: /^@omega24\/polymorph\/preset$/u,
-            replacement: fileURLToPath(new URL("../../../packages/polymorph/src/preset/index.ts", import.meta.url)),
-          },
-          {
-            find: /^@omega24\/polymorph$/u,
-            replacement: fileURLToPath(new URL("../../../packages/polymorph/src/index.ts", import.meta.url)),
-          },
-        ],
-      },
+      // Stories use the library source (no build needed): the paths are in tsconfig.base.json.
+      resolve: { tsconfigPaths: true },
     }),
 };
 

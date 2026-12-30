@@ -16,7 +16,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  DragHandle,
   Input,
   Sheet,
   SheetContent,
@@ -25,6 +24,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@omega24/polymorph";
+import { DragHandle } from "@omega24/polymorph/workspace";
 import { useState } from "react";
 import type { ComponentProps, ReactElement } from "react";
 

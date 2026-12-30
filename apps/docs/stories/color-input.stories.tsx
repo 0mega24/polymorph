@@ -1,4 +1,5 @@
-import { ColorInput, Field, FieldDescription, FieldLabel } from "@omega24/polymorph";
+import { Field, FieldDescription, FieldLabel } from "@omega24/polymorph";
+import { ColorInput } from "@omega24/polymorph/inputs";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import type { ComponentProps, ReactElement } from "react";

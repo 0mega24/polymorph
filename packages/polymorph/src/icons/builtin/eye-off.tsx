@@ -1,4 +1,6 @@
-export const eyeOffGlyph = (
+import type { ReactElement } from "react";
+
+export const eyeOffGlyph: ReactElement = (
   <>
     <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
     <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />

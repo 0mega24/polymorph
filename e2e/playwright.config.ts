@@ -7,16 +7,13 @@ const sweep = env("SWEEP");
 const screenshots = env("SCREENSHOTS");
 const ci = env("CI");
 
-// The visual baselines carry this project's name in their file names, so visual.spec.ts runs in it only.
-const visualProject = "1440p · chromium";
-
 // Touch profiles are Chromium/WebKit only, so isMobile (no Firefox support) is safe to tie to touch.
 const deviceProjects = profiles.flatMap((profile) =>
   profile.browsers.map((browserName) => {
     const name = `${profile.name} · ${browserName}`;
     return {
       name,
-      testMatch: name === visualProject ? ["stories.spec.ts", "visual.spec.ts"] : "stories.spec.ts",
+      testMatch: "stories.spec.ts",
       metadata: { axe: profile.axe?.includes(browserName) ?? false },
       use: {
         browserName,
@@ -42,6 +39,13 @@ const presetsProject = {
     viewport: { width: wide.width, height: wide.height },
     deviceScaleFactor: wide.dpr,
   },
+};
+
+const picturesProject = {
+  name: "pictures",
+  testMatch: "pictures.spec.ts",
+  snapshotPathTemplate: "{testDir}/pictures/{arg}{ext}",
+  use: { browserName: "chromium" as const, viewport: { width: 1440, height: 900 } },
 };
 
 // The layout geometry spec runs once.
@@ -74,7 +78,7 @@ const screenshotsProject = {
 };
 
 // The sweep and the screenshots each run alone.
-let projects = [...deviceProjects, layoutProject, terminalProject, presetsProject];
+let projects = [...deviceProjects, layoutProject, terminalProject, presetsProject, ...(ci ? [picturesProject] : [])];
 if (sweep) {
   projects = [sweepProject];
 } else if (screenshots) {
