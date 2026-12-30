@@ -1,1 +1,3 @@
-export const chevronUpGlyph = <path d="m18 15-6-6-6 6" />;
+import type { ReactElement } from "react";
+
+export const chevronUpGlyph: ReactElement = <path d="m18 15-6-6-6 6" />;
