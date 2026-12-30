@@ -41,7 +41,12 @@ const dashboard: Panel = {
   frame: "main > div",
   hide: "main > div > :nth-child(n+3)", // all but the alert and the stat cards
 };
-const board: Panel = { id: "demo-atlas--board", theme: "light", frame: "main > div" };
+const board: Panel = {
+  id: "demo-atlas--board",
+  theme: "light",
+  frame: "main > div",
+  hide: "main section:nth-of-type(n+5)", // the column that wraps to a second row
+};
 const landing: Panel = { id: "demo-atlas--landing", theme: "light", frame: "main > div > :first-child" };
 const blocks: Panel = { id: "demo-blocks--hero", theme: "light" };
 const dialog: Panel = { id: "overlays-dialog--auto", theme: "dark", overlay: '[role="dialog"]' };
