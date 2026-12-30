@@ -58,7 +58,19 @@ export async function expectNoOverflow(page: Page, label = ""): Promise<void> {
     if (overflow <= 0) {
       return [];
     }
+    // Inside a scroll area an element may stick out: it does not widen the page.
+    const clipped = (el: HTMLElement): boolean => {
+      const parent = el.parentElement;
+      return (
+        parent !== null &&
+        parent !== document.body &&
+        (getComputedStyle(parent).overflowX !== "visible" || clipped(parent))
+      );
+    };
     const out = [...document.querySelectorAll<HTMLElement>("body *")].filter((el) => {
+      if (clipped(el)) {
+        return false;
+      }
       const { left, right } = el.getBoundingClientRect();
       return right > root.clientWidth + 0.5 || left < -0.5;
     });
