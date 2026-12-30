@@ -88,14 +88,14 @@ if (sweep) {
 // Jobs that run at the same time on one host share its network, so each one needs its own port.
 const port = process.env["E2E_PORT"] ?? "6007";
 
-// Browsers are heavy: locally run 3 at a time (override with PW_WORKERS); CI uses Playwright's default.
+// Browsers are heavy: locally run 3 at a time (override with PW_WORKERS). A CI runner has nothing else to do.
 const localWorkers = Number(process.env["PW_WORKERS"] ?? "3");
 
 export default defineConfig({
   testDir: ".",
   // Tests of one file spread over all workers and shards; each test opens its own page, so order does not matter.
   fullyParallel: true,
-  ...(ci ? {} : { workers: localWorkers }),
+  workers: ci ? "100%" : localWorkers,
   forbidOnly: ci,
   reporter: ci ? [["list"], ["html", { open: "never" }]] : "list",
   use: { baseURL: `http://localhost:${port}` },
