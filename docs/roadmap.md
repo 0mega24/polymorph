@@ -34,6 +34,5 @@ A target without a check is a wish, so each one names the check that fails.
 
 Work is tracked in `bd` (`bd ready`). In order:
 
-1. 0.1.0 on npm. The release workflow is ready; a person starts it.
-2. Speed: `dropdown-menu`, `tabs` and `dialog` update 4 to 10 times slower than their floor.
-3. Fewer class-string tests: a picture or a behaviour test says more.
+1. Speed: `dropdown-menu`, `tabs` and `dialog` update 4 to 10 times slower than their floor.
+2. Fewer class-string tests: a picture or a behaviour test says more.

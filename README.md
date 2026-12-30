@@ -9,7 +9,7 @@ Polymorph (`@omega24/polymorph`) is a set of React 19 components built on [Radix
 - **Readable under every preset.** Text meets WCAG AA contrast whichever preset you pick.
 - **Tested on real device sizes.** CI checks every component at the size of an Android phone, an iPhone and a desktop for overflow and 44 px touch targets.
 
-> **Status:** early. Version 0.1.0 is not on npm yet.
+> **Status:** early. Until 1.0, a minor version can change the API; the [changelog](packages/polymorph/CHANGELOG.md) says how.
 
 ## Gallery
 
@@ -63,17 +63,8 @@ The numbers and the code in the Theming section come from `make readme`.
 
 Needs React 19 and Tailwind CSS 4.3+ in your app.
 
-The package is not on npm yet, so `pnpm add @omega24/polymorph` does not work yet. Until it is, install it from git.
-The `prepare` script builds `dist/` on install. pnpm 10 builds a git dependency only when you allow it, so add
-this to `pnpm-workspace.yaml` first (pnpm 11 and later: `allowBuilds`):
-
-```yaml
-onlyBuiltDependencies:
-  - "@omega24/polymorph"
-```
-
 ```sh
-pnpm add "git+https://github.com/0mega24/polymorph.git#<commit or tag>&path:/packages/polymorph"
+pnpm add @omega24/polymorph
 pnpm exec polymorph init   # adds the CSS imports and writes polymorph.css with the default theme
 ```
 
