@@ -37,3 +37,14 @@ export function renderCounter(): Counter {
     },
   };
 }
+
+/** What broke the limits: a part that rendered more often than its limit, or that has no limit, or that did not render. */
+export function overLimit(counts: Record<string, number>, limits: Record<string, number>): string[] {
+  const ids = new Set([...Object.keys(counts), ...Object.keys(limits)]);
+  return [...ids]
+    .filter((id) => {
+      const count = counts[id] ?? 0;
+      return count === 0 || count > (limits[id] ?? 0);
+    })
+    .map((id) => `${id}: ${counts[id] ?? 0} renders, limit ${limits[id] ?? 0}`);
+}

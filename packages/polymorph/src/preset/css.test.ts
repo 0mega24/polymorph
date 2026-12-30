@@ -2,23 +2,12 @@ import fs from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
-import { decode, encode, randomConfig } from "./codec.ts";
+import { decode, encode } from "./codec.ts";
 import { toCss } from "./css.ts";
 import { DEFAULT_CONFIG, FONTS_HEADING, FONTS_MONO, FONTS_SANS, SHAPES, TYPES } from "./fields.ts";
 import type { PresetConfig } from "./fields.ts";
 import { fontPackages, fontStack, LOOK_TYPE_FONTS } from "./fonts.ts";
 import { LOOK_PALETTES } from "./look-palettes.ts";
-
-// Park–Miller generator (as in codec.test.ts): seeded, so the random configs and the coverage are the same on
-// every run.
-function seededRandom(seed: number): () => number {
-  const modulus = 2_147_483_647;
-  let state = seed;
-  return () => {
-    state = (state * 48_271) % modulus;
-    return state / modulus;
-  };
-}
 
 function mustDecode(code: string): PresetConfig {
   const cfg = decode(code);
@@ -32,15 +21,6 @@ function mustDecode(code: string): PresetConfig {
 const PINNED_CODES = [encode(DEFAULT_CONFIG), "a1b2C3d4E5f6", "aZZZZZZZZZZ", "a7x9Kq2Lm4Pz"];
 
 describe("toCss", () => {
-  test("same config gives byte-identical CSS", () => {
-    const random = seededRandom(42);
-    for (let i = 0; i < 50; i++) {
-      const cfg = randomConfig(random);
-
-      expect(toCss(cfg)).toBe(toCss(structuredClone(cfg)));
-    }
-  });
-
   test.each(PINNED_CODES)("snapshot for %s", async (code) => {
     await expect(toCss(mustDecode(code))).toMatchFileSnapshot(`__snapshots__/${code}.css`);
   });

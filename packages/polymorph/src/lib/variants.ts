@@ -152,7 +152,7 @@ export function variants<
     const fns = slotFns(props);
     return slots === undefined ? fns["base"]?.(props) : fns;
   };
-  // The typed signature cannot be checked against the untyped body; recipe-classes.test.ts pins every output.
+  // The typed signature cannot be checked against the untyped body; variants.test.ts and variants.property.test.ts cover it.
   /* oxlint-disable typescript/no-unsafe-type-assertion */
   return Object.assign(call as Call<Variants, Slots>, {
     variants: settings.variants as Variants,
