@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { App } from "../../sandbox/src/app.tsx";
 
 // The sandbox demo app, screen by screen, so the device matrix and preset sweep test a real app.
-function DemoApp({ route }: { route: "dashboard" | "inbox" | "settings" | "landing" }) {
+function DemoApp({ route }: { route: "dashboard" | "board" | "inbox" | "settings" | "landing" }) {
   return (
     <TooltipProvider>
       <div className="-m-4">
@@ -25,6 +25,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Dashboard: Story = { args: { route: "dashboard" } };
+export const Board: Story = { args: { route: "board" } };
 export const Inbox: Story = { args: { route: "inbox" } };
 export const Settings: Story = { args: { route: "settings" } };
 export const Landing: Story = { args: { route: "landing" } };

@@ -5,10 +5,11 @@ import type { ReactElement } from "react";
 import { useRoute } from "./routes.ts";
 import type { Route } from "./routes.ts";
 import { SCREENS } from "./screens/index.ts";
-import { ThemeControls } from "./theme-controls.tsx";
+import { ThemePanel } from "./theme-panel.tsx";
 
 const NAV: readonly { route: Route; label: string; icon: IconName }[] = [
   { route: "dashboard", label: "Dashboard", icon: "panel-left" },
+  { route: "board", label: "Board", icon: "check" },
   { route: "inbox", label: "Inbox", icon: "menu" },
   { route: "settings", label: "Settings", icon: "more-horizontal" },
   { route: "landing", label: "Landing", icon: "external-link" },
@@ -29,7 +30,7 @@ export function App({ route: forced, instant = false }: AppProps): ReactElement 
     <AppShell>
       <AppShellHeader>
         <h1 className="flex-1 text-lg">{screen.title}</h1>
-        <ThemeControls />
+        <ThemePanel />
       </AppShellHeader>
       <AppShellNav>
         {NAV.map((item) => (

@@ -1,12 +1,21 @@
 // Sample data for the demo: a small product team shipping a release.
 
 export type Person = { readonly id: string; readonly name: string; readonly role: string; readonly initials: string };
-export type Status = "done" | "in-progress" | "review" | "blocked";
+export const STATUSES = ["todo", "in-progress", "review", "blocked", "done"] as const;
+export type Status = (typeof STATUSES)[number];
+export const STATUS_LABEL: Readonly<Record<Status, string>> = {
+  todo: "To do",
+  "in-progress": "In progress",
+  review: "In review",
+  blocked: "Blocked",
+  done: "Done",
+};
 export type Task = {
   readonly id: string;
   readonly title: string;
   readonly owner: string;
   readonly status: Status;
+  /** ISO date. */
   readonly due: string;
   readonly points: number;
 };
@@ -31,29 +40,60 @@ export const PEOPLE: readonly Person[] = [
 
 export const personById = (id: string): Person | undefined => PEOPLE.find((person) => person.id === id);
 
+const dayFormat = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" });
+
+/** "2026-11-07" as "Nov 7". An empty or broken date gives an empty text. */
+export function formatDay(iso: string): string {
+  const time = Date.parse(iso);
+  return Number.isNaN(time) ? "" : dayFormat.format(time);
+}
+
 export const TASKS: readonly Task[] = [
+  { id: "T-145", title: "Offline mode for the inbox", owner: "dev", status: "todo", due: "2026-11-12", points: 5 },
+  { id: "T-144", title: "Share a view as a link", owner: "ben", status: "todo", due: "2026-11-11", points: 3 },
   {
     id: "T-142",
     title: "Bottom sheet for filters on phones",
     owner: "ben",
     status: "in-progress",
-    due: "Nov 7",
+    due: "2026-11-07",
     points: 5,
   },
-  { id: "T-139", title: "Billing page redesign", owner: "chi", status: "review", due: "Nov 6", points: 8 },
-  { id: "T-137", title: "Rate-limit the export API", owner: "dev", status: "blocked", due: "Nov 5", points: 3 },
-  { id: "T-133", title: "Keyboard shortcuts for the board", owner: "ben", status: "done", due: "Nov 4", points: 3 },
-  { id: "T-131", title: "Regression suite for checkout", owner: "eli", status: "in-progress", due: "Nov 8", points: 5 },
-  { id: "T-128", title: "Release notes for 2.4", owner: "ana", status: "done", due: "Nov 3", points: 2 },
+  { id: "T-139", title: "Billing page redesign", owner: "chi", status: "review", due: "2026-11-06", points: 8 },
+  { id: "T-137", title: "Rate-limit the export API", owner: "dev", status: "blocked", due: "2026-11-05", points: 3 },
+  {
+    id: "T-133",
+    title: "Keyboard shortcuts for the board",
+    owner: "ben",
+    status: "done",
+    due: "2026-11-04",
+    points: 3,
+  },
+  {
+    id: "T-131",
+    title: "Regression suite for checkout",
+    owner: "eli",
+    status: "in-progress",
+    due: "2026-11-08",
+    points: 5,
+  },
+  { id: "T-128", title: "Release notes for 2.4", owner: "ana", status: "done", due: "2026-11-03", points: 2 },
   {
     id: "T-126",
     title: "4K layout for the analytics view",
     owner: "chi",
     status: "in-progress",
-    due: "Nov 10",
+    due: "2026-11-10",
     points: 8,
   },
-  { id: "T-121", title: "Migrate sessions to the new store", owner: "dev", status: "done", due: "Nov 2", points: 13 },
+  {
+    id: "T-121",
+    title: "Migrate sessions to the new store",
+    owner: "dev",
+    status: "done",
+    due: "2026-11-02",
+    points: 13,
+  },
 ];
 
 export const MESSAGES: readonly Message[] = [
