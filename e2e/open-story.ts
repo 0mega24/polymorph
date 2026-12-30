@@ -2,6 +2,9 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
+/** Playwright's own default, for a project that sets no viewport. */
+const DEFAULT_VIEWPORT = { width: 1280, height: 720 };
+
 /**
  * A test whose `page` stays open for the next one: Storybook loads once per worker, not once per story, which was most
  * of the run time. Only for tests that look and do not touch. A failure starts a new worker, so with a new page.
@@ -9,7 +12,13 @@ import type { Page } from "@playwright/test";
 export const lookTest = test.extend<object, { openPage: Page }>({
   openPage: [
     async ({ browser }, provide, { project }) => {
-      const { baseURL = "", viewport = null, deviceScaleFactor = 1, hasTouch = false, isMobile = false } = project.use;
+      const {
+        baseURL = "",
+        viewport = DEFAULT_VIEWPORT,
+        deviceScaleFactor = 1,
+        hasTouch = false,
+        isMobile = false,
+      } = project.use;
       // Firefox has no isMobile, not even as false.
       const mobile = isMobile ? { isMobile } : {};
       const context = await browser.newContext({ baseURL, viewport, deviceScaleFactor, hasTouch, ...mobile });

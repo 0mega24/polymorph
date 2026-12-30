@@ -52,7 +52,10 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Build Storybook, install the browser
         run: |
+          # The system packages of WebKit are 140 MB: no disk sync after each one.
+          echo force-unsafe-io | sudo tee /etc/dpkg/dpkg.cfg.d/unsafe-io > /dev/null
           pnpm build-storybook & build=$!
+          # shellcheck disable=SC2086
           pnpm --filter e2e exec playwright install $BROWSER
           wait $build
         env:
@@ -113,7 +116,10 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Build Storybook, install the browser
         run: |
+          # The system packages of WebKit are 140 MB: no disk sync after each one.
+          echo force-unsafe-io | sudo tee /etc/dpkg/dpkg.cfg.d/unsafe-io > /dev/null
           pnpm build-storybook & build=$!
+          # shellcheck disable=SC2086
           pnpm --filter e2e exec playwright install $BROWSER
           wait $build
         env:

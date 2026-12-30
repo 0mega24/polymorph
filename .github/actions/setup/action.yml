@@ -4,8 +4,11 @@ description: pnpm (the version in package.json), Node and the dependencies, from
 runs:
   using: composite
   steps:
+    # Also the default outside this folder: the install test makes its apps there.
     - shell: bash
-      run: corepack enable
+      run: |
+        corepack enable
+        corepack install --global "$(jq -r .packageManager package.json)"
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: 22
