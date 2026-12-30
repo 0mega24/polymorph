@@ -1,0 +1,16 @@
+name: Dev shell
+description: Installs Nix and restores the store of one dev shell of flake.nix.
+
+inputs:
+  shell:
+    description: "`ci` (Node, pnpm, make, typos) or `default` (the same plus the Playwright browsers)."
+    default: ci
+
+runs:
+  using: composite
+  steps:
+    - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+    # One cache per shell: the browsers make the default one ten times bigger.
+    - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+      with:
+        primary-key: nix-${{ inputs.shell }}-${{ runner.os }}-${{ hashFiles('flake.lock', 'flake.nix') }}

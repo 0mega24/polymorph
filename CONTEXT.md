@@ -42,7 +42,7 @@ work too). Clearer names: `make check format`, `make check types`, `make check u
 | `make sweep`                   | width sweep: every story at every 40px (nightly)                                |
 | `make screenshots`             | write the README images to `docs/images/` (committed; look at each change)      |
 | `make docs`                    | rebuild `packages/polymorph/src/components/_index.md` (runs the bundle check)   |
-| `make readme`                  | rewrite the generated blocks of `README.md` (needs `make mutants` once)         |
+| `make readme`                  | rewrite the generated blocks of `README.md`                                     |
 | `make run`                     | Storybook on port 6006                                                          |
 | `make clean`                   | remove build and test output                                                    |
 

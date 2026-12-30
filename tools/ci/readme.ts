@@ -1,5 +1,5 @@
 // Rewrites the generated blocks of README.md, so its numbers and code come from commands and files, not from typing.
-// Needs: make bundle, a unit test run with coverage, and make mutants. Run: make readme
+// Needs: make bundle and a unit test run with coverage. Run: make readme
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -38,27 +38,6 @@ function readJson(file: string, hint: string): Row {
   return parsed;
 }
 
-/** Same formula as the "% score" of Stryker's clear-text table. */
-function mutationScore(): { score: string; mutants: number } {
-  const report = readJson("reports/mutation/mutation.json", "make mutants");
-  const files = isRecord(report["files"]) ? Object.values(report["files"]) : [];
-  const counts = new Map<string, number>();
-  for (const file of files) {
-    const mutants = isRecord(file) && Array.isArray(file["mutants"]) ? file["mutants"] : [];
-    for (const mutant of mutants) {
-      const status = isRecord(mutant) ? String(mutant["status"]) : "";
-      counts.set(status, (counts.get(status) ?? 0) + 1);
-    }
-  }
-  const count = (status: string): number => counts.get(status) ?? 0;
-  const detected = count("Killed") + count("Timeout");
-  const mutants = detected + count("Survived") + count("NoCoverage");
-  if (mutants === 0) {
-    throw new Error("reports/mutation/mutation.json has no mutants.");
-  }
-  return { score: ((detected / mutants) * 100).toFixed(2), mutants };
-}
-
 function glance(): string {
   const { numTotalTests } = readJson("packages/polymorph/coverage/tests.json", "make readme");
   const tests = numberAt(numTotalTests, "tests.json numTotalTests");
@@ -67,13 +46,11 @@ function glance(): string {
     const part = isRecord(total) ? total[kind] : undefined;
     return numberAt(isRecord(part) ? part["pct"] : undefined, `coverage-summary.json total.${kind}.pct`);
   };
-  const mutation = mutationScore();
   const sizes = readJson("tools/bundle/report/sizes.json", "make bundle");
   // True because make bundle, a prerequisite of make readme, fails when an entry is over its budget.
   return [
     `- ${tests} unit tests.`,
     `- Coverage: ${pct("lines")}% of lines, ${pct("branches")}% of branches.`,
-    `- Mutation score: ${mutation.score}% of ${mutation.mutants} mutants in the code that \`stryker.config.json\` mutates.`,
     `- ${Object.keys(sizes).length} bundle entries, each under its gzip budget. \`button\` adds ${numberAt(sizes["button"], "sizes.json button")} bytes.`,
   ].join("\n");
 }

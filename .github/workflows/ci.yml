@@ -1,7 +1,6 @@
 name: CI
 
-# Each job is one make target in the flake dev shell (Node, pnpm and browsers from nix). The nix store
-# is cached between runs, so a warm run does not build the dev shell again.
+# Each job is one make target in the small `ci` shell of flake.nix (no browsers). The nix store is cached between runs.
 # Wait for or require only `ci-passed`: it fails when a job before it fails.
 
 on:
@@ -53,12 +52,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
-      - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
-        with:
-          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', 'flake.nix') }}
-      - run: nix develop -c make check
-      - run: nix develop -c make audit
+      - uses: ./.github/actions/dev-shell
+      - run: nix develop .#ci -c make check
+      - run: nix develop .#ci -c make audit
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -82,11 +78,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
-      - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
-        with:
-          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', 'flake.nix') }}
-      - run: nix develop -c make smoke
+      - uses: ./.github/actions/dev-shell
+      - run: nix develop .#ci -c make smoke
 
   ci-passed:
     name: ci-passed

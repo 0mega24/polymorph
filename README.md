@@ -535,7 +535,7 @@ flowchart LR
   end
   subgraph nightly["nightly.yml (weekly)"]
     sweep["width-sweep: make sweep"]
-    mutants["mutants: make mutants"]
+    mutants["mutants: make mutants (by hand)"]
   end
 ```
 

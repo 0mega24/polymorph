@@ -137,7 +137,7 @@ test-make: ## The sentence goals of this Makefile (dry runs, seconds)
 docs: bundle ## Regenerate packages/polymorph/src/components/_index.md from the bundle sizes
 	$(DEV) pnpm inventory
 
-readme: bundle ## Rewrite the generated blocks of README.md (needs make mutants once)
+readme: bundle ## Rewrite the generated blocks of README.md
 	$(DEV) pnpm --filter @omega24/polymorph exec vitest run --coverage --coverage.reporter=json-summary --reporter=json --outputFile=coverage/tests.json
 	$(DEV) node tools/ci/readme.ts
 	$(DEV) pnpm exec oxfmt README.md
