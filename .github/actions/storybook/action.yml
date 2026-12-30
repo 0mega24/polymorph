@@ -1,0 +1,35 @@
+name: Storybook
+description: The dependencies, a browser and the Storybook build. The browser downloads while the rest runs.
+
+inputs:
+  browser:
+    description: Arguments of `playwright install`, for example "--with-deps webkit".
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Start the browser install
+      shell: bash
+      run: |
+        # The system packages of WebKit are 140 MB: no disk sync after each one, no check for services to restart.
+        echo force-unsafe-io | sudo tee /etc/dpkg/dpkg.cfg.d/unsafe-io > /dev/null
+        export NEEDRESTART_SUSPEND=1
+        version="$(jq -r '.devDependencies["@playwright/test"]' e2e/package.json)"
+        # shellcheck disable=SC2086
+        (
+          code=0
+          npx --yes "playwright@$version" install $BROWSER > "$RUNNER_TEMP/browser.log" 2>&1 || code=$?
+          echo "$code" > "$RUNNER_TEMP/browser.code"
+        ) &
+      env:
+        BROWSER: ${{ inputs.browser }}
+    - uses: ./.github/actions/setup
+    - shell: bash
+      run: pnpm build-storybook
+    - name: Wait for the browser
+      shell: bash
+      run: |
+        timeout 300 bash -c 'until [ -s "$RUNNER_TEMP/browser.code" ]; do sleep 0.2; done' || echo "no result after 5 minutes"
+        cat "$RUNNER_TEMP/browser.log"
+        exit "$(cat "$RUNNER_TEMP/browser.code" || echo 1)"

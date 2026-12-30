@@ -28,7 +28,7 @@ A target without a check is a wish, so each one names the check that fails.
 | Accessibility  | no axe violation; AA contrast in 12 presets              | Storybook jobs, `presets.spec.ts`         |
 | Tests          | 95% of lines, 90% of branches, in each import on its own | `PART_GROUP=<name>` test jobs             |
 | Local feedback | commit hook under 10 s, `make check` under 1 min         | `make times`                              |
-| CI             | checks under 1 min each, a PR under 5 min                | `make ci-times`                           |
+| CI             | a PR under 2 min in total                                | `make ci-times`                           |
 
 ## Next
 
