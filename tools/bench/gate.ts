@@ -1,5 +1,9 @@
 // Fails when a part got slower against its floor (the smallest hand-written version, timed in the same page, so the
-// speed of the machine cancels out). Reads results/browser.json: run `pnpm --filter bench gate`.
+// speed of the machine cancels out). A shared CI runner can be busy for one measurement, not for three: a part that is
+// over its limit is measured again, and fails only when it is over every time. Run `pnpm --filter bench gate`.
+import { execFileSync } from "node:child_process";
+import path from "node:path";
+
 import { readResult } from "./common.ts";
 
 type Row = {
@@ -10,28 +14,36 @@ type Row = {
   readonly layoutMs: { readonly minMs: number };
 };
 
-/** Times slower than the floor: 1.5 × what was measured on 2026-12-30. Lower a limit after a speed-up. */
+/** Times slower than the floor: 1.5 × the median of three CI runs on 2026-12-30. Lower a limit after a speed-up. */
 const LIMITS: Readonly<Record<"mount" | "update", Readonly<Record<string, number>>>> = {
   mount: {
     button: 2.5,
     badge: 2.5,
     card: 2.5,
-    item: 3,
+    item: 2.5,
     field: 2.5,
-    checkbox: 9.5,
-    switch: 5.5,
-    tabs: 8.5,
-    accordion: 6.5,
-    dialog: 1.5,
-    "dropdown-menu": 1.5,
+    checkbox: 7.5,
+    switch: 5,
+    tabs: 7.5,
+    accordion: 7,
+    dialog: 1,
+    "dropdown-menu": 2.5,
   },
-  update: { field: 1.5, checkbox: 4.5, switch: 2.5, tabs: 8.5, accordion: 5, dialog: 7, "dropdown-menu": 16 },
+  update: { field: 2, checkbox: 5, switch: 2.5, tabs: 14, accordion: 5, dialog: 6, "dropdown-menu": 20 },
 };
 const INSTANCES = 100;
 
-const results = readResult<Record<"mount" | "update", readonly Row[]>>("browser");
+const ATTEMPTS = 3;
 
-function check(action: "mount" | "update"): string[] {
+type Results = Readonly<Record<"mount" | "update", readonly Row[]>>;
+
+function measure(): Results {
+  execFileSync(process.execPath, [path.join(import.meta.dirname, "browser.ts")], { stdio: "inherit" });
+  return readResult<Results>("browser");
+}
+
+/** The parts over their limit. */
+function check(results: Results, action: "mount" | "update"): string[] {
   const rows = results[action].filter((row) => (row.count ?? INSTANCES) === INSTANCES);
   const time = (name: string, variant: string): number =>
     rows.find((row) => row.name === name && row.variant === variant)?.layoutMs.minMs ?? Number.NaN;
@@ -42,12 +54,17 @@ function check(action: "mount" | "update"): string[] {
     console.log(
       `${action.padEnd(7)}${name.padEnd(16)}${own.toFixed(2).padStart(8)} ms ${ratio.toFixed(1).padStart(6)}x  limit ${limit}x`,
     );
-    return ratio <= limit ? [] : [`${action} ${name}: ${ratio.toFixed(1)}x its floor, limit ${limit}x`];
+    return ratio <= limit ? [] : [`${action} ${name}`];
   });
 }
 
-const slow = [...check("mount"), ...check("update")];
-if (slow.length > 0) {
-  console.error(`\nSlower than the limit:\n${slow.join("\n")}`);
+let slow: string[] | null = null;
+for (let attempt = 1; attempt <= ATTEMPTS && slow?.length !== 0; attempt += 1) {
+  const results = measure();
+  const over = [...check(results, "mount"), ...check(results, "update")];
+  slow = slow === null ? over : slow.filter((part) => over.includes(part));
+  console.log(`Over the limit in every measurement so far (${attempt}): ${slow.join(", ") || "none"}\n`);
+}
+if (slow === null || slow.length > 0) {
   process.exitCode = 1;
 }
