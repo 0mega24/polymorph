@@ -36,6 +36,7 @@ The component gallery is on [Storybook](https://0mega24.github.io/polymorph/).
 - Relative imports name the file (`./button.tsx`); `tsc` rewrites them to `.js`.
 - Classes: `variants` from `src/lib/variants.ts`, `cn` from `src/lib/cn.ts`. Never import `tailwind-variants`, `tailwind-merge` or `clsx` directly.
 - Logical properties only (`ms-`, `pe-`, `start-`, `text-end`); anything revealed on hover must also reveal on focus or touch.
+- Colours in arbitrary values use the theme variable (`var(--muted)`), never `var(--color-muted)`: that one is fixed at the page root.
 
 ## A new component
 

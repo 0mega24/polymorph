@@ -17,7 +17,7 @@ test.each([
   ["down", "rounded-full", "bg-signal"],
   ["unknown", "border-dashed", "border-muted-foreground"],
   ["off", "h-[0.125em]", "rounded-none"],
-  ["pending", "bg-[radial-gradient(circle,var(--color-muted-foreground)_25%,transparent_30%)]", "animate-pm-pulse"],
+  ["pending", "bg-[radial-gradient(circle,var(--muted-foreground)_25%,transparent_30%)]", "animate-pm-pulse"],
 ] as const)("%s sets data-state and draws its shape (%s)", (state, shape, mark) => {
   render(<Status state={state}>word</Status>);
   const root = screen.getByText("word").parentElement;

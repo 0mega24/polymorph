@@ -19,3 +19,8 @@ test("flags hover-only reveals unless focus or touch also reveals", () => {
   expect(findProblems(`"opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"`)).toStrictEqual([]);
   expect(findProblems(`"opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100"`)).toStrictEqual([]);
 });
+
+test("flags colours that are fixed at the page root", () => {
+  expect(findProblems(`"[scrollbar-color:var(--color-border)_transparent]"`)).toHaveLength(1);
+  expect(findProblems(`"[scrollbar-color:var(--border)_transparent]"`)).toStrictEqual([]);
+});
