@@ -2,14 +2,15 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "module": "esnext",
-    "moduleResolution": "bundler",
-    "paths": {
-      "@omega24/polymorph": ["../../packages/polymorph/src/index.ts"],
-      "@omega24/polymorph/map-frame": ["../../packages/polymorph/src/components/map-frame/map-frame.tsx"],
-      "@omega24/polymorph/preset": ["../../packages/polymorph/src/preset/index.ts"],
-      "@omega24/polymorph/icons/*": ["../../packages/polymorph/src/icons/adapters/*"]
-    }
+    "moduleResolution": "bundler"
   },
-  "include": [".storybook", "stories", "../../e2e/devices.ts", "../../e2e/presets.ts", "../sandbox/src"],
+  "include": [
+    ".storybook/*.ts",
+    ".storybook/*.tsx",
+    "stories",
+    "../../e2e/devices.ts",
+    "../../e2e/presets.ts",
+    "../sandbox/src"
+  ],
   "exclude": ["../sandbox/src/main.tsx"]
 }

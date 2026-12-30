@@ -1,4 +1,5 @@
-import { Button, Container, Eyebrow, SectionRail, SiteFooter, SiteHeader, TileGrid } from "@omega24/polymorph";
+import { Button } from "@omega24/polymorph";
+import { Container, Eyebrow, SectionRail, SiteFooter, SiteHeader, TileGrid } from "@omega24/polymorph/site";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 
 // The pieces every demo page repeats, composed from Polymorph components. No arbitrary classes, no token styles.

@@ -1,4 +1,5 @@
-import { PolymorphProvider, RelativeTime, ToggleGroup, ToggleGroupItem } from "@omega24/polymorph";
+import { PolymorphProvider, ToggleGroup, ToggleGroupItem } from "@omega24/polymorph";
+import { RelativeTime } from "@omega24/polymorph/dates";
 import { MapFrame, MapFrameOverlay } from "@omega24/polymorph/map-frame";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { GridLayerOptions } from "leaflet";

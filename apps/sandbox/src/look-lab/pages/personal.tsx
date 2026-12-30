@@ -1,15 +1,6 @@
-import {
-  Card,
-  CardContent,
-  Container,
-  DatedList,
-  DatedRow,
-  Eyebrow,
-  Heading,
-  Prose,
-  Section,
-  Sidenote,
-} from "@omega24/polymorph";
+import { Card, CardContent, Heading } from "@omega24/polymorph";
+import { DatedList, DatedRow } from "@omega24/polymorph/dates";
+import { Container, Eyebrow, Prose, Section, Sidenote } from "@omega24/polymorph/site";
 import type { ReactElement } from "react";
 
 import { COL_6, Cards, Foot, LEAD, LinkButton, Nav, Rail, SPLIT } from "../chrome.tsx";

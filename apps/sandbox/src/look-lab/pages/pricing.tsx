@@ -5,11 +5,7 @@ import {
   AccordionTrigger,
   Card,
   CardContent,
-  Container,
-  Eyebrow,
   Heading,
-  Price,
-  Section,
   Table,
   TableBody,
   TableCell,
@@ -19,6 +15,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@omega24/polymorph";
+import { Container, Eyebrow, Price, Section } from "@omega24/polymorph/site";
 import type { ReactElement } from "react";
 
 import { Cards, Foot, LinkButton, Nav, Rail } from "../chrome.tsx";

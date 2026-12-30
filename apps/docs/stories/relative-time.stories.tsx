@@ -1,4 +1,5 @@
-import { PolymorphProvider, RelativeTime } from "@omega24/polymorph";
+import { PolymorphProvider } from "@omega24/polymorph";
+import { RelativeTime } from "@omega24/polymorph/dates";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

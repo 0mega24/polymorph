@@ -3,14 +3,7 @@ import {
   AvatarFallback,
   Card,
   CardContent,
-  CodeBlock,
-  Container,
-  Eyebrow,
   Heading,
-  Prose,
-  PullQuote,
-  Section,
-  Sidenote,
   Table,
   TableBody,
   TableCell,
@@ -18,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@omega24/polymorph";
+import { CodeBlock, Container, Eyebrow, Prose, PullQuote, Section, Sidenote } from "@omega24/polymorph/site";
 import type { ReactElement } from "react";
 
 import { Art } from "../art.tsx";

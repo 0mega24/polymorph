@@ -1,4 +1,4 @@
-import { Eyebrow } from "@omega24/polymorph";
+import { Eyebrow } from "@omega24/polymorph/site";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

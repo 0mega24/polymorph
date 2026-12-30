@@ -15,18 +15,16 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-  FileDrop,
   Icon,
-  Splitter,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-  Tree,
-  TreeItem,
 } from "@omega24/polymorph";
+import { FileDrop } from "@omega24/polymorph/inputs";
+import { Splitter, Tree, TreeItem } from "@omega24/polymorph/workspace";
 import { useState } from "react";
 import type { ReactElement } from "react";
 

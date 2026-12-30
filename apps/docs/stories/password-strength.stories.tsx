@@ -1,4 +1,5 @@
-import { Field, FieldLabel, PasswordInput, PasswordStrength, PolymorphProvider } from "@omega24/polymorph";
+import { Field, FieldLabel, PolymorphProvider } from "@omega24/polymorph";
+import { PasswordInput, PasswordStrength } from "@omega24/polymorph/inputs";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 

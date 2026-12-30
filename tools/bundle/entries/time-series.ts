@@ -1,1 +1,1 @@
-export { TimeSeries } from "@omega24/polymorph";
+export { TimeSeries } from "@omega24/polymorph/charts";

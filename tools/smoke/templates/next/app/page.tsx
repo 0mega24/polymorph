@@ -15,21 +15,17 @@ import {
   FieldDescription,
   FieldLabel,
   fieldProps,
-  HeatmapCalendar,
   Label,
   NativeSelect,
-  Pane,
   Progress,
   Separator,
-  SiteHeader,
   Spinner,
-  StatusBar,
-  StatusBarChip,
-  StatusBarTab,
-  StatusBarTabs,
   ThemeScope,
 } from "@omega24/polymorph";
+import { HeatmapCalendar } from "@omega24/polymorph/charts";
 import { decode } from "@omega24/polymorph/preset";
+import { SiteHeader } from "@omega24/polymorph/site";
+import { Pane, StatusBar, StatusBarChip, StatusBarTab, StatusBarTabs } from "@omega24/polymorph/workspace";
 
 const email = fieldProps("email", { description: true });
 

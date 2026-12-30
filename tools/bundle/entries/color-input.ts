@@ -1,1 +1,1 @@
-export { ColorInput } from "@omega24/polymorph";
+export { ColorInput } from "@omega24/polymorph/inputs";

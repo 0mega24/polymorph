@@ -1,14 +1,5 @@
-import {
-  Card,
-  CardContent,
-  Container,
-  Eyebrow,
-  Heading,
-  Section,
-  Stat,
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@omega24/polymorph";
+import { Card, CardContent, Heading, Stat, ToggleGroup, ToggleGroupItem } from "@omega24/polymorph";
+import { Container, Eyebrow, Section } from "@omega24/polymorph/site";
 import type { ReactElement } from "react";
 
 import { Art } from "../art.tsx";

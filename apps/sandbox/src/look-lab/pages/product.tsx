@@ -5,14 +5,7 @@ import {
   AccordionTrigger,
   Card,
   CardContent,
-  Container,
-  Eyebrow,
   Heading,
-  Price,
-  Prose,
-  Rating,
-  Section,
-  Sidenote,
   Table,
   TableBody,
   TableCell,
@@ -20,6 +13,8 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@omega24/polymorph";
+import { Rating } from "@omega24/polymorph/inputs";
+import { Container, Eyebrow, Price, Prose, Section, Sidenote } from "@omega24/polymorph/site";
 import type { ReactElement } from "react";
 
 import { Art, Lamp } from "../art.tsx";

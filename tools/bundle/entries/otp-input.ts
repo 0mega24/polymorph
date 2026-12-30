@@ -1,1 +1,1 @@
-export { OtpInput } from "@omega24/polymorph";
+export { OtpInput } from "@omega24/polymorph/inputs";

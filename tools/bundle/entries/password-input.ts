@@ -1,1 +1,1 @@
-export { PasswordInput } from "@omega24/polymorph";
+export { PasswordInput } from "@omega24/polymorph/inputs";

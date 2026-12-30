@@ -39,6 +39,26 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./charts": {
+      "types": "./dist/charts/index.d.ts",
+      "default": "./dist/charts/index.js"
+    },
+    "./dates": {
+      "types": "./dist/dates/index.d.ts",
+      "default": "./dist/dates/index.js"
+    },
+    "./inputs": {
+      "types": "./dist/inputs/index.d.ts",
+      "default": "./dist/inputs/index.js"
+    },
+    "./site": {
+      "types": "./dist/site/index.d.ts",
+      "default": "./dist/site/index.js"
+    },
+    "./workspace": {
+      "types": "./dist/workspace/index.d.ts",
+      "default": "./dist/workspace/index.js"
+    },
     "./theme.css": "./styles/theme.css",
     "./theme-core.css": "./styles/theme-core.css",
     "./preset": {
@@ -46,8 +66,8 @@
       "default": "./dist/preset/index.js"
     },
     "./map-frame": {
-      "types": "./dist/components/map-frame/map-frame.d.ts",
-      "default": "./dist/components/map-frame/map-frame.js"
+      "types": "./dist/map-frame/index.d.ts",
+      "default": "./dist/map-frame/index.js"
     },
     "./icons/*": {
       "types": "./dist/icons/adapters/*.d.ts",

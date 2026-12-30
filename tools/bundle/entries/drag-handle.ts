@@ -1,1 +1,1 @@
-export { DragHandle } from "@omega24/polymorph";
+export { DragHandle } from "@omega24/polymorph/workspace";

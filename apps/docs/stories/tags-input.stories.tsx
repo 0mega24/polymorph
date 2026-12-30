@@ -1,5 +1,6 @@
-import { Button, Field, FieldDescription, FieldLabel, TagsInput } from "@omega24/polymorph";
-import type { TagsInputProps } from "@omega24/polymorph";
+import { Button, Field, FieldDescription, FieldLabel } from "@omega24/polymorph";
+import { TagsInput } from "@omega24/polymorph/inputs";
+import type { TagsInputProps } from "@omega24/polymorph/inputs";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import type { ReactElement } from "react";

@@ -15,11 +15,11 @@ import {
   ItemGroup,
   ItemTitle,
   Meter,
-  Price,
-  RelativeTime,
   Steps,
   StepsItem,
 } from "@omega24/polymorph";
+import { RelativeTime } from "@omega24/polymorph/dates";
+import { Price } from "@omega24/polymorph/site";
 import { useState } from "react";
 import type { ReactElement } from "react";
 

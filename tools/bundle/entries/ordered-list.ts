@@ -1,1 +1,1 @@
-export { OrderedList, OrderedListItem } from "@omega24/polymorph";
+export { OrderedList, OrderedListItem } from "@omega24/polymorph/workspace";

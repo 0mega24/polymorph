@@ -1,5 +1,5 @@
-import { MonthView, MonthViewEvent } from "@omega24/polymorph";
-import type { MonthViewProps } from "@omega24/polymorph";
+import { MonthView, MonthViewEvent } from "@omega24/polymorph/dates";
+import type { MonthViewProps } from "@omega24/polymorph/dates";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

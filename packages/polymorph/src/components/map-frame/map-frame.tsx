@@ -11,8 +11,6 @@ import { MAP_FRAME_CORNER, MAP_FRAME_MAP, MAP_FRAME_OVERLAY, MAP_FRAME_ROOT } fr
 import { useHereMarker, useLeafletMap, useMapLayers, useMapLock, useMapView } from "./use-leaflet-map.ts";
 import type { LatLng } from "./use-leaflet-map.ts";
 
-export type { LatLng } from "./use-leaflet-map.ts";
-
 export type MapFrameProps = Omit<ComponentProps<"div">, "children"> & {
   /** Accessible name of the map region. */
   label: string;

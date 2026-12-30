@@ -1,1 +1,1 @@
-export { Freshness } from "@omega24/polymorph";
+export { Freshness } from "@omega24/polymorph/dates";

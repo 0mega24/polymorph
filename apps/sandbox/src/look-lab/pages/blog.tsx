@@ -4,18 +4,13 @@ import {
   Button,
   Card,
   CardContent,
-  Container,
-  DatedList,
-  DatedRow,
-  Eyebrow,
   Heading,
   Input,
-  Prose,
-  Section,
-  Sidenote,
   ToggleGroup,
   ToggleGroupItem,
 } from "@omega24/polymorph";
+import { DatedList, DatedRow } from "@omega24/polymorph/dates";
+import { Container, Eyebrow, Prose, Section, Sidenote } from "@omega24/polymorph/site";
 import type { ReactElement } from "react";
 
 import { Art } from "../art.tsx";

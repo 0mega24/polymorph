@@ -1,4 +1,5 @@
-import { Freshness, TimeSeries } from "@omega24/polymorph";
+import { TimeSeries } from "@omega24/polymorph/charts";
+import { Freshness } from "@omega24/polymorph/dates";
 import { MapFrame, MapFrameOverlay } from "@omega24/polymorph/map-frame";
 import { useMemo } from "react";
 import type { ReactElement } from "react";

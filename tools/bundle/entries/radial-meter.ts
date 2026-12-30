@@ -1,1 +1,1 @@
-export { RadialMeter } from "@omega24/polymorph";
+export { RadialMeter } from "@omega24/polymorph/charts";

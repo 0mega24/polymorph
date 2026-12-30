@@ -1,4 +1,5 @@
-import { Badge, Container, Eyebrow, Heading, Input, Section } from "@omega24/polymorph";
+import { Badge, Heading, Input } from "@omega24/polymorph";
+import { Container, Eyebrow, Section } from "@omega24/polymorph/site";
 import type { ReactElement } from "react";
 
 import { Foot, LEAD, Nav, SIDE_LINK, SMALL } from "../chrome.tsx";

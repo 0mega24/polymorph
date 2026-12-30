@@ -138,7 +138,7 @@
       "rules": { "eslint/no-restricted-imports": "off" } // the one module allowed to configure the class merger
     },
     {
-      "files": ["packages/polymorph/src/index.ts", "packages/polymorph/src/preset/index.ts"],
+      "files": ["packages/polymorph/src/index.ts", "packages/polymorph/src/*/index.ts"],
       // Package entry points re-export by design, and their length grows with the public API.
       "rules": { "oxc/no-barrel-file": "off", "eslint/max-lines": "off" }
     },

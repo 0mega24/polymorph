@@ -11,10 +11,10 @@ import {
   InputGroupText,
   NativeSelect,
   NativeSelectOption,
-  PasswordInput,
   Slider,
   Textarea,
 } from "@omega24/polymorph";
+import { PasswordInput } from "@omega24/polymorph/inputs";
 import { useState } from "react";
 import type { ReactElement } from "react";
 

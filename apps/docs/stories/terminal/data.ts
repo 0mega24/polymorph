@@ -1,4 +1,4 @@
-import type { HeatmapDay } from "@omega24/polymorph";
+import type { HeatmapDay } from "@omega24/polymorph/charts";
 
 export const SESSIONS = [
   { name: "main", note: "3 windows, attached" },

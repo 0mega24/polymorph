@@ -1,4 +1,4 @@
-import { FileDrop } from "@omega24/polymorph";
+import { FileDrop } from "@omega24/polymorph/inputs";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

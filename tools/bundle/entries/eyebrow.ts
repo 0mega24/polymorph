@@ -1,1 +1,1 @@
-export { Eyebrow } from "@omega24/polymorph";
+export { Eyebrow } from "@omega24/polymorph/site";

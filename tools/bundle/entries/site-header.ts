@@ -1,1 +1,1 @@
-export { SiteHeader } from "@omega24/polymorph";
+export { SiteHeader } from "@omega24/polymorph/site";

@@ -1,1 +1,1 @@
-export { CodeBlock } from "@omega24/polymorph";
+export { CodeBlock } from "@omega24/polymorph/site";

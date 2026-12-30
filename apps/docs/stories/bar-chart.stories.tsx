@@ -1,4 +1,4 @@
-import { BarChart } from "@omega24/polymorph";
+import { BarChart } from "@omega24/polymorph/charts";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 // Fixed data: the same chart on every run, so the visual baselines hold.

@@ -33,6 +33,20 @@ import { Button } from "@omega24/polymorph";
 <Button variant="outline">Save</Button>;
 ```
 
+### Imports: a core and specialised parts
+
+| Import                         | Parts                                                                                    |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| `@omega24/polymorph`           | the core: buttons, form fields, overlays, layout, display, app shell                     |
+| `@omega24/polymorph/inputs`    | combobox, multi-select, tags, colour, file drop, one-time code, number, password, rating |
+| `@omega24/polymorph/dates`     | calendar, date pickers, month view, relative time, freshness, dated list                 |
+| `@omega24/polymorph/charts`    | bar chart, time series, sparkline, radial meter, heatmap calendar                        |
+| `@omega24/polymorph/workspace` | command palette, splitter, tree, pane, status bar, drag handle, ordered list             |
+| `@omega24/polymorph/site`      | site header and footer, section, prose, price, eyebrow, code block, tile grid, container |
+| `@omega24/polymorph/map-frame` | a Leaflet map (install `leaflet`)                                                        |
+
+The specialised parts are built from the core ones. Each import is tree-shaken: you bundle only the parts you use.
+
 ### Smaller CSS: scan only the parts you use
 
 `theme.css` makes Tailwind scan every part of the package, so your CSS has the classes of all parts. To keep only

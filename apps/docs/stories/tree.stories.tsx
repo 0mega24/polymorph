@@ -1,4 +1,4 @@
-import { Tree, TreeItem } from "@omega24/polymorph";
+import { Tree, TreeItem } from "@omega24/polymorph/workspace";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import type { ReactElement } from "react";

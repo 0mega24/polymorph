@@ -20,7 +20,6 @@ import {
   NativeSelect,
   NativeSelectOption,
   SidebarLayout,
-  SiteHeader,
   Stack,
   Table,
   TableBody,
@@ -29,6 +28,7 @@ import {
   TableHeader,
   TableRow,
 } from "@omega24/polymorph";
+import { SiteHeader } from "@omega24/polymorph/site";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 // Composition examples: several parts together, the way an app uses them.

@@ -1,14 +1,6 @@
-import {
-  HeatmapCalendar,
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemTitle,
-  Kbd,
-  Pane,
-  useRovingFocus,
-} from "@omega24/polymorph";
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle, Kbd, useRovingFocus } from "@omega24/polymorph";
+import { HeatmapCalendar } from "@omega24/polymorph/charts";
+import { Pane } from "@omega24/polymorph/workspace";
 import type { ComponentProps, ReactElement } from "react";
 
 import { LOG, PANES, SESSIONS, WEEKS } from "./data.ts";

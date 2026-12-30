@@ -18,12 +18,16 @@ const ENTRY: Readonly<Record<string, string>> = {
   ...Object.fromEntries(LAYOUT.map((group) => [group, "layout"])),
 };
 
-function publicGroups(): string[] {
-  const index = fs.readFileSync(path.join(root, "packages/polymorph/src/index.ts"), "utf8");
-  const groups = [...index.matchAll(/from "\.\/components\/(?<group>[^/]+)\//gu)].map(
-    (match) => match.groups?.["group"] ?? "",
-  );
-  return [...new Set(groups)].toSorted();
+const ENTRIES = ["", "charts", "dates", "inputs", "map-frame", "site", "workspace"];
+
+/** Each public component group with the import it comes from. */
+function publicGroups(): [group: string, entry: string][] {
+  const found = ENTRIES.flatMap((entry) => {
+    const index = fs.readFileSync(path.join(root, "packages/polymorph/src", entry, "index.ts"), "utf8");
+    const groups = [...index.matchAll(/components\/(?<group>[^/]+)\//gu)].map((match) => match.groups?.["group"] ?? "");
+    return [...new Set(groups)].map((group): [string, string] => [group, entry === "" ? "core" : entry]);
+  });
+  return found.toSorted(([left], [right]) => left.localeCompare(right));
 }
 
 function sourceFiles(group: string): string[] {
@@ -52,7 +56,7 @@ function readSizes(): Record<string, unknown> {
   return typeof parsed === "object" && parsed !== null ? Object.fromEntries(Object.entries(parsed)) : {};
 }
 
-function row(group: string, sizes: Record<string, unknown>): string {
+function row(group: string, from: string, sizes: Record<string, unknown>): string {
   const sources = sourceFiles(group);
   const client = sources.some((source) => source.startsWith('"use client"')) ? "client" : "server-safe";
   const entry = ENTRY[group] ?? group;
@@ -60,7 +64,7 @@ function row(group: string, sizes: Record<string, unknown>): string {
   const sizeCell = typeof size === "number" ? `${size}${entry === group ? "" : ` (${entry} entry)`}` : "—";
   const story = path.join(root, "apps/docs/stories", `${group}.stories.tsx`);
   const storyLink = fs.existsSync(story) ? `[story](../../../../apps/docs/stories/${group}.stories.tsx)` : "—";
-  return `| ${group} | ${radixPrimitives(sources)} | ${client} | ${sizeCell} | ${storyLink} |`;
+  return `| ${group} | ${from} | ${radixPrimitives(sources)} | ${client} | ${sizeCell} | ${storyLink} |`;
 }
 
 const sizes = readSizes();
@@ -69,11 +73,11 @@ const lines = [
   "",
   "One row per public component group. Gzip: bytes its bundle entry adds (minified, gzipped, React and",
   "tailwind-merge external); a shared entry is named; — when the group has no entry. Client: a file in the group",
-  'starts with `"use client"`.',
+  'starts with `"use client"`. Import: `core` is `@omega24/polymorph`, any other name is `@omega24/polymorph/<name>`.',
   "",
-  "| Group | Radix primitive | Client or server | Gzip (B) | Story |",
-  "| --- | --- | --- | --- | --- |",
-  ...publicGroups().map((group) => row(group, sizes)),
+  "| Group | Import | Radix primitive | Client or server | Gzip (B) | Story |",
+  "| --- | --- | --- | --- | --- | --- |",
+  ...publicGroups().map(([group, from]) => row(group, from, sizes)),
   "",
 ];
 fs.writeFileSync(path.join(components, "_index.md"), lines.join("\n"));

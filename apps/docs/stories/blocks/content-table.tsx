@@ -1,6 +1,5 @@
 import {
   Badge,
-  RelativeTime,
   Table,
   TableBody,
   TableCell,
@@ -10,6 +9,7 @@ import {
   TableSelectCell,
   TableSortHead,
 } from "@omega24/polymorph";
+import { RelativeTime } from "@omega24/polymorph/dates";
 import type { ReactElement } from "react";
 
 import type { Columns } from "./content-filters.tsx";
