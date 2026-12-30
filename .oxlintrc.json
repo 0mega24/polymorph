@@ -170,6 +170,7 @@
       "rules": {
         "vitest/consistent-test-it": ["error", { "fn": "test" }],
         "vitest/max-expects": ["error", { "max": 10 }],
+        "vitest/prefer-called-times": "off", // contradicts vitest/prefer-called-once (kept)
         "vitest/prefer-to-be-falsy": "off", // contradicts vitest/prefer-strict-boolean-matchers (kept)
         "vitest/prefer-to-be-truthy": "off", // same
         "oxc/no-map-spread": "off", // a performance rule; test data generation isn't a hot path
