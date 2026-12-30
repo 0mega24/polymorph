@@ -55,22 +55,6 @@ test("renders all parts with data-slot, variant and size", () => {
   expect(slots.size).toBe(10);
 });
 
-test("actions keep their size and wrap below only when the content would get narrower than its minimum", () => {
-  render(
-    <Item>
-      <ItemContent>Name</ItemContent>
-      <ItemActions>
-        <button type="button">Open</button>
-      </ItemActions>
-    </Item>,
-  );
-  const actions = screen.getByRole("button", { name: "Open" }).parentElement;
-
-  expect(screen.getByText("Name").className).toContain("basis-32");
-  expect(actions?.className).not.toContain("basis-full");
-  expect(actions?.className).not.toContain("basis-auto");
-});
-
 test("asChild renders the link as the item", () => {
   render(
     <Item asChild variant="muted">

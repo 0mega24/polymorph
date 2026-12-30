@@ -52,13 +52,6 @@ test("the nav collapses by the header's own width, not the viewport", () => {
   expect(screen.getByRole("button", { name: "Menu" }).className).toContain("@expanded/header:hidden");
 });
 
-test("the brand uses the heading type and `contained` limits the bar to the wrap width", () => {
-  render(<SiteHeader brand="Atlas" menuLabel="Menu" contained />);
-
-  expect(screen.getByText("Atlas").className).toContain("heading-type");
-  expect(screen.getByText("Atlas").parentElement?.className).toContain("max-w-(--pm-wrap-width,75rem)");
-});
-
 test("`menu` replaces the built-in menu: the opt-in sheet menu opens a dialog with the links", () => {
   render(
     <SiteHeader

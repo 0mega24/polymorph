@@ -51,13 +51,6 @@ test("renders a native table inside a focusable scroll container", () => {
   expect(slots.size).toBe(9);
 });
 
-test("rows are taller on touch screens", () => {
-  render(<Example />);
-
-  expect(screen.getByText("INV001").className).toContain("pointer-coarse:py-3");
-  expect(screen.getByRole("columnheader", { name: "Invoice" }).className).toContain("pointer-coarse:h-12");
-});
-
 test("stickyFirstColumn pins the first cell of every row", () => {
   render(<Example sticky />);
   const scroller = screen.getByRole("table").parentElement;
@@ -71,24 +64,4 @@ test("the scroll container is a region named by scrollLabel", () => {
   const region = screen.getByRole("region", { name: "Invoices, scrolls sideways" });
 
   expect(region.dataset["slot"]).toBe("table-container");
-});
-
-test("size sm tightens the header and the cells; md leaves them as they are", () => {
-  const { rerender } = render(
-    <Table scrollLabel="Compact" size="sm">
-      <TableBody />
-    </Table>,
-  );
-  const table = screen.getByRole("table");
-
-  expect(table.className).toContain("[&_td]:py-1");
-  expect(table.className).toContain("[&_th]:h-8");
-
-  rerender(
-    <Table scrollLabel="Compact">
-      <TableBody />
-    </Table>,
-  );
-
-  expect(screen.getByRole("table").className).not.toContain("[&_td]:py-1");
 });

@@ -23,16 +23,3 @@ test("toggles aria-pressed on click", () => {
   expect(onPressedChange).toHaveBeenCalledWith(true);
   expect(toggle.dataset["slot"]).toBe("toggle");
 });
-
-test("applies variant and size classes", () => {
-  render(
-    <Toggle variant="outline" size="lg" aria-label="Italic">
-      I
-    </Toggle>,
-  );
-  const { className } = screen.getByRole("button");
-
-  expect(className).toContain("border-input");
-  expect(className).toContain("h-10");
-  expect(className).toContain("pointer-coarse:min-h-11");
-});

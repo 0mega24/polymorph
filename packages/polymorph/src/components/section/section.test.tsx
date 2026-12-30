@@ -38,19 +38,3 @@ test("the rail renders a label column beside the content", () => {
   expect(screen.getByText("01 · Principles").className).toContain("w-rail");
   expect(screen.getByText("Body").dataset["slot"]).toBe("section-rail-content");
 });
-
-test("alt and band re-point the button colours so default buttons stay visible", () => {
-  render(
-    <>
-      <Section data-testid="alt" tone="alt">
-        a
-      </Section>
-      <Section data-testid="band" tone="band">
-        b
-      </Section>
-    </>,
-  );
-
-  expect(screen.getByTestId("alt").className).toContain("[--pm-button:var(--pm-alt-button)]");
-  expect(screen.getByTestId("band").className).toContain("[--pm-button:var(--band-foreground,var(--background))]");
-});

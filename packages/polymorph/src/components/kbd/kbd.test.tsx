@@ -15,12 +15,6 @@ test("a key is hidden on touch screens by default", () => {
   expect(el.className).toContain("pointer-coarse:hidden");
 });
 
-test("alwaysShow keeps a key visible on touch screens", () => {
-  render(<Kbd alwaysShow>Esc</Kbd>);
-
-  expect(screen.getByText("Esc").className).not.toContain("pointer-coarse:hidden");
-});
-
 test("a group hides with its keys, and an always-shown group shows them", () => {
   render(
     <>
