@@ -37,8 +37,9 @@ declare global {
 }
 
 const quick = new URLSearchParams(location.search).has("quick");
-const WARMUP = quick ? 3 : 10;
-const SAMPLES = quick ? 5 : 30;
+const WARMUP = quick ? 5 : 10;
+// The gate takes the fastest sample. With 5 samples one busy moment of a shared CI runner spoiled all of them.
+const SAMPLES = quick ? 20 : 30;
 const EMPTY: Stats = { samples: 0, medianMs: 0, p25Ms: 0, p75Ms: 0, minMs: 0 };
 const PROFILE_MOUNTS = quick ? 20 : 200;
 const PROFILE_INSTANCES = 100;

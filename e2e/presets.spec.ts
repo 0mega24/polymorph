@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
-import { expectAccessible, expectNoOverflow, loadStories, onePerComponent, openStory } from "./checks.ts";
+import { expectAccessible, expectNoOverflow, loadStories, onePerComponent } from "./checks.ts";
+import { lookTest, openStory, showStory } from "./open-story.ts";
 import { presets } from "./presets.ts";
 
 // One story per component, and every demo page, under 12 presets × light/dark: no contrast failures, no overflow.
@@ -12,10 +13,10 @@ const ids = [...onePerComponent(all), ...all.filter((story) => story.tags.includ
 
 for (const id of new Set(ids)) {
   for (const theme of ["light", "dark"]) {
-    test(`${id} ${theme} across presets`, async ({ page }) => {
+    lookTest(`${id} ${theme} across presets`, async ({ page }) => {
       for (const [name, code] of Object.entries(presets)) {
         await test.step(name, async () => {
-          await openStory(page, id, `preset:${code};theme:${theme}`);
+          await showStory(page, id, `preset:${code};theme:${theme}`);
           await expectNoOverflow(page, `${name} ${theme}`);
           await expectAccessible(page, ["color-contrast"]);
         });

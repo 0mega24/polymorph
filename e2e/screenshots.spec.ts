@@ -7,7 +7,8 @@ import path from "node:path";
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
-import { loadStories, openStory } from "./checks.ts";
+import { loadStories } from "./checks.ts";
+import { openStory } from "./open-story.ts";
 
 const VIEWPORTS = { desktop: { width: 1280, height: 800 }, phone: { width: 390, height: 844 } };
 const IMAGES = path.join(import.meta.dirname, "../docs/images");

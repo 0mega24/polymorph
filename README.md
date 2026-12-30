@@ -563,24 +563,16 @@ The budgets live in `tools/bundle/rules.ts`. `make bundle` fails when an entry g
 ```mermaid
 flowchart LR
   subgraph ci["ci.yml (each PR and push)"]
-    changes[Changed files] --> lint[Lint]
-    changes --> types[Types]
-    changes --> test["Test, one job per import"]
-    changes --> build[Build and size]
-    changes --> speed[Speed]
-    changes --> smoke[Install in new apps]
-    changes --> storybook[Storybook]
-    lint & types & test & build & speed & smoke & storybook --> passed[ci-passed]
+    lint[Lint and types] & test["Test, one job per import"] & build[Build and size] & speed[Speed] & smoke[Install in new apps] & browsers["Storybook: phone, iPhone, desktop, pictures"] --> passed[ci-passed]
   end
-  subgraph sb["storybook.yml"]
-    sbuild[Build] --> browsers["Phone, iPhone, desktop"]
-    browsers --> pages["GitHub Pages (main)"]
-  end
+  browsers --> pages["GitHub Pages (main)"]
 ```
 
-`ci-passed` is the one required check. It fails when a job before it fails. A docs-only PR skips the other jobs.
-Each job runs one `pnpm` script; `make check` runs the same scripts locally. `nightly.yml` (weekly) runs the Storybook
-workflow with every device, preset and width.
+`ci-passed` is the one required check. It fails when a job before it fails. No job waits for another one, so a PR takes as
+long as its slowest job: under 2 minutes. Each job runs one `pnpm` script; `make check` runs the same scripts locally.
+`nightly.yml` (weekly) runs the Storybook workflow with every device, preset and width.
+
+A deploy replaces the whole site. GitHub deletes its upload after 1 day and the report of a failed job after 3 days.
 
 ## Links
 

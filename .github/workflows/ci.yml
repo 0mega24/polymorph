@@ -1,6 +1,7 @@
 name: CI
 
-# One job per concern and one test job per public import, all in parallel. Locally `make check` runs the same scripts.
+# One job per concern and one test job per public import. No job waits for another one, so the slowest job is the whole
+# time: under 2 minutes. At most 20 jobs run at once (GitHub's limit); a 21st waits. Locally `make check` runs the same.
 # Wait for or require only `ci-passed`: it fails when a job before it fails.
 
 on:
@@ -16,34 +17,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  changes:
-    name: Changed files
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    outputs:
-      code: ${{ steps.filter.outputs.code }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 2
-          persist-credentials: false
-      # A PR checkout is the merge commit, so HEAD^1..HEAD is the whole PR. Docs-only PRs skip the heavy jobs.
-      - id: filter
-        env:
-          EVENT: ${{ github.event_name }}
-        run: |
-          code=true
-          if [ "$EVENT" = pull_request ] && ! git diff --name-only HEAD^1 HEAD | grep -qvE '(^docs/|\.md$|^LICENSE$)'; then
-            code=false
-          fi
-          echo "code=$code" | tee -a "$GITHUB_OUTPUT"
-
   lint:
-    name: Lint
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
+    name: Lint and types
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -54,29 +29,13 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm lint
+      - run: pnpm typecheck
       - run: pnpm knip
       - run: pnpm audit --prod --audit-level moderate
       - uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
 
-  types:
-    name: Types
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup
-      - run: pnpm typecheck
-
   test:
     name: Test (${{ matrix.group }})
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -97,8 +56,6 @@ jobs:
 
   build:
     name: Build and size
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -112,16 +69,15 @@ jobs:
       - run: pnpm bundle
       - run: pnpm check:package
       - run: pnpm --filter sandbox build
-      - if: always()
+      - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bundle-report
           path: tools/bundle/report
+          retention-days: 3
 
   speed:
     name: Speed
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -131,15 +87,12 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-        with:
-          browsers: chromium
+      - run: pnpm --filter e2e exec playwright install --only-shell chromium
       - run: pnpm build
       - run: pnpm --filter bench gate
 
   smoke:
     name: Install in new apps
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -154,8 +107,6 @@ jobs:
 
   storybook:
     name: Storybook
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
     uses: ./.github/workflows/storybook.yml
     permissions:
       contents: read
@@ -165,11 +116,10 @@ jobs:
   ci-passed:
     name: ci-passed
     if: always()
-    needs: [changes, lint, types, test, build, speed, smoke, storybook]
+    needs: [lint, test, build, speed, smoke, storybook]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      # A skipped job (docs-only PR) passes; a failed or cancelled one does not.
       - env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |

@@ -35,13 +35,14 @@ test("an edit shows on the card, and a deleted task comes back with undo", async
   await expect(card(page, "Billing page, second try")).toBeVisible();
 });
 
-const centre = async (target: Locator): Promise<{ x: number; y: number }> => {
+/** A point in the middle of the element's width, and at this part of its height. */
+const pointOn = async (target: Locator, part: number): Promise<{ x: number; y: number }> => {
   const box = await target.boundingBox();
-  return { x: (box?.x ?? 0) + (box?.width ?? 0) / 2, y: (box?.y ?? 0) + (box?.height ?? 0) / 2 };
+  return { x: (box?.x ?? 0) + (box?.width ?? 0) / 2, y: (box?.y ?? 0) + (box?.height ?? 0) * part };
 };
 
 test("a task moves with the mouse, to the place under it", async ({ page }) => {
-  const target = await centre(card(page, "Bottom sheet for filters on phones"));
+  const target = await pointOn(card(page, "Bottom sheet for filters on phones"), 0.25);
   await card(page, "Share a view as a link").hover();
   await page.mouse.down();
   await page.mouse.move(target.x, target.y, { steps: 8 });
@@ -55,8 +56,8 @@ test.describe("on a phone", () => {
   test.use({ viewport: { width: 393, height: 760 }, hasTouch: true, isMobile: true });
 
   test("a task moves with a finger, and the page does not scroll away", async ({ page }) => {
-    const from = await centre(card(page, "Share a view as a link"));
-    const target = await centre(card(page, "Bottom sheet for filters on phones"));
+    const from = await pointOn(card(page, "Share a view as a link"), 0.5);
+    const target = await pointOn(card(page, "Bottom sheet for filters on phones"), 0.25);
     const touch = await page.context().newCDPSession(page);
     const send = async (type: "touchStart" | "touchMove" | "touchEnd", y?: number): Promise<void> => {
       await touch.send("Input.dispatchTouchEvent", { type, touchPoints: y === undefined ? [] : [{ x: from.x, y }] });

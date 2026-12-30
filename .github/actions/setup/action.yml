@@ -1,30 +1,17 @@
 name: Setup
-description: pnpm, Node and the dependencies, from the pnpm cache.
-
-inputs:
-  browsers:
-    description: Playwright browsers to install, for example "chromium webkit". Empty installs none.
-    default: ""
+description: pnpm (the version in package.json), Node and the dependencies, from the pnpm cache.
 
 runs:
   using: composite
   steps:
-    # pnpm/action-setup ignores the `packageManager` version of package.json (pnpm/action-setup#225).
-    - id: pnpm
-      shell: bash
-      run: echo "version=$(jq -r '.packageManager | split("@")[1]' package.json)" >> "$GITHUB_OUTPUT"
-    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      with:
-        version: ${{ steps.pnpm.outputs.version }}
-        run_install: false
+    # Also the default outside this folder: the install test makes its apps there.
+    - shell: bash
+      run: |
+        corepack enable
+        corepack install --global "$(jq -r .packageManager package.json)"
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: 22
         cache: pnpm
     - shell: bash
       run: pnpm install --frozen-lockfile
-    - if: inputs.browsers != ''
-      shell: bash
-      run: pnpm --filter e2e exec playwright install --with-deps $BROWSERS
-      env:
-        BROWSERS: ${{ inputs.browsers }}

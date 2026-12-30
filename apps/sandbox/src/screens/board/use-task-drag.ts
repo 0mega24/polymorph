@@ -50,7 +50,8 @@ export function useTaskDrag(onDrop: (id: string, drop: Drop) => void): {
   readonly handlers: (id: string) => DragHandlers;
 } {
   const [drag, setDrag] = useState<Drag>();
-  const start = useRef<{ x: number; y: number; card: HTMLElement }>(undefined);
+  // The drop place is here too: after a fast move the finger lifts before React has rendered the last state.
+  const start = useRef<{ x: number; y: number; card: HTMLElement; drop?: Drop | undefined }>(undefined);
   const handlers = (id: string): DragHandlers => ({
     onPointerDown: (event) => {
       const card = event.currentTarget.closest<HTMLElement>("[data-task]");
@@ -69,13 +70,14 @@ export function useTaskDrag(onDrop: (id: string, drop: Drop) => void): {
       const { x, y, card } = start.current;
       card.style.translate = `${event.clientX + globalThis.scrollX - x}px ${event.clientY + globalThis.scrollY - y}px`;
       const drop = dropAt(event.clientX, event.clientY, id);
+      start.current.drop = drop;
       setDrag((last) =>
         last?.drop?.status === drop?.status && last?.drop?.before === drop?.before ? last : { id, drop },
       );
     },
     onPointerUp: () => {
-      if (drag?.drop) {
-        onDrop(id, drag.drop);
+      if (start.current?.drop) {
+        onDrop(id, start.current.drop);
       }
     },
     // Also after a cancelled drag: the card goes back.

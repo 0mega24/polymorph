@@ -1,7 +1,10 @@
 name: Storybook
 
-# Storybook touches every part, so it has its own workflow: one build, then the browser tests on it in parallel, then
-# the deploy to GitHub Pages from main. ci.yml calls it, so `ci-passed` covers it.
+# Storybook touches every part, so it has its own workflow: the browser tests in parallel, then the deploy to GitHub
+# Pages from main. ci.yml calls it, so `ci-passed` covers it. Each job builds Storybook itself while its browser
+# downloads: the build takes 8 s, and one shared build made every job wait for a minute.
+#
+# Storage: a deploy replaces the whole site, and its upload is deleted after 1 day. Reports exist only after a failure.
 
 on:
   workflow_call:
@@ -15,27 +18,8 @@ on:
 permissions: {}
 
 jobs:
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup
-      - run: pnpm build-storybook
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: storybook-static
-          path: apps/docs/storybook-static
-          retention-days: 1
-
   browsers:
     name: ${{ matrix.name }}
-    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -44,30 +28,31 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "Android phone 1/2", browser: chromium, args: "--project='Pixel 8 · chromium' --shard=1/2" }
-          - { name: "Android phone 2/2", browser: chromium, args: "--project='Pixel 8 · chromium' --shard=2/2" }
-          - { name: "iPhone 1/4", browser: webkit, args: "--project='iPhone 15 · webkit' --shard=1/4" }
-          - { name: "iPhone 2/4", browser: webkit, args: "--project='iPhone 15 · webkit' --shard=2/4" }
-          - { name: "iPhone 3/4", browser: webkit, args: "--project='iPhone 15 · webkit' --shard=3/4" }
-          - { name: "iPhone 4/4", browser: webkit, args: "--project='iPhone 15 · webkit' --shard=4/4" }
-          - { name: "Desktop", browser: chromium, args: "--project='1440p · chromium'" }
-          - { name: "Pictures", browser: chromium, args: "--project=pictures", artifact: pictures }
+          - { name: "Android phone", browser: --only-shell chromium, args: "--project='Pixel 8 · chromium'" }
+          - { name: "iPhone 1/4", browser: --with-deps webkit, args: "--project='iPhone 15 · webkit' --shard=1/4" }
+          - { name: "iPhone 2/4", browser: --with-deps webkit, args: "--project='iPhone 15 · webkit' --shard=2/4" }
+          - { name: "iPhone 3/4", browser: --with-deps webkit, args: "--project='iPhone 15 · webkit' --shard=3/4" }
+          - { name: "iPhone 4/4", browser: --with-deps webkit, args: "--project='iPhone 15 · webkit' --shard=4/4" }
+          - { name: "Desktop", browser: --only-shell chromium, args: "--project='1440p · chromium'" }
+          # With the system fonts: the pictures were taken with them.
+          - {
+              name: "Pictures",
+              browser: --with-deps --only-shell chromium,
+              args: "--project=pictures",
+              artifact: pictures,
+            }
           - {
               name: "Layout and demos",
-              browser: chromium,
+              browser: --only-shell chromium,
               args: "--project='layout · chromium' --project='demos · chromium'",
             }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/storybook
         with:
-          browsers: ${{ matrix.browser }}
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: storybook-static
-          path: apps/docs/storybook-static
+          browser: ${{ matrix.browser }}
       - run: pnpm --filter e2e test ${{ matrix.args }}
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -76,10 +61,10 @@ jobs:
           path: |
             e2e/playwright-report
             e2e/test-results
+          retention-days: 3
 
   full:
     name: ${{ matrix.name }}
-    needs: build
     if: inputs.full
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -89,41 +74,41 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "Android landscape", browser: chromium, args: "--project='Pixel 8 landscape · chromium'" }
+          - {
+              name: "Android landscape",
+              browser: --only-shell chromium,
+              args: "--project='Pixel 8 landscape · chromium'",
+            }
           - {
               name: "iPhone landscape 1/2",
-              browser: webkit,
+              browser: --with-deps webkit,
               args: "--project='iPhone 15 landscape · webkit' --shard=1/2",
             }
           - {
               name: "iPhone landscape 2/2",
-              browser: webkit,
+              browser: --with-deps webkit,
               args: "--project='iPhone 15 landscape · webkit' --shard=2/2",
             }
-          - { name: "1080p", browser: chromium, args: "--project='1080p · chromium'" }
-          - { name: "1080p Firefox 1/2", browser: firefox, args: "--project='1080p · firefox' --shard=1/2" }
-          - { name: "1080p Firefox 2/2", browser: firefox, args: "--project='1080p · firefox' --shard=2/2" }
-          - { name: "Laptop", browser: chromium, args: "--project='1080p laptop 150% · chromium'" }
-          - { name: "1440p Safari 1/2", browser: webkit, args: "--project='1440p · webkit' --shard=1/2" }
-          - { name: "1440p Safari 2/2", browser: webkit, args: "--project='1440p · webkit' --shard=2/2" }
-          - { name: "4K", browser: chromium, args: "--project='4K 100% · chromium'" }
-          - { name: "Presets 1/3", browser: chromium, args: "--project='presets' --shard=1/3" }
-          - { name: "Presets 2/3", browser: chromium, args: "--project='presets' --shard=2/3" }
-          - { name: "Presets 3/3", browser: chromium, args: "--project='presets' --shard=3/3" }
-          - { name: "Width sweep 1/3", browser: chromium, args: "--shard=1/3", sweep: 1 }
-          - { name: "Width sweep 2/3", browser: chromium, args: "--shard=2/3", sweep: 1 }
-          - { name: "Width sweep 3/3", browser: chromium, args: "--shard=3/3", sweep: 1 }
+          - { name: "1080p", browser: --only-shell chromium, args: "--project='1080p · chromium'" }
+          - { name: "1080p Firefox 1/2", browser: --with-deps firefox, args: "--project='1080p · firefox' --shard=1/2" }
+          - { name: "1080p Firefox 2/2", browser: --with-deps firefox, args: "--project='1080p · firefox' --shard=2/2" }
+          - { name: "Laptop", browser: --only-shell chromium, args: "--project='1080p laptop 150% · chromium'" }
+          - { name: "1440p Safari 1/2", browser: --with-deps webkit, args: "--project='1440p · webkit' --shard=1/2" }
+          - { name: "1440p Safari 2/2", browser: --with-deps webkit, args: "--project='1440p · webkit' --shard=2/2" }
+          - { name: "4K", browser: --only-shell chromium, args: "--project='4K 100% · chromium'" }
+          - { name: "Presets 1/3", browser: --only-shell chromium, args: "--project='presets' --shard=1/3" }
+          - { name: "Presets 2/3", browser: --only-shell chromium, args: "--project='presets' --shard=2/3" }
+          - { name: "Presets 3/3", browser: --only-shell chromium, args: "--project='presets' --shard=3/3" }
+          - { name: "Width sweep 1/3", browser: --only-shell chromium, args: "--shard=1/3", sweep: 1 }
+          - { name: "Width sweep 2/3", browser: --only-shell chromium, args: "--shard=2/3", sweep: 1 }
+          - { name: "Width sweep 3/3", browser: --only-shell chromium, args: "--shard=3/3", sweep: 1 }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/storybook
         with:
-          browsers: ${{ matrix.browser }}
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: storybook-static
-          path: apps/docs/storybook-static
+          browser: ${{ matrix.browser }}
       - run: pnpm --filter e2e test ${{ matrix.args }}
         env:
           SWEEP: ${{ matrix.sweep }}
@@ -134,10 +119,11 @@ jobs:
           path: |
             e2e/playwright-report
             e2e/test-results
+          retention-days: 3
 
   deploy:
     name: Deploy to GitHub Pages
-    needs: [build, browsers]
+    needs: browsers
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     # One deploy at a time; a running deploy finishes.
     concurrency:
@@ -146,19 +132,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          name: storybook-static
-          path: apps/docs/storybook-static
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm build-storybook
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: apps/docs/storybook-static
+          retention-days: 1
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

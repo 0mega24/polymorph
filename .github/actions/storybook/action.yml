@@ -1,0 +1,58 @@
+name: Storybook
+description: The dependencies, a browser and the Storybook build. The browser installs while the rest runs.
+
+inputs:
+  browser:
+    description: Arguments of `playwright install`, for example "--with-deps webkit".
+    required: true
+
+runs:
+  using: composite
+  steps:
+    # The browser and its system packages come from the cache: Ubuntu's mirror sometimes sends 90 kB/s, and WebKit needs
+    # 140 MB from it. The packages fit one runner image, so its version is in the key.
+    - id: key
+      shell: bash
+      run: |
+        version="$(jq -r '.devDependencies["@playwright/test"]' e2e/package.json)"
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+        echo "key=browser-$ImageOS-$ImageVersion-$version-${BROWSER// /}" >> "$GITHUB_OUTPUT"
+      env:
+        BROWSER: ${{ inputs.browser }}
+    - id: cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        key: ${{ steps.key.outputs.key }}
+        path: |
+          ~/.cache/ms-playwright
+          ~/browser-packages
+    - name: Start the browser install
+      shell: bash
+      run: |
+        # No disk sync after each package.
+        echo force-unsafe-io | sudo tee /etc/dpkg/dpkg.cfg.d/unsafe-io > /dev/null
+        # shellcheck disable=SC2086
+        (
+          trap 'echo $? > "$RUNNER_TEMP/browser.code"' EXIT
+          mkdir -p ~/browser-packages
+          if [ "$CACHED" != true ]; then
+            sudo apt-get clean
+            npx --yes "playwright@$VERSION" install $BROWSER
+            find /var/cache/apt/archives -maxdepth 1 -name '*.deb' -exec cp -t ~/browser-packages {} +
+          elif compgen -G "$HOME/browser-packages/*.deb" > /dev/null; then
+            sudo dpkg --install ~/browser-packages/*.deb
+          fi
+        ) > "$RUNNER_TEMP/browser.log" 2>&1 &
+      env:
+        BROWSER: ${{ inputs.browser }}
+        CACHED: ${{ steps.cache.outputs.cache-hit }}
+        VERSION: ${{ steps.key.outputs.version }}
+    - uses: ./.github/actions/setup
+    - shell: bash
+      run: pnpm build-storybook
+    - name: Wait for the browser
+      shell: bash
+      run: |
+        timeout 300 bash -c 'until [ -s "$RUNNER_TEMP/browser.code" ]; do sleep 0.2; done' || echo "no result after 5 minutes"
+        cat "$RUNNER_TEMP/browser.log"
+        exit "$(cat "$RUNNER_TEMP/browser.code" || echo 1)"

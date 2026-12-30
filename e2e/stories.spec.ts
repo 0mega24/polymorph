@@ -8,9 +8,9 @@ import {
   expectNoPhoneIsland,
   isTouch,
   loadStories,
-  openStory,
   viewportWidth,
 } from "./checks.ts";
+import { lookTest, showStory } from "./open-story.ts";
 
 // Every Storybook story runs in every device profile (see devices.ts); axe in one profile per engine.
 const stories = loadStories();
@@ -29,8 +29,8 @@ test("root text size grows only on very wide screens (16px up to 1920px, 20px at
 });
 
 for (const story of stories) {
-  test(story.id, async ({ page, browserName }, info) => {
-    await openStory(page, story.id);
+  lookTest(story.id, async ({ page, browserName }, info) => {
+    await showStory(page, story.id);
     await expectNoOverflow(page);
     await expectHitTargets(page, isTouch(info));
     if (browserName === "webkit" && isTouch(info)) {

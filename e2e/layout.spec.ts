@@ -4,7 +4,7 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
-import { openStory } from "./checks.ts";
+import { openStory } from "./open-story.ts";
 
 const WIDTHS = [320, 768, 1440, 3840] as const;
 const HEIGHT = 900;
