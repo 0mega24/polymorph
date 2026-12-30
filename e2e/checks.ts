@@ -58,13 +58,13 @@ export async function expectNoOverflow(page: Page, label = ""): Promise<void> {
     if (overflow <= 0) {
       return [];
     }
-    const out = [...document.querySelectorAll("body *")].filter((el) => {
+    const out = [...document.querySelectorAll<HTMLElement>("body *")].filter((el) => {
       const { left, right } = el.getBoundingClientRect();
       return right > root.clientWidth + 0.5 || left < -0.5;
     });
     const inner = out.filter((el) => !out.some((other) => other !== el && el.contains(other)));
     const names = inner.slice(0, 5).map((el) => {
-      const slot = el.getAttribute("data-slot") ?? el.getAttribute("class")?.slice(0, 60) ?? "";
+      const slot = el.dataset["slot"] ?? el.getAttribute("class")?.slice(0, 60) ?? "";
       return `<${el.tagName.toLowerCase()} ${slot}> "${(el.textContent ?? "").trim().slice(0, 40)}"`;
     });
     return [`${overflow}px`, ...names];
