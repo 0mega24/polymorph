@@ -200,7 +200,7 @@ test("a change of the box size makes the map measure itself again", async () => 
   measure.mockClear();
   observers[0]?.();
 
-  expect(measure).toHaveBeenCalledTimes(1);
+  expect(measure).toHaveBeenCalledOnce();
 
   measure.mockRestore();
 });
