@@ -21,6 +21,8 @@ Folder map, make verbs, factory vs product: [CONTEXT.md](CONTEXT.md).
 | Benchmarks, floor fixtures                         | [tools/bench/CONTEXT.md](tools/bench/CONTEXT.md)                                             | `make bench`      |
 | Install test in fresh apps                         | [tools/smoke/CONTEXT.md](tools/smoke/CONTEXT.md)                                             | `make smoke`      |
 | Browser tests (device matrix, sweep)               | [e2e/CONTEXT.md](e2e/CONTEXT.md)                                                             | `make e2e`        |
+| Goals, targets, what is next                       | [docs/roadmap.md](docs/roadmap.md), `bd ready`                                               | —                 |
+| Why it is like this                                | [spec/decisions/](spec/decisions)                                                            | —                 |
 | Code rules, limits, checks                         | [CONTRIBUTING.md](CONTRIBUTING.md)                                                           | —                 |
 | A gotcha                                           | [docs/known-issues.md](docs/known-issues.md)                                                 | —                 |
 

@@ -22,6 +22,7 @@ The component gallery is on [Storybook](https://0mega24.github.io/polymorph/).
 | `pnpm check:package`             | publint + are-the-types-wrong on the packed package                                                                                                                                         | CI                           |
 | `pnpm knip`                      | No unused files, exports or dependencies                                                                                                                                                    | CI                           |
 | `pnpm bundle`                    | Tree-shaking: each public import bundles alone, without forbidden modules, under a gzip budget. Treemaps in `tools/bundle/report/index.html`                                                | CI                           |
+| `pnpm --filter bench gate`       | Speed: each part against a minimal version of it, timed in the same page; limits in `tools/bench/gate.ts`                                                                                   | CI                           |
 | `pnpm e2e`                       | Every story on every device profile: overflow, tap-target size, iOS zoom; axe once per engine; 12 presets × light/dark                                                                      | CI (3 devices), weekly (all) |
 | `pnpm smoke`                     | The packed library installs into fresh Vite and Next.js apps; `polymorph init`, type check and build pass                                                                                   | CI                           |
 | `SWEEP=1 pnpm --filter e2e test` | Every story at every 40px from 320 to 3840                                                                                                                                                  | nightly                      |
@@ -37,6 +38,16 @@ The component gallery is on [Storybook](https://0mega24.github.io/polymorph/).
 - Classes: `variants` from `src/lib/variants.ts`, `cn` from `src/lib/cn.ts`. Never import `tailwind-variants`, `tailwind-merge` or `clsx` directly.
 - Logical properties only (`ms-`, `pe-`, `start-`, `text-end`); anything revealed on hover must also reveal on focus or touch.
 - Colours in arbitrary values use the theme variable (`var(--muted)`), never `var(--color-muted)`: that one is fixed at the page root.
+
+## What good looks like
+
+- **Look.** Use the theme's tokens for every colour, radius, gap and shadow; a fixed value breaks under some preset. Look
+  at the part in light and dark, on a phone and at 1440p, and in the changed pictures of `e2e/pictures/`.
+- **Speed.** Measure before and after (`pnpm --filter bench gate`); say both numbers in the PR. No state for what CSS can
+  do, no effect for what an event can do.
+- **Size.** Prefer the platform: a native input, `<details>`, CSS. A new dependency needs a reason in the PR.
+- **Tests.** Test what a user or an app sees: roles, names, keyboard, callbacks. Do not test class strings; a picture does
+  that. One test per behaviour.
 
 ## A new component
 
