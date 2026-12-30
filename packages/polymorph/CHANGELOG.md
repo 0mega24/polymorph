@@ -1,5 +1,11 @@
 # @omega24/polymorph
 
+## 0.1.1
+
+### Patch Changes
+
+- The README says how to install from npm, and that an icon library is a separate install.
+
 ## 0.1.0
 
 ### Minor Changes

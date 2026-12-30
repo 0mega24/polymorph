@@ -31,10 +31,10 @@ Needs React 19 and Tailwind CSS 4.3+.
    @import "tailwindcss";
    ```
 
-4. Install Polymorph and run `init`.
+4. Install Polymorph and an icon library, and run `init`.
 
    ```sh
-   pnpm add @omega24/polymorph
+   pnpm add @omega24/polymorph lucide-react
    pnpm exec polymorph init
    ```
 

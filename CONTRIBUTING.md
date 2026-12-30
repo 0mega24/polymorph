@@ -67,11 +67,8 @@ A change that users notice brings a changeset: `pnpm changeset`. A release is tw
 1. `pnpm changeset version` in a PR. It sets the version and writes the changelog from the changesets.
 2. After the merge, start the [Release workflow](.github/workflows/release.yml) on `main`. It publishes and tags.
 
-npm must know the workflow first (package settings, "Trusted publisher": this repository, `release.yml`). npm allows that
-only for a package that exists, so a maintainer publishes the very first version from a clean `main`:
+npm must trust the workflow. A maintainer sets that once:
 
 ```sh
-npm login
-pnpm build
-pnpm --filter @omega24/polymorph publish --access public
+npm trust github @omega24/polymorph --file release.yml --repo 0mega24/polymorph --allow-publish
 ```

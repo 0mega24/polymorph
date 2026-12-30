@@ -2,14 +2,11 @@
 
 React components built on Radix and Tailwind CSS 4, designed for phones (Pixel 8, iPhone 15) and large screens (1080p, 1440p, 4K) with equal weight.
 
-> Early development. Not ready for use yet.
+> Early development. Until 1.0, a minor version can change the API.
 
 ## Install
 
 Needs React 19 and Tailwind CSS 4.3+ already set up in your app.
-
-Not on npm yet: install from git as the [repository README](https://github.com/0mega24/polymorph#install) shows.
-The commands below work once the package is on npm.
 
 ```sh
 pnpm add @omega24/polymorph
@@ -141,6 +138,8 @@ import { lucide } from "@omega24/polymorph/icons/lucide";
 setComponentDefaults({ Card: { variant: "featured" } });
 setIcons(lucide);
 ```
+
+An icon library is a separate install (`pnpm add lucide-react`). Without one, the parts use their built-in glyphs.
 
 The root `PolymorphProvider` with `components` or `icons` calls `setComponentDefaults` or `setIcons` too, which is
 enough for a client-only (Vite) app. Limit: a nested `PolymorphProvider components` or `icons` changes only
