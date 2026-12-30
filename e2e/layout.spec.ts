@@ -136,6 +136,40 @@ const GAPPED = [
   ["SidebarLayout", "layout-sidebarlayout--default", "sidebar-layout", spacing(4)],
 ] as const;
 
+// The parts that change their columns with the room they have, and need no help from the parent for it.
+const NARROW = 320;
+const WIDE = 1440;
+const COLUMNS = [
+  ["layout-tile-grid--two-columns", 2],
+  ["layout-tile-grid--three-columns", 3],
+  ["layout-tile-grid--four-columns", 4],
+] as const;
+
+for (const [story, count] of COLUMNS) {
+  test(`TileGrid: ${count} columns with room, one without`, async ({ page }) => {
+    await page.setViewportSize({ width: WIDE, height: HEIGHT });
+    await openStory(page, story);
+    const wide = await measure(page, "tile-grid", "var(--pm-gutter, 1rem)");
+    expect(rowsOf(wide.children)[0]).toHaveLength(count);
+    expectGaps(wide);
+    await page.setViewportSize({ width: NARROW, height: HEIGHT });
+    const narrow = await measure(page, "tile-grid");
+    expect(rowsOf(narrow.children)[0]).toHaveLength(1);
+    expectInside(narrow);
+  });
+}
+
+test("DatedRow: the detail has its own column with room, and sits under the title without", async ({ page }) => {
+  await page.setViewportSize({ width: WIDE, height: HEIGHT });
+  await openStory(page, "components-datedlist--default");
+  const wide = await measure(page, "dated-row");
+  expect(new Set(wide.children.map((child) => child.x)).size).toBe(3);
+  await page.setViewportSize({ width: NARROW, height: HEIGHT });
+  const narrow = await measure(page, "dated-row");
+  expect(new Set(narrow.children.map((child) => child.x)).size).toBe(2);
+  expectInside(narrow);
+});
+
 for (const width of WIDTHS) {
   test.describe(`${width}px`, () => {
     test.beforeEach(async ({ page }) => {

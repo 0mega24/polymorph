@@ -21,12 +21,6 @@ test("stacks children with the default gap and lets className win conflicts", ()
   expect(el.className).not.toContain("gap-4");
 });
 
-test("gap picks from the spacing scale", () => {
-  render(<Stack data-testid="stack" gap="xl" />);
-
-  expect(screen.getByTestId("stack").className).toContain("gap-8");
-});
-
 test("asChild puts the stack styling on the child element", () => {
   render(
     <Stack asChild gap="sm">

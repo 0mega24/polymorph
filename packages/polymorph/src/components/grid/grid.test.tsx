@@ -15,15 +15,6 @@ test("auto-fits columns no narrower than the minimum", () => {
   expect(el.className).toContain("[--grid-min:18rem]");
 });
 
-test("min and gap pick from their scales; a custom --grid-min overrides", () => {
-  render(<Grid data-testid="grid" min="xs" gap="none" className="[--grid-min:30ch]" />);
-  const el = screen.getByTestId("grid");
-
-  expect(el.className).toContain("gap-0");
-  expect(el.className).toContain("[--grid-min:30ch]");
-  expect(el.className).not.toContain("[--grid-min:10rem]");
-});
-
 test("asChild styles the child list", () => {
   render(
     <Grid asChild>

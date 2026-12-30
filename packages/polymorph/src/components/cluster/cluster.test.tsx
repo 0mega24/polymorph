@@ -16,16 +16,6 @@ test("wraps an inline row, centred on the cross axis by default", () => {
   expect(el.className).toContain("gap-2");
 });
 
-test("justify, align and gap map to their classes", () => {
-  render(<Cluster data-testid="cluster" justify="between" align="baseline" gap="lg" />);
-  const el = screen.getByTestId("cluster");
-
-  expect(el.className).toContain("justify-between");
-  expect(el.className).toContain("items-baseline");
-  expect(el.className).toContain("gap-6");
-  expect(el.className).not.toContain("items-center");
-});
-
 test("asChild styles the child element", () => {
   render(
     <Cluster asChild>

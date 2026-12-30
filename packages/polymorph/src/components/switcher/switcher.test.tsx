@@ -15,15 +15,6 @@ test("switches children between a row and a column at the threshold", () => {
   expect(el.className).toContain("[--switcher-threshold:var(--container-medium)]");
 });
 
-test("threshold follows the size classes", () => {
-  render(<Switcher data-testid="switcher" threshold="large" gap="xs" />);
-  const el = screen.getByTestId("switcher");
-
-  expect(el.className).toContain("[--switcher-threshold:var(--container-large)]");
-  expect(el.className).not.toContain("--container-medium");
-  expect(el.className).toContain("gap-1");
-});
-
 test("asChild styles the child element", () => {
   render(
     <Switcher asChild>

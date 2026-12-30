@@ -16,18 +16,6 @@ test("renders a span with the default variant", () => {
   expect(el.className).toContain("bg-primary");
 });
 
-test.each([
-  ["secondary", "bg-secondary"],
-  ["destructive", "bg-destructive"],
-  ["outline", "border-border"],
-] as const)("variant %s uses theme tokens", (variant, token) => {
-  render(<Badge variant={variant}>Label</Badge>);
-  const el = screen.getByText("Label");
-
-  expect(el.className).toContain(token);
-  expect(el.className).not.toContain("bg-primary");
-});
-
 test("asChild styles a link, which gets a full tap area", () => {
   render(
     <Badge asChild variant="outline">
@@ -48,17 +36,4 @@ test("provider defaults apply under the props", () => {
   );
 
   expect(screen.getByText("Beta").className).toContain("bg-secondary");
-});
-
-test.each([
-  ["brand", "bg-brand/20"],
-  ["signal", "bg-signal/20"],
-  ["muted", "bg-foreground/10"],
-] as const)("tinted variant %s is a wash behind normal text", (variant, token) => {
-  render(<Badge variant={variant}>Tint</Badge>);
-  const el = screen.getByText("Tint");
-
-  expect(el.className).toContain(token);
-  expect(el.className).toContain("text-foreground");
-  expect(el.className).toContain("rounded-chip");
 });

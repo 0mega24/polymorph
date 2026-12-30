@@ -23,13 +23,3 @@ test("is announced as an alert with title and description", () => {
   expect(screen.getByText("Heads up").dataset["slot"]).toBe("alert-title");
   expect(screen.getByText("Something changed.").className).toContain("text-muted-foreground");
 });
-
-test("destructive variant uses the destructive colour", () => {
-  render(
-    <Alert variant="destructive">
-      <AlertTitle>Failed</AlertTitle>
-    </Alert>,
-  );
-
-  expect(screen.getByRole("alert").className).toContain("text-destructive");
-});

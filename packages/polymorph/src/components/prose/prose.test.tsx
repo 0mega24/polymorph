@@ -31,18 +31,6 @@ test("a pull quote shows its cite only when given", () => {
   expect(screen.getByText("Ada").tagName).toBe("FOOTER");
 });
 
-test("the sidenote border is the primary colour and a quote uses the heading type", () => {
-  render(
-    <>
-      <Sidenote>Aside</Sidenote>
-      <PullQuote data-testid="quote">Words</PullQuote>
-    </>,
-  );
-
-  expect(screen.getByText("Aside").className).toContain("border-primary");
-  expect(screen.getByTestId("quote").className).toContain("heading-type");
-});
-
 test("the cite can be any node", () => {
   render(<PullQuote cite={<b data-testid="who">Ada, engineer</b>}>Words</PullQuote>);
 

@@ -7,7 +7,7 @@ import { getDefaults } from "../../provider/component-defaults.ts";
 /** A list of dated rows (archives, work lists). The shape decides the rows: hairlines, tinted tiles or striped pills. */
 export function DatedList(ownProps: ComponentProps<"div">): ReactElement {
   const { className, ...props } = getDefaults("DatedList", ownProps);
-  return <div data-slot="dated-list" className={cn("flex flex-col", className)} {...props} />;
+  return <div data-slot="dated-list" className={cn("@container flex flex-col", className)} {...props} />;
 }
 
 export type DatedRowProps = Omit<ComponentProps<"a">, "title"> & {

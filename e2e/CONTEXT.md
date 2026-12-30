@@ -24,7 +24,7 @@ Do NOT load: `test-results/`, `playwright-report/`, `../apps/docs/storybook-stat
    Pixel 8, iPhone 15, 1440p, the pictures, layout and demos; the rest runs weekly. A new project needs
    a row in one of the two lists there.
 4. A failure is a component bug until proved otherwise; do not loosen a check or a timeout to pass.
-5. Pictures (`pictures.spec.ts` against `pictures/`; one story per component, light and dark, 1440 × 900) are compared
+5. Pictures (`pictures.spec.ts` against `pictures/`; one story per component in light and dark, its variant and size stories in light, 1440 × 900) are compared
    in CI only, because fonts and browser builds draw text differently. After an intended change: push, wait for the
    Pictures job to fail, run `make pictures`, look at every changed image in the diff, then commit. Delete the
    pictures of a story you removed.
