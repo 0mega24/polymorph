@@ -25,26 +25,27 @@ Goals read as one sentence: `make check full` runs `check-full`, `make fmt check
 work too). Clearer names: `make check format`, `make check types`, `make check unused`, `make test browsers` (e2e),
 `make test install` (smoke). `make test make` checks the sentences.
 
-| Verb                           | Does                                                                            |
-| ------------------------------ | ------------------------------------------------------------------------------- |
-| `make build`                   | build the package to `packages/polymorph/dist`                                  |
-| `make test`                    | unit tests with coverage                                                        |
-| `make fuzz`                    | property tests (fast-check) with 20000 runs and a random seed                   |
-| `make lint` / `make typecheck` | oxfmt check, oxlint, class lint, typos / tsc in every workspace package         |
-| `make bench`                   | benchmarks vs a floor: size, SSR, browser, memory, profiles (not in `check`)    |
-| `make mutants`                 | mutation testing (StrykerJS), incremental; report in `reports/mutation/`        |
-| `make fmt` / `make fmt-check`  | format / check format                                                           |
-| `make quick`                   | format check only, seconds                                                      |
-| `make check`                   | merge gate and CI: quick, lint, typecheck, test, sandbox, bundle, package, knip |
-| `make check-full`              | check + smoke, e2e, fuzz                                                        |
-| `make audit`                   | `pnpm audit`: moderate+ in shipped dependencies, high+ in all                   |
-| `make times` / `make ci-times` | time each check piece alone / CI job and step times from `gh`                   |
-| `make sweep`                   | width sweep: every story at every 40px (nightly)                                |
-| `make screenshots`             | write the README images to `docs/images/` (committed; look at each change)      |
-| `make docs`                    | rebuild `packages/polymorph/src/components/_index.md` (runs the bundle check)   |
-| `make readme`                  | rewrite the generated blocks of `README.md`                                     |
-| `make run`                     | Storybook on port 6006                                                          |
-| `make clean`                   | remove build and test output                                                    |
+| Verb                                     | Does                                                                            |
+| ---------------------------------------- | ------------------------------------------------------------------------------- |
+| `make build`                             | build the package to `packages/polymorph/dist`                                  |
+| `make test`                              | unit tests with coverage                                                        |
+| `make fuzz`                              | property tests (fast-check) with 20000 runs and a random seed                   |
+| `make lint` / `make typecheck`           | oxfmt check, oxlint, class lint, typos / tsc in every workspace package         |
+| `make bench`                             | benchmarks vs a floor: size, SSR, browser, memory, profiles (not in `check`)    |
+| `make mutants`                           | mutation testing (StrykerJS), incremental; report in `reports/mutation/`        |
+| `make fmt` / `make fmt-check`            | format / check format                                                           |
+| `make quick`                             | format check only, seconds                                                      |
+| `make check`                             | merge gate and CI: quick, lint, typecheck, test, sandbox, bundle, package, knip |
+| `make check static` / `make check tests` | the two halves of check, one CI job each                                        |
+| `make check-full`                        | check + smoke, e2e, fuzz                                                        |
+| `make audit`                             | `pnpm audit`: moderate+ in shipped dependencies, high+ in all                   |
+| `make times` / `make ci-times`           | time each check piece alone / CI job and step times from `gh`                   |
+| `make sweep`                             | width sweep: every story at every 40px (nightly)                                |
+| `make screenshots`                       | write the README images to `docs/images/` (committed; look at each change)      |
+| `make docs`                              | rebuild `packages/polymorph/src/components/_index.md` (runs the bundle check)   |
+| `make readme`                            | rewrite the generated blocks of `README.md`                                     |
+| `make run`                               | Storybook on port 6006                                                          |
+| `make clean`                             | remove build and test output                                                    |
 
 ## Factory vs product
 

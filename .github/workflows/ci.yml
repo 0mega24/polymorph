@@ -40,12 +40,12 @@ jobs:
           fi
           echo "code=$code" | tee -a "$GITHUB_OUTPUT"
 
-  check:
-    name: make check
+  static:
+    name: make check-static
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -53,8 +53,23 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/dev-shell
-      - run: nix develop .#ci -c make check
+      - run: nix develop .#ci -c make check-static
       - run: nix develop .#ci -c make audit
+
+  tests:
+    name: make check-tests
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/dev-shell
+      - run: nix develop .#ci -c make check-tests
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -84,7 +99,7 @@ jobs:
   ci-passed:
     name: ci-passed
     if: always()
-    needs: [changes, check, smoke]
+    needs: [changes, static, tests, smoke]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

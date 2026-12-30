@@ -522,9 +522,11 @@ The budgets live in `tools/bundle/rules.ts`. `make bundle` fails when an entry g
 ```mermaid
 flowchart LR
   subgraph ci["ci.yml (push, pull request)"]
-    changes[Changed files] --> check["make check + make audit"]
+    changes[Changed files] --> static["make check static + make audit"]
+    changes --> tests["make check tests"]
     changes --> smoke["make smoke"]
-    check --> passed[ci-passed]
+    static --> passed[ci-passed]
+    tests --> passed
     smoke --> passed
   end
   subgraph e2e["e2e.yml (PR with the e2e label)"]
@@ -539,7 +541,7 @@ flowchart LR
   end
 ```
 
-`ci-passed` is the one required check. It fails when a job before it fails. A docs-only PR skips `make check` and `make smoke`, and `ci-passed` still passes.
+`ci-passed` is the one required check. It fails when a job before it fails. A docs-only PR skips the other jobs, and `ci-passed` still passes.
 
 Each job runs one make target. The device matrix has four shards that share one Storybook build.
 
