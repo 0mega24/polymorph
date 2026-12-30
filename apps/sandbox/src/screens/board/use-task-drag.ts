@@ -9,18 +9,16 @@ type Drag = { readonly id: string; readonly drop?: Drop | undefined };
 const taskId = (element: Element | null | undefined): string | undefined =>
   element instanceof HTMLElement ? element.dataset["task"] : undefined;
 
-/** The drop place under the pointer. The dragged card is under it too, so look at every element there. */
+/** The drop place under the pointer, looking through the dragged card. */
 function dropAt(x: number, y: number, dragged: string): Drop | undefined {
-  const below = document.elementsFromPoint(x, y);
-  const status = below
-    .map((element) => element.closest<HTMLElement>("[data-column]")?.dataset["column"])
-    .find((value) => isStatus(value));
-  if (status === undefined) {
+  const below = document
+    .elementsFromPoint(x, y)
+    .find((element) => element.closest("[data-column]") !== null && taskId(element.closest("[data-task]")) !== dragged);
+  const status = below?.closest<HTMLElement>("[data-column]")?.dataset["column"];
+  if (!isStatus(status)) {
     return undefined;
   }
-  const card = below
-    .map((element) => element.closest("[data-task]"))
-    .find((element) => element !== null && taskId(element) !== dragged);
+  const card = below?.closest("[data-task]");
   if (!card) {
     return { status };
   }
